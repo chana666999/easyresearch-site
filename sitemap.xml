@@ -133,4 +133,16 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/privacy"/>
   </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/terms"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/terms"/>
+  </url>
 </urlset>

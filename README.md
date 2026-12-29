@@ -32,6 +32,8 @@ Then open `http://127.0.0.1:4173/` (English) and `http://127.0.0.1:4173/th/` (Th
 | `/th/articles/_template.html` | Thai article template |
 | `/privacy` | English Privacy Policy and PDPA notice |
 | `/th/privacy` | Thai Privacy Policy and PDPA notice |
+| `/terms` | English Terms of Service |
+| `/th/terms` | Thai Terms of Service |
 
 Article pages follow one structure: problem statement, why it happens, step-by-step fix, when to get help, and a contact CTA.
 
@@ -59,6 +61,11 @@ To add an article:
 5. Keep reciprocal hreflang alternates on both pages: `en`, `th`, and `x-default` pointing to the English URL. Keep the canonical URL in the same style as the other articles.
 6. Add both URLs to `sitemap.xml`, each with `xhtml:link` alternates for `en`, `th`, and `x-default`.
 7. Add a card on `articles/index.html`, `th/articles/index.html`, and the landing pages if the article should be featured.
+8. Keep the footer Privacy and Terms links. English articles use `/privacy` and `/terms`. Thai articles use `/th/privacy` and `/th/terms`.
+
+## Terms of Service pages
+
+The current Terms text lives in `terms.html` and `th/terms.html`, between `TERMS_BODY_START` and `TERMS_BODY_END`. When the legal team sends a revised draft, replace only that article body. Keep the header, language switch, hreflang tags, and footer. Do not publish the internal section titled `ตัดออกก่อนเผยแพร่`. Privacy links in the Terms text should stay as `/privacy` and `/th/privacy`.
 
 The six “What we help with” cards on the landing pages are placeholders and are safe to edit.
 
