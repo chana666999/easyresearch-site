@@ -765,6 +765,69 @@ a:hover {
   max-width: 46rem;
 }
 
+.policy {
+  max-width: 52rem;
+}
+
+.policy a {
+  overflow-wrap: anywhere;
+}
+
+.policy h1,
+.policy h2,
+.policy h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.policy h2 {
+  margin-top: 1.8em;
+}
+
+.policy h3 {
+  margin-top: 1.2em;
+}
+
+.policy .table-wrap {
+  overflow-x: auto;
+  margin: 1em 0 1.4em;
+}
+
+.policy table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 0.95rem;
+}
+
+.policy th,
+.policy td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.policy th {
+  background: var(--paper-2);
+}
+
+.policy blockquote {
+  margin: 1em 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-soft);
+}
+
+.policy hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.6em 0;
+}
+
 .prose h2 {
   font-family: var(--font-serif);
 }

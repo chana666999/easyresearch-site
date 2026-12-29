@@ -2,7 +2,7 @@
 
 Static bilingual site for Easy Research, owned by Chana Kums. English is the default language at `/`. Thai is at `/th`.
 
-The site is a free help resource for research and statistics problems, plus paid consulting. This repository is the v1 landing page, a problem→solution article index, three draft articles, and a privacy placeholder.
+The site is a free help resource for research and statistics problems, plus paid consulting. This repository is the v1 landing page, a problem→solution article index, draft articles, and the PDPA privacy policy.
 
 **This site is not public yet.** Every page has `<meta name="robots" content="noindex, nofollow">`, `robots.txt` disallows all crawlers, and `vercel.json` sends `X-Robots-Tag: noindex, nofollow`.
 
@@ -30,8 +30,8 @@ Then open `http://127.0.0.1:4173/` (English) and `http://127.0.0.1:4173/th/` (Th
 | `/th/articles/` | Thai problem→solution index |
 | `/articles/_template.html` | English article template (copy this; do not link it in the nav) |
 | `/th/articles/_template.html` | Thai article template |
-| `/privacy` | PDPA / privacy placeholder |
-| `/th/privacy` | Thai privacy placeholder |
+| `/privacy` | English Privacy Policy and PDPA notice |
+| `/th/privacy` | Thai Privacy Policy and PDPA notice |
 
 Article pages follow one structure: problem statement, why it happens, step-by-step fix, when to get help, and a contact CTA.
 
@@ -111,7 +111,7 @@ Sitemap: https://easyresearch-site.vercel.app/sitemap.xml
 
 3. Remove the `X-Robots-Tag` header block from `vercel.json`.
 4. Remove the Draft / ฉบับร่าง labels from article pages, the article indexes, and the homepage article cards.
-5. Do not change the beehiiv placeholder or the privacy page body in that launch commit unless the real form and the legal notice are ready.
+5. Do not change the beehiiv placeholder in that launch commit unless the real form is ready. The privacy pages at `/privacy` and `/th/privacy` already contain the published policy.
 
 Until that commit, the site stays blocked from indexing.
 
