@@ -110,6 +110,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/nonsignificant-results"/>
   </url>
   <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/ioc-content-validity</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/ioc-content-validity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/th/articles/ioc-content-validity"/>
+  </url>
+  <url>
     <loc>https://easyresearch-site.vercel.app/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/privacy"/>
     <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/privacy"/>
