@@ -1045,3 +1045,208 @@ html[lang="th"] .policy h3 {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* Decorative digital layers. CSS-only, no layout shift, no readable text. */
+:root {
+  --deco-network: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22280%22%20height%3D%22280%22%20viewBox%3D%220%200%20280%20280%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%230b4f6c%22%20stroke-width%3D%221%22%3E%20%3Cpath%20d%3D%22M0%2040h70l20%2020h70l18-18h102%22%2F%3E%20%3Cpath%20d%3D%22M40%200v54l22%2022v70%22%2F%3E%20%3Cpath%20d%3D%22M280%20120h-64l-16%2016v54%22%2F%3E%20%3Cpath%20d%3D%22M0%20190h48l24-24h56l20%2020h132%22%2F%3E%20%3Cpath%20d%3D%22M160%20280v-62l-18-18H72%22%2F%3E%20%3Cpath%20d%3D%22M220%200v36l-16%2016%22%2F%3E%20%3Cpath%20d%3D%22M90%20280v-40%22%2F%3E%20%3Cpath%20d%3D%22M0%2096h28l14%2014%22%2F%3E%20%3Cpath%20d%3D%22M248%20280v-48l16-16%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%22%230b4f6c%22%3E%20%3Ccircle%20cx%3D%2270%22%20cy%3D%2240%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2290%22%20cy%3D%2260%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22160%22%20cy%3D%2260%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22178%22%20cy%3D%2242%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2240%22%20cy%3D%2254%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2262%22%20cy%3D%2276%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2262%22%20cy%3D%22146%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22216%22%20cy%3D%22120%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22136%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22190%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2248%22%20cy%3D%22190%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2272%22%20cy%3D%22166%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22128%22%20cy%3D%22166%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22148%22%20cy%3D%22186%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22218%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22142%22%20cy%3D%22200%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2272%22%20cy%3D%22200%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22220%22%20cy%3D%2236%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22204%22%20cy%3D%2252%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22240%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2228%22%20cy%3D%2296%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%2242%22%20cy%3D%22110%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22248%22%20cy%3D%22232%22%20r%3D%222.3%22%2F%3E%20%3Ccircle%20cx%3D%22264%22%20cy%3D%22216%22%20r%3D%222.3%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
+  --deco-circuit: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221%22%3E%20%3Cpath%20d%3D%22M0%2036h54l16%2016h70%22%2F%3E%20%3Cpath%20d%3D%22M220%2078H150l-14%2014v48%22%2F%3E%20%3Cpath%20d%3D%22M28%20220v-62l18-18h64l16%2016h94%22%2F%3E%20%3Cpath%20d%3D%22M96%200v42l-18%2018%22%2F%3E%20%3Cpath%20d%3D%22M180%20220v-40%22%2F%3E%20%3Cpath%20d%3D%22M0%20168h36%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%20%3Ccircle%20cx%3D%2254%22%20cy%3D%2236%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%2270%22%20cy%3D%2252%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%22140%22%20cy%3D%2252%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%2278%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%22136%22%20cy%3D%2292%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%22136%22%20cy%3D%22140%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%2228%22%20cy%3D%22158%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%2246%22%20cy%3D%22140%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%22140%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%22126%22%20cy%3D%22156%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2242%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%2278%22%20cy%3D%2260%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22180%22%20r%3D%222.1%22%2F%3E%20%3Ccircle%20cx%3D%2236%22%20cy%3D%22168%22%20r%3D%222.1%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
+  --deco-chart: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22420%22%20height%3D%22180%22%20viewBox%3D%220%200%20420%20180%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%230b4f6c%22%20stroke-width%3D%221.4%22%3E%20%3Cpath%20d%3D%22M10%20158H410%22%2F%3E%20%3Cpath%20d%3D%22M10%2018V158%22%2F%3E%20%3Cpath%20d%3D%22M10%20118H410%22%20opacity%3D%22.45%22%2F%3E%20%3Cpath%20d%3D%22M10%2078H410%22%20opacity%3D%22.45%22%2F%3E%20%3Cpath%20d%3D%22M10%2038H410%22%20opacity%3D%22.45%22%2F%3E%20%3Cpolyline%20points%3D%2224%2C132%2074%2C112%20124%2C120%20174%2C84%20224%2C96%20274%2C58%20324%2C70%20374%2C34%20406%2C46%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%22%230b4f6c%22%20opacity%3D%22.85%22%3E%20%3Crect%20x%3D%2248%22%20y%3D%22128%22%20width%3D%2210%22%20height%3D%2230%22%20rx%3D%221%22%2F%3E%20%3Crect%20x%3D%2298%22%20y%3D%22116%22%20width%3D%2210%22%20height%3D%2242%22%20rx%3D%221%22%2F%3E%20%3Crect%20x%3D%22148%22%20y%3D%22122%22%20width%3D%2210%22%20height%3D%2236%22%20rx%3D%221%22%2F%3E%20%3Crect%20x%3D%22198%22%20y%3D%2298%22%20width%3D%2210%22%20height%3D%2260%22%20rx%3D%221%22%2F%3E%20%3Crect%20x%3D%22248%22%20y%3D%22108%22%20width%3D%2210%22%20height%3D%2250%22%20rx%3D%221%22%2F%3E%20%3Crect%20x%3D%22298%22%20y%3D%2286%22%20width%3D%2210%22%20height%3D%2272%22%20rx%3D%221%22%2F%3E%20%3Crect%20x%3D%22348%22%20y%3D%2294%22%20width%3D%2210%22%20height%3D%2264%22%20rx%3D%221%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%22%230b4f6c%22%3E%20%3Ccircle%20cx%3D%2224%22%20cy%3D%22132%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%2274%22%20cy%3D%22112%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22124%22%20cy%3D%22120%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22174%22%20cy%3D%2284%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22224%22%20cy%3D%2296%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22274%22%20cy%3D%2258%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22324%22%20cy%3D%2270%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22374%22%20cy%3D%2234%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22406%22%20cy%3D%2246%22%20r%3D%223%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
+  --deco-scatter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22160%22%20viewBox%3D%220%200%20320%20160%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%230b4f6c%22%20stroke-width%3D%221.2%22%3E%20%3Cpath%20d%3D%22M12%20140H308%22%2F%3E%20%3Cpath%20d%3D%22M12%2016V140%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%22%230b4f6c%22%3E%20%3Ccircle%20cx%3D%2236%22%20cy%3D%22112%22%20r%3D%223.2%22%2F%3E%20%3Ccircle%20cx%3D%2262%22%20cy%3D%2296%22%20r%3D%222.6%22%2F%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%22104%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22118%22%20cy%3D%2278%22%20r%3D%223.4%22%2F%3E%20%3Ccircle%20cx%3D%22146%22%20cy%3D%2286%22%20r%3D%222.8%22%2F%3E%20%3Ccircle%20cx%3D%22174%22%20cy%3D%2264%22%20r%3D%223.1%22%2F%3E%20%3Ccircle%20cx%3D%22204%22%20cy%3D%2272%22%20r%3D%222.7%22%2F%3E%20%3Ccircle%20cx%3D%22232%22%20cy%3D%2248%22%20r%3D%223.3%22%2F%3E%20%3Ccircle%20cx%3D%22262%22%20cy%3D%2258%22%20r%3D%222.9%22%2F%3E%20%3Ccircle%20cx%3D%22290%22%20cy%3D%2240%22%20r%3D%223.2%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1100px 520px at 6% -12%, rgba(11, 79, 108, 0.07), transparent 58%),
+    radial-gradient(860px 420px at 108% -4%, rgba(8, 56, 77, 0.05), transparent 54%),
+    linear-gradient(180deg, #f8fafc 0%, var(--paper) 32%, var(--paper) 100%);
+}
+
+.hero,
+.page-hero,
+.article-hero,
+.section,
+.check-panel,
+.contact-band,
+.site-footer {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero,
+.page-hero,
+.article-hero,
+.check-panel,
+.contact-band,
+.site-footer {
+  overflow: hidden;
+}
+
+.hero > *,
+.page-hero > *,
+.article-hero > *,
+.section > *,
+.check-panel > *,
+.contact-band > *,
+.site-footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  background:
+    radial-gradient(720px 280px at 88% 18%, rgba(11, 79, 108, 0.07), transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, var(--paper) 100%);
+}
+
+.hero::before,
+.page-hero::before,
+.article-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    var(--deco-network),
+    linear-gradient(rgba(11, 79, 108, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 79, 108, 0.045) 1px, transparent 1px);
+  background-size: 280px 280px, 28px 28px, 28px 28px;
+  background-position: right -40px top -20px, 0 0, 0 0;
+  opacity: 0.42;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 70% 30%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 90% at 70% 30%, #000 0%, transparent 78%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: max(12px, calc((100% - var(--max)) / 2));
+  bottom: 18px;
+  width: min(380px, 34vw);
+  height: 150px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--deco-chart) right bottom / contain no-repeat;
+  opacity: 0.11;
+}
+
+.page-hero::before,
+.article-hero::before {
+  opacity: 0.28;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 0;
+  width: min(var(--max), calc(100% - 32px));
+  height: 14px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 1px, rgba(11, 79, 108, 0.28) 0 2.4px, transparent 2.8px),
+    linear-gradient(90deg, transparent, rgba(11, 79, 108, 0.14) 16%, rgba(11, 79, 108, 0.14) 84%, transparent) 0 0 / 100% 1px no-repeat;
+}
+
+.section::after {
+  content: "";
+  position: absolute;
+  right: max(8px, calc((100% - var(--max)) / 2 - 12px));
+  bottom: 10px;
+  width: min(240px, 42vw);
+  height: 110px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--deco-scatter) right bottom / contain no-repeat;
+  opacity: 0.07;
+}
+
+.check-panel::before,
+.contact-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    var(--deco-circuit),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 220px 220px, 26px 26px, 26px 26px;
+  opacity: 0.28;
+  -webkit-mask-image: radial-gradient(ellipse 78% 88% at 100% 0%, #000 0%, transparent 64%);
+  mask-image: radial-gradient(ellipse 78% 88% at 100% 0%, #000 0%, transparent 64%);
+}
+
+.contact-band::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  width: min(220px, 46%);
+  height: 90px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--deco-chart) right bottom / contain no-repeat;
+  opacity: 0.12;
+  filter: brightness(8);
+}
+
+.site-footer {
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    var(--deco-network),
+    linear-gradient(rgba(11, 79, 108, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 79, 108, 0.04) 1px, transparent 1px);
+  background-size: 240px 240px, 24px 24px, 24px 24px;
+  opacity: 0.28;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 100%);
+}
+
+@media (max-width: 759px) {
+  .hero::before,
+  .page-hero::before,
+  .article-hero::before {
+    opacity: 0.28;
+    background-size: 220px 220px, 24px 24px, 24px 24px;
+  }
+
+  .hero::after,
+  .section::after,
+  .contact-band::after {
+    display: none;
+  }
+
+  .check-panel::before,
+  .contact-band::before {
+    opacity: 0.22;
+  }
+
+  .site-footer::before {
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero::before,
+  .page-hero::before,
+  .article-hero::before,
+  .site-footer::before {
+    opacity: 0.2;
+  }
+}
