@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -43,15 +43,15 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
         <ul class="nav-list">
-          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></li>
+          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ปรึกษาทาง LINE</a></li>
           <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
           <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
           <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
-          <li><a href="/th#newsletter">จดหมายข่าว</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
         </ul>
       </nav>
       <div class="header-tools">
-        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a>
+        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ปรึกษาทาง LINE</a>
         <div class="lang-toggle" role="group" aria-label="Language"><a href="/articles/mediation-analysis-apa" hreflang="en">EN</a><a href="/th/articles/mediation-analysis-apa" aria-current="true" hreflang="th">TH</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">เมนู</span>
@@ -82,8 +82,8 @@
           <ol>
             <li><strong>ระบุตัวแปรและแบบแผน</strong> บอกว่า X, M และ Y คืออะไร M ถูกวัดก่อน Y หรือไม่ และข้อมูลเป็นการทดลองหรือการสังเกต</li>
             <li><strong>รายงานอิทธิพลทางอ้อม</strong> ค่าที่สนใจมักเป็นผลคูณของเส้น X ไป M กับเส้น M ไป Y หรือค่าประมาณที่เทียบเท่า ให้ค่าประมาณและช่วงความเชื่อมั่น ช่วงแบบ bootstrap ใช้กันบ่อย เพราะผลคูณของสัมประสิทธิ์สองตัวไม่ได้แจกแจงปกติ</li>
-            <li><strong>รายงานเส้นทางอื่นที่ผู้อ่านต้องใช้</strong> รวมเส้น X ไป M เส้น M ไป Y และอิทธิพลทางตรงกับอิทธิพลรวม พร้อมความคลาดเคลื่อนมาตรฐานหรือช่วง ตามแบบ APA ให้ใช้ตัวเอนกับสัญลักษณ์สถิติ เช่น <em>b</em> และ CI</li>
-            <li><strong>บอกว่าได้ช่วงมาอย่างไร</strong> ระบุวิธี จำนวนตัวอย่าง bootstrap ถ้าใช้การสุ่มซ้ำ และโปรแกรม อย่ารายงานแค่ว่า “Sobel test มีนัยสำคัญ” เว้นแต่เป็นการวิเคราะห์ที่ทำจริง และถึงอย่างนั้นก็ควรให้ค่าประมาณ</li>
+            <li><strong>รายงานเส้นทางอื่นที่ผู้อ่านต้องใช้</strong> รวมเส้น X ไป M เส้น M ไป Y และอิทธิพลทางตรงกับอิทธิพลรวม พร้อมความคลาดเคลื่อนมาตรฐานหรือช่วง ตามแบบ APA ให้ใช้ตัวเอนกับสัญลักษณ์สถิติ เช่น <em>b</em>, <em>SE</em> และ <em>p</em> อย่าใช้ตัวเอนกับ CI</li>
+            <li><strong>บอกว่าได้ช่วงมาอย่างไร</strong> ระบุวิธี จำนวนตัวอย่าง bootstrap ถ้าใช้การสุ่มซ้ำ และโปรแกรม การทดสอบ Sobel สมมติว่าผลคูณของสัมประสิทธิ์สองเส้นแจกแจงปกติ ข้อสมมตินี้มักไม่ดี โดยเฉพาะในตัวอย่างที่เล็ก ผลจาก Sobel จึงเป็นฐานที่อ่อนสำหรับอิทธิพลทางอ้อม ควรใช้ช่วงความเชื่อมั่นแบบ bootstrap อย่ารายงานแค่ว่า “Sobel test มีนัยสำคัญ” เว้นแต่เป็นการวิเคราะห์ที่ทำจริง และถึงอย่างนั้นก็ควรให้ค่าประมาณ</li>
             <li><strong>อย่าติดป้ายผลเกินหลักฐาน</strong> ใช้ “อิทธิพลทางอ้อมเท่ากับ …” ดีกว่า “full mediation” หรือ “partial mediation” เว้นแต่ให้นิยามและหลักฐานตรงนิยาม อิทธิพลทางตรงที่ไม่มีนัยสำคัญไม่ใช่หลักฐานของ complete mediation</li>
             <li><strong>ใช้ภาษาเหตุผลให้ตรงแบบแผน</strong> ถ้าไม่ได้จัดกระทำ X ให้เขียนว่าผลสอดคล้องกับความสัมพันธ์ทางอ้อมที่เสนอ ไม่ใช่ว่า X ทำให้เกิด Y ผ่าน M</li>
             <li><strong>ใช้ประโยครายงานหนึ่งประโยค</strong> ตัวอย่างสมมติ: “ความสัมพันธ์ทางอ้อมของการอบรมกับคะแนนในภายหลังผ่านการรับรู้ความสามารถของตนเท่ากับ 0.18 (95% bootstrap CI 0.05 ถึง 0.34, 5,000 ตัวอย่าง) ข้อมูลเป็นการสังเกต จึงไม่ใช่ค่าประมาณเชิงเหตุผล”</li>

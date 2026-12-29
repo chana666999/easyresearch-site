@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -43,15 +43,15 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
         <ul class="nav-list">
-          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></li>
+          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ปรึกษาทาง LINE</a></li>
           <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
           <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
           <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
-          <li><a href="/th#newsletter">จดหมายข่าว</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
         </ul>
       </nav>
       <div class="header-tools">
-        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a>
+        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ปรึกษาทาง LINE</a>
         <div class="lang-toggle" role="group" aria-label="Language"><a href="/articles/cronbachs-alpha-too-low" hreflang="en">EN</a><a href="/th/articles/cronbachs-alpha-too-low" aria-current="true" hreflang="th">TH</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">เมนู</span>
@@ -81,7 +81,7 @@
           <h2>ขั้นตอนแก้</h2>
           <ol>
             <li><strong>ตรวจการให้คะแนนก่อน</strong> ตรวจว่าข้อที่ถามกลับด้านถูกกลับรหัสก่อนคำนวณ alpha ข้อเดียวที่ยังไม่กลับรหัสทำให้ค่าลดลงมากได้</li>
-            <li><strong>ดูข้อคำถาม ไม่ใช่ดูแค่สัมประสิทธิ์</strong> อ่านแต่ละข้อ แล้วดูค่า corrected item-total correlation ข้อที่แทบไม่สัมพันธ์กับข้ออื่นควรนำมาทบทวน ข้อที่เป็นแกนของสิ่งที่วัดไม่ควรถูกตัดเพียงเพื่อให้ alpha สูงขึ้น</li>
+            <li><strong>ดูข้อคำถาม ไม่ใช่ดูแค่สัมประสิทธิ์</strong> อ่านแต่ละข้อ แล้วดูค่า corrected item-total correlation ข้อที่แทบไม่สัมพันธ์กับข้ออื่นควรนำมาทบทวน อย่าตัดข้อเพียงเพราะค่า “alpha if item deleted” จะสูงขึ้น ค่านี้สูงขึ้นได้หลังตัดข้อ แม้ข้อนั้นยังเป็นส่วนของสิ่งที่วัด ข้อที่เป็นแกนของสิ่งที่วัดไม่ควรถูกตัดเพียงเพื่อให้ alpha สูงขึ้น</li>
             <li><strong>ถามว่าข้อเหล่านี้อยู่ในมาตรเดียวกันหรือไม่</strong> ถ้าแบบสอบถามครอบคลุมคนละเรื่อง ให้คำนวณ alpha แยกตามด้านที่ตั้งใจไว้ หรือตรวจโครงสร้างด้วยวิธีที่ตรงคำถาม อย่าบังคับข้อที่ไม่เกี่ยวกันให้เป็นคะแนนเดียว</li>
             <li><strong>อย่าไล่ตามจุดตัดสากล</strong> ค่าอย่าง .70 เป็นกฎที่ใช้กันทั่วไป ไม่ใช่กฎตายตัว รายงานค่าที่ได้ จำนวนข้อ และกลุ่มตัวอย่าง แล้วแปลค่าตามวัตถุประสงค์ของคะแนน</li>
             <li><strong>พิจารณาว่า alpha เป็นสัมประสิทธิ์ที่เหมาะหรือไม่</strong> alpha มีข้อสมมติหลายข้อ รวมถึงว่าข้อคำถามเทียบเท่ากันแบบ tau-equivalent หากข้อสมมตินี้ไม่น่าเชื่อถือ สัมประสิทธิ์อย่าง omega อาจเหมาะกว่า ระบุว่าใช้สัมประสิทธิ์ตัวใด</li>

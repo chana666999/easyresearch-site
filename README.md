@@ -77,14 +77,17 @@ Both open in a new tab with `rel="noopener"`. LINE is shown mainly on the Thai p
 
 ## beehiiv newsletter embed
 
-The signup form is **not** wired to the beehiiv API. Paste the Subscribe Form snippet by hand.
+The signup form is **not** wired to the beehiiv API, and the newsletter block is commented out until the form is ready. The `<!-- BEEHIIV_EMBED -->` marker is still in `index.html` and `th/index.html`.
+
+When the form is ready:
 
 1. In beehiiv, open **Subscribe Forms** and copy the embed code (iframe or script).
-2. Paste it in **one** of these two equivalent spots, replacing the placeholder inside the comment block:
-   - English home: `index.html`, inside `<!-- BEEHIIV_EMBED -->` … `<!-- /BEEHIIV_EMBED -->` in the `#newsletter` section
-   - Thai home: `th/index.html`, the same `<!-- BEEHIIV_EMBED -->` block
-3. Leave the HTML comments in place so the paste location stays obvious.
-4. Do not add a beehiiv API key or any other secret.
+2. Uncomment the newsletter `<section>` between `<!-- BEEHIIV_EMBED -->` and `<!-- /BEEHIIV_EMBED -->` in `index.html` and `th/index.html`.
+3. Replace the placeholder inside that section with the embed snippet.
+4. Restore the commented Newsletter / จดหมายข่าว menu links.
+5. Do not add a beehiiv API key or any other secret.
+
+Search the repo for `BEEHIIV_EMBED` to find both blocks.
 
 Search the repo for `BEEHIIV_EMBED` to find both blocks.
 
@@ -111,7 +114,7 @@ Sitemap: https://easyresearch-site.vercel.app/sitemap.xml
 
 3. Remove the `X-Robots-Tag` header block from `vercel.json`.
 4. Remove the Draft / ฉบับร่าง labels from article pages, the article indexes, and the homepage article cards.
-5. Do not change the beehiiv placeholder in that launch commit unless the real form is ready. The privacy pages at `/privacy` and `/th/privacy` already contain the published policy.
+5. Leave the newsletter block commented out unless the real beehiiv form is ready. The privacy pages at `/privacy` and `/th/privacy` already contain the published policy.
 
 Until that commit, the site stays blocked from indexing.
 

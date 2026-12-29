@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -43,15 +43,15 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul class="nav-list">
-          <li class="nav-cta"><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav-menu">Get help / Free 3-point check</a></li>
+          <li class="nav-cta"><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav-menu">Get help on Upwork</a></li>
           <li><a href="/articles" aria-current="page">Problems</a></li>
           <li><a href="/#help">What we help with</a></li>
           <li><a href="/#check">Free 3-point check</a></li>
-          <li><a href="/#newsletter">Newsletter</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
         </ul>
       </nav>
       <div class="header-tools">
-        <a class="btn btn-primary btn-nav" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav">Get help / Free 3-point check</a>
+        <a class="btn btn-primary btn-nav" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav">Get help on Upwork</a>
         <div class="lang-toggle" role="group" aria-label="Language"><a href="/articles/mediation-analysis-apa" aria-current="true" hreflang="en">EN</a><a href="/th/articles/mediation-analysis-apa" hreflang="th">TH</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">Menu</span>
@@ -77,14 +77,14 @@
           <h2>The problem</h2>
           <p>The output has a path from X to M, a path from M to Y, and a total effect, and the draft says “mediation was supported.” A reader still cannot see the indirect effect, how it was tested, or whether the design can support a causal claim.</p>
           <h2>Why it happens</h2>
-          <p>Mediation is a claim that part of the association between an antecedent and an outcome operates through a third variable. Older write-ups often walked through the Baron and Kenny steps and then declared full or partial mediation from the pattern of significant and nonsignificant paths. That pattern is a weak basis for the claim. A nonsignificant direct effect does not prove that the remaining effect is zero, and a significant indirect effect still depends on the model, the measurement, and the design. Cross-sectional data rarely justify a strong causal story, even when the statistics are computed correctly.</p>
+          <p>Mediation is a claim that part of the association between an antecedent and an outcome operates through a third variable. Older write-ups often walked through the Baron and Kenny steps and then declared full or partial mediation from the pattern of significant and non-significant paths. That pattern is a weak basis for the claim. A non-significant direct effect does not prove that the remaining effect is zero, and a significant indirect effect still depends on the model, the measurement, and the design. Cross-sectional data rarely justify a strong causal story, even when the statistics are computed correctly.</p>
           <h2>Step-by-step fix</h2>
           <ol>
             <li><strong>Name the variables and the design.</strong> Say what X, M, and Y are, whether M was measured before Y, and whether the data are experimental or observational.</li>
             <li><strong>Report the indirect effect.</strong> The quantity of interest is usually the product of the X-to-M path and the M-to-Y path, or a comparable indirect-effect estimate. Give the estimate and a confidence interval. Bootstrap intervals are commonly used because the product of two coefficients is not normally distributed.</li>
-            <li><strong>Report the other paths the reader needs.</strong> Include the X-to-M path, the M-to-Y path, and the direct and total effects, with standard errors or intervals. Italicize statistical symbols in APA style, for example <em>b</em> and CI.</li>
-            <li><strong>Say how the interval was obtained.</strong> Name the method, the number of bootstrap samples if you used resampling, and the software. Do not report only “the Sobel test was significant” unless that is truly the analysis you ran, and even then give the estimate.</li>
-            <li><strong>Do not over-label the result.</strong> Prefer “the indirect effect was …” over “full mediation” or “partial mediation,” unless you define those labels and the evidence matches the definition. A nonsignificant direct effect is not proof of complete mediation.</li>
+            <li><strong>Report the other paths the reader needs.</strong> Include the X-to-M path, the M-to-Y path, and the direct and total effects, with standard errors or intervals. Italicize statistical symbols in APA style, for example <em>b</em>, <em>SE</em>, and <em>p</em>. Do not italicize CI.</li>
+            <li><strong>Say how the interval was obtained.</strong> Name the method, the number of bootstrap samples if you used resampling, and the software. The Sobel test assumes that the product of the two path coefficients is normally distributed. That assumption is often poor, especially in smaller samples, so a Sobel result is a weak basis for the indirect effect. Prefer a bootstrapped confidence interval. Do not report only “the Sobel test was significant” unless that is truly the analysis you ran, and even then give the estimate.</li>
+            <li><strong>Do not over-label the result.</strong> Prefer “the indirect effect was …” over “full mediation” or “partial mediation,” unless you define those labels and the evidence matches the definition. A non-significant direct effect is not proof of complete mediation.</li>
             <li><strong>Keep causal language matched to the design.</strong> If X was not manipulated, write that the results are consistent with the proposed indirect association, not that X caused Y through M.</li>
             <li><strong>Use one reporting sentence.</strong> Hypothetical example: “The indirect association of training with later score through self-efficacy was 0.18 (95% bootstrap CI 0.05 to 0.34, 5,000 samples). The data are observational, so this is not a causal estimate.”</li>
           </ol>

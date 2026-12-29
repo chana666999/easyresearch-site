@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -43,15 +43,15 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul class="nav-list">
-          <li class="nav-cta"><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav-menu">Get help / Free 3-point check</a></li>
+          <li class="nav-cta"><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav-menu">Get help on Upwork</a></li>
           <li><a href="/articles" aria-current="page">Problems</a></li>
           <li><a href="/#help">What we help with</a></li>
           <li><a href="/#check">Free 3-point check</a></li>
-          <li><a href="/#newsletter">Newsletter</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
         </ul>
       </nav>
       <div class="header-tools">
-        <a class="btn btn-primary btn-nav" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav">Get help / Free 3-point check</a>
+        <a class="btn btn-primary btn-nav" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav">Get help on Upwork</a>
         <div class="lang-toggle" role="group" aria-label="Language"><a href="/articles/likert-scale-statistical-test" aria-current="true" hreflang="en">EN</a><a href="/th/articles/likert-scale-statistical-test" hreflang="th">TH</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">Menu</span>
@@ -81,7 +81,7 @@
           <h2>Step-by-step fix</h2>
           <ol>
             <li><strong>Separate items from scale scores.</strong> If the claim is about one statement, analyze that item as ordinal. If the claim is about a construct score, say how the score was built and how many items it contains.</li>
-            <li><strong>Match the test to the question and the design.</strong> Two independent groups: Mann–Whitney U for one ordinal item; a t-test or Mann–Whitney for a scale score, with the choice stated. Paired measurements: Wilcoxon signed-rank for an ordinal item. Three or more groups: Kruskal–Wallis for an ordinal item. Association: Spearman’s rank correlation for ordinal variables.</li>
+            <li><strong>Match the test to the question and the design.</strong> Two independent groups: Mann–Whitney U for one ordinal item; a t-test or Mann–Whitney for a scale score, with the choice stated. For one ordinal item with predictors, ordinal logistic regression keeps the ordered categories. Paired measurements: Wilcoxon signed-rank for an ordinal item. For paired summed scores, use a paired t-test or the Wilcoxon signed-rank test, and say which one you used. Three or more groups: Kruskal–Wallis for an ordinal item. Association: Spearman’s rank correlation for ordinal variables.</li>
             <li><strong>If you treat a scale score as continuous, check the usual model assumptions</strong> on that score, such as residual plots for a t-test or regression. Do not skip the design just because the response options were Likert-type.</li>
             <li><strong>Do not turn the item into categories only to force a chi-square test</strong> unless the question is really about category counts. Collapsing “agree” and “strongly agree” throws away order.</li>
             <li><strong>Report the coding.</strong> Give the response anchors, whether items were reverse-coded, and whether the analysis used the item or the scale score.</li>

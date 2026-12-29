@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -43,15 +43,15 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
         <ul class="nav-list">
-          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></li>
+          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ปรึกษาทาง LINE</a></li>
           <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
           <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
           <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
-          <li><a href="/th#newsletter">จดหมายข่าว</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
         </ul>
       </nav>
       <div class="header-tools">
-        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a>
+        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ปรึกษาทาง LINE</a>
         <div class="lang-toggle" role="group" aria-label="Language"><a href="/articles/likert-scale-statistical-test" hreflang="en">EN</a><a href="/th/articles/likert-scale-statistical-test" aria-current="true" hreflang="th">TH</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">เมนู</span>
@@ -81,7 +81,7 @@
           <h2>ขั้นตอนแก้</h2>
           <ol>
             <li><strong>แยกข้อคำถามออกจากคะแนนมาตร</strong> ถ้าข้อสรุปเกี่ยวกับข้อความเดียว ให้วิเคราะห์ข้อนั้นแบบมาตรอันดับ ถ้าข้อสรุปเกี่ยวกับคะแนนของสิ่งที่วัด ให้บอกว่าสร้างคะแนนอย่างไรและมีกี่ข้อ</li>
-            <li><strong>จับคู่สถิติกับคำถามและแบบแผน</strong> สองกลุ่มอิสระ: Mann–Whitney U สำหรับข้อเรียงอันดับหนึ่งข้อ ส่วนคะแนนมาตรใช้ t-test หรือ Mann–Whitney ได้ แต่ต้องระบุว่าเลือกแบบใด การวัดคู่: Wilcoxon signed-rank สำหรับข้อเรียงอันดับ สามกลุ่มขึ้นไป: Kruskal–Wallis สำหรับข้อเรียงอันดับ ความสัมพันธ์: สหสัมพันธ์อันดับของ Spearman สำหรับตัวแปรเรียงอันดับ</li>
+            <li><strong>จับคู่สถิติกับคำถามและแบบแผน</strong> สองกลุ่มอิสระ: Mann–Whitney U สำหรับข้อเรียงอันดับหนึ่งข้อ ส่วนคะแนนมาตรใช้ t-test หรือ Mann–Whitney ได้ แต่ต้องระบุว่าเลือกแบบใด ถ้าข้อเรียงอันดับหนึ่งข้อมีตัวแปรทำนาย การถดถอยโลจิสติกแบบอันดับ (ordinal logistic regression) คงหมวดที่เรียงลำดับไว้ การวัดคู่: Wilcoxon signed-rank สำหรับข้อเรียงอันดับ สำหรับคะแนนรวมที่วัดเป็นคู่ ใช้ paired t-test หรือ Wilcoxon signed-rank และระบุว่าใช้แบบใด สามกลุ่มขึ้นไป: Kruskal–Wallis สำหรับข้อเรียงอันดับ ความสัมพันธ์: สหสัมพันธ์อันดับของ Spearman สำหรับตัวแปรเรียงอันดับ</li>
             <li><strong>ถ้าปฏิบัติต่อคะแนนมาตรเสมือนต่อเนื่อง ให้ตรวจข้อตกลงของโมเดล</strong> เช่น กราฟส่วนเหลือของ t-test หรือการถดถอย อย่าข้ามแบบแผนเพียงเพราะตัวเลือกตอบเป็นแบบลิเคิร์ต</li>
             <li><strong>อย่ายุบข้อเป็นหมวดเพียงเพื่อใช้ไคสแควร์</strong> เว้นแต่คำถามเป็นเรื่องจำนวนในแต่ละหมวดจริง การรวม “เห็นด้วย” กับ “เห็นด้วยอย่างยิ่ง” ทำให้เสียลำดับ</li>
             <li><strong>รายงานการให้รหัส</strong> ระบุข้อความของตัวเลือก ว่ากลับรหัสข้อใดหรือไม่ และวิเคราะห์ที่ระดับข้อหรือคะแนนมาตร</li>
