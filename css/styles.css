@@ -701,6 +701,18 @@ a:hover {
   color: var(--ink-soft);
 }
 
+.references {
+  margin-top: 1.6em;
+}
+
+.references ol {
+  padding-left: 1.2rem;
+}
+
+.references li + li {
+  margin-top: 0.55em;
+}
+
 .help-box {
   background: var(--clay-soft);
   border: 1px solid #ebcfc2;

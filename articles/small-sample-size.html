@@ -67,23 +67,31 @@
           <p>The study has a small sample: a pilot, a rare population, a thesis deadline, or a hard-to-reach group. You worry that the analysis is invalid, or you are tempted to change the test, drop cases, or over-interpret a p-value.</p>
 
           <h2>Why it happens</h2>
-          <p>Sample size affects two different things. <strong>Precision</strong> is how tightly you can estimate a mean, difference, or association. <strong>Power</strong> is the chance of detecting an effect of a given size if it is real. Small n hurts both. A second problem is folklore: rules such as “n &lt; 30 means you must use a nonparametric test” skip the actual assumptions, which are usually about residuals, outliers, and measurement scale, not a magic cutoff.</p>
+          <p>Sample size affects two different things. <strong>Precision</strong> is how tightly you can estimate a mean, difference, or association. <strong>Power</strong> is the chance of detecting an effect of a given size if it is real. Small n hurts both. Hypothetical example: for a two-sided independent-samples t-test with α = .05 and a medium effect of Cohen’s d = 0.50, power is about .19 with 10 people per group, about .34 with 20 per group, and about .80 with 64 per group. A second problem is folklore: rules such as “n &lt; 30 means you must use a nonparametric test” skip the actual assumptions, which are usually about residuals, outliers, and measurement scale, not a magic cutoff.</p>
 
           <h2>Step-by-step fix</h2>
           <ol>
             <li><strong>Split the question.</strong> Ask “Can I estimate this with useful precision?” and “Could this study detect a plausible effect?” A study can fail the second question and still give a useful, wide estimate.</li>
             <li><strong>Report confidence intervals.</strong> Wide intervals are the honest result of a small sample. They show which effect sizes remain compatible with the data.</li>
-            <li><strong>Check assumptions on the data you have.</strong> Look at plots, outliers, and the measurement scale. Do not switch to a rank test only because n is small. Use a nonparametric or exact method when it matches the question and the scale, or when the parametric assumptions are clearly untenable.</li>
-            <li><strong>Use exact methods when counts are tiny and the test supports them.</strong> Fisher’s exact test is the usual example for a 2×2 table with small expected counts.</li>
+            <li><strong>Check assumptions on the data you have.</strong> Look at plots, outliers, and the measurement scale. With very small samples, plots and normality tests have little power to detect problems, so also consider what is known about the measure and the population, and consider a method that relies on fewer distributional assumptions. Do not switch to a rank test only because n is small. Use a nonparametric or exact method when it matches the question and the scale, or when the parametric assumptions are clearly untenable.</li>
+            <li><strong>Use exact or permutation methods when samples are tiny and the test supports them.</strong> Fisher’s exact test is the usual example for a 2×2 table with small expected counts, and exact versions of rank tests or permutation tests can be used for continuous outcomes.</li>
             <li><strong>Keep the model simple.</strong> Many covariates, interactions, or subgroups will overfit a small sample. Each extra parameter spends information you do not have.</li>
             <li><strong>Do not delete inconvenient cases without a rule set in advance.</strong> Outlier handling after seeing the p-value is a different study from the one you planned.</li>
             <li><strong>Say when the study cannot answer the question.</strong> A pilot can estimate variance and test procedures for a larger study. It rarely settles a confirmatory claim. Write that limit in the discussion.</li>
           </ol>
           <p class="note">If you have not collected the data yet, the better fix is a sample-size plan tied to the smallest effect you care about, the design, and the planned analysis — not a round number copied from another thesis.</p>
 
+          <div class="references">
+            <h2>References</h2>
+            <ol>
+              <li>Cohen, J. (1992). A power primer. <em>Psychological Bulletin, 112</em>(1), 155–159. <a href="https://doi.org/10.1037/0033-2909.112.1.155">https://doi.org/10.1037/0033-2909.112.1.155</a></li>
+              <li>Button, K. S., Ioannidis, J. P. A., Mokrysz, C., Nosek, B. A., Flint, J., Robinson, E. S. J., &amp; Munafò, M. R. (2013). Power failure: Why small sample size undermines the reliability of neuroscience. <em>Nature Reviews Neuroscience, 14</em>(5), 365–376. <a href="https://doi.org/10.1038/nrn3475">https://doi.org/10.1038/nrn3475</a></li>
+            </ol>
+          </div>
+
           <div class="help-box">
             <h2>When to get help</h2>
-            <p>Get help for a power or precision calculation, for clustered or repeated-measures designs, or when a committee asks you to defend n. Consulting can review the plan. It cannot create information that a small sample does not contain.</p>
+            <p>Get help for a power or precision calculation, for clustered or repeated-measures designs, or when a committee asks you to justify the sample size you used. Consulting can review the plan. It cannot create information that a small sample does not contain.</p>
             <div class="cta-row">
               <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener">Hire me on Upwork</a>
             </div>

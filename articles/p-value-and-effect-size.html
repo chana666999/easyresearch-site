@@ -72,14 +72,24 @@
           <h2>Step-by-step fix</h2>
           <ol>
             <li><strong>State the null hypothesis in words.</strong> Example: “In the population, the two group means are equal.” The p-value is tied to that statement and to the model behind the test.</li>
-            <li><strong>Read p as a tail probability under the null.</strong> If the null model were true, p is the probability of a result at least as extreme as the one observed. It is not the probability that the null is true, and it is not the probability that you are wrong.</li>
+            <li><strong>Read p as a tail probability under the null.</strong> If the null hypothesis were true and the test’s assumptions held, p is the probability of obtaining a result at least as extreme as the one observed. It is not the probability that the null is true, and it is not the probability that you are wrong.</li>
             <li><strong>Do not treat .05 as a cliff.</strong> p = .049 and p = .051 are almost the same evidence. Report the actual p-value, not only “significant” or “n.s.”</li>
-            <li><strong>Put an effect size next to every p-value.</strong> Common choices: Cohen’s <em>d</em> or a raw mean difference for two means; <em>r</em> for a correlation; an odds ratio or risk difference for a binary outcome; eta-squared or omega-squared for ANOVA. Prefer the raw difference when the units are meaningful (points, minutes, millimetres of mercury).</li>
-            <li><strong>Report a confidence interval.</strong> The interval shows the range of values compatible with the data under the model. A wide interval means the estimate is imprecise, even if p is small or large.</li>
+            <li><strong>Put an effect size next to every p-value.</strong> Common choices: Cohen’s <em>d</em> or a raw mean difference for two means; <em>r</em> for a correlation; an odds ratio or risk difference for a binary outcome; eta-squared or omega-squared for ANOVA. Prefer the raw difference when the units are meaningful (points, minutes, millimeters of mercury).</li>
+            <li><strong>Report a confidence interval.</strong> The interval shows the range of values compatible with the data under the model. A wide interval means the estimate is imprecise, even if p is small or large. A 95% confidence interval does not mean there is a 95% probability that this particular interval contains the true value. When a result is nonsignificant, a narrow interval around zero suggests the effect is small, whereas a wide interval means the study cannot rule out meaningful effects.</li>
             <li><strong>Separate statistical significance from practical importance.</strong> A large sample can make a tiny difference statistically significant. A small sample can miss a difference that would matter in practice.</li>
-            <li><strong>Write one plain-language sentence.</strong> Include the estimate, the interval, n, and what the result does not prove. Example: “The intervention group scored 3.1 points higher on average (95% CI 0.4 to 5.8, p = .024, n = 86). The interval still includes small effects.”</li>
+            <li><strong>If you ran several tests, say how many and why.</strong> The chance of at least one p &lt; .05 rises with the number of tests, so consider an adjustment such as Bonferroni or Holm for confirmatory tests, and label unadjusted exploratory findings as exploratory. Report all tests you ran, not only the significant ones.</li>
+            <li><strong>Write one plain-language sentence.</strong> Include the estimate, the interval, n, and what the result does not prove. Hypothetical example: “The intervention group scored 3.1 points higher on average (95% CI 0.4 to 5.8, p = .024, N = 86 across both groups). Because the lower bound is only 0.4 points, the data are also compatible with a very small difference.”</li>
           </ol>
           <p class="note">A nonsignificant result is not proof of no effect. It means the data are compatible with a range of effects, including zero and possibly including effects you would care about.</p>
+
+          <div class="references">
+            <h2>References</h2>
+            <ol>
+              <li>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. <em>The American Statistician, 70</em>(2), 129–133. <a href="https://doi.org/10.1080/00031305.2016.1154108">https://doi.org/10.1080/00031305.2016.1154108</a></li>
+              <li>Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for t-tests and ANOVAs. <em>Frontiers in Psychology, 4</em>, 863. <a href="https://doi.org/10.3389/fpsyg.2013.00863">https://doi.org/10.3389/fpsyg.2013.00863</a></li>
+              <li>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics, 6</em>(2), 65–70. <a href="https://www.jstor.org/stable/4615733">https://www.jstor.org/stable/4615733</a></li>
+            </ol>
+          </div>
 
           <div class="help-box">
             <h2>When to get help</h2>
