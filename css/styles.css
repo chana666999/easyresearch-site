@@ -511,6 +511,11 @@ a:hover {
   position: relative;
 }
 
+.check-service {
+  margin: 0 0 16px;
+  color: rgba(246, 241, 231, 0.9);
+}
+
 .check-steps li::before {
   counter-increment: step;
   content: counter(step);

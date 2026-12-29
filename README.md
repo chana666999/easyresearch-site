@@ -54,6 +54,16 @@ To add an article:
 
 The six “What we help with” cards on the landing pages are placeholders and are safe to edit.
 
+## Free 3-point check
+
+The homepage section is both a self-check list and a free service. Readers can use the three points on their own work, or send the work in for a free check of those same points:
+
+1. Research question and method fit
+2. Right statistical test for the data and design
+3. Results reported correctly, including effect size and confidence interval
+
+English CTA: message the Upwork profile. Thai CTA: send the work on LINE `@620wcmax`.
+
 ## Contact buttons
 
 - English primary CTA: **Hire me on Upwork** → `https://www.upwork.com/freelancers/~0128673c5bd2d91654`
