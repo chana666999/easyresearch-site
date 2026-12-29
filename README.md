@@ -46,6 +46,7 @@ These English articles, and their Thai counterparts, are **drafts**. They are ac
 5. `articles/mediation-analysis-apa.html` — reporting mediation analysis in APA style
 6. `articles/likert-scale-statistical-test.html` — which statistical test for Likert scale data
 7. `articles/nonsignificant-results.html` — how to write up non-significant results
+8. `articles/ioc-content-validity.html` — how to calculate IOC and check content validity
 
 Thai copies live under `th/articles/` with the same file names.
 
@@ -54,7 +55,10 @@ To add an article:
 1. Copy `articles/_template.html` to `articles/your-slug.html`.
 2. Copy `th/articles/_template.html` to `th/articles/your-slug.html`.
 3. Replace `SLUG` and the placeholder copy. Keep the article structure: problem, why it happens, step-by-step fix, further reading, and when to get help. Use only sources you have opened and checked. If the article cites those sources in the body, the heading can be References / เอกสารอ้างอิง instead.
-4. Add a card on `articles/index.html`, `th/articles/index.html`, and the landing pages if the article should be featured.
+4. Keep the TH/EN switch on both pages, and point each language to the same article in the other language. Do not send the switch to the other home page or article index.
+5. Keep reciprocal hreflang alternates on both pages: `en`, `th`, and `x-default` pointing to the English URL. Keep the canonical URL in the same style as the other articles.
+6. Add both URLs to `sitemap.xml`, each with `xhtml:link` alternates for `en`, `th`, and `x-default`.
+7. Add a card on `articles/index.html`, `th/articles/index.html`, and the landing pages if the article should be featured.
 
 The six “What we help with” cards on the landing pages are placeholders and are safe to edit.
 
