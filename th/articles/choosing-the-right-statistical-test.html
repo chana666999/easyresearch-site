@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>เลือกสถิติให้ถูกตัว — พี่ฝนทำวิจัย</title>
+  <meta name="description" content="วิธีเลือกสถิติจากคำถามวิจัย ชนิดของตัวแปรผล และแบบแผนการศึกษา">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <li><a href="/th#newsletter">จดหมายข่าว</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/choosing-the-right-statistical-test" hreflang="en">EN</a>
+          <a href="/th/articles/choosing-the-right-statistical-test" aria-current="true" hreflang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>เลือกสถิติ</span>
+          </nav>
+          <span class="draft-pill">ฉบับร่าง — เปลี่ยนก่อนเปิดเว็บ</span>
+          <h1>เลือกสถิติให้ถูกตัว</h1>
+          <p class="lead">สถิติตามหลังคำถาม ตัวแปรผล และแบบแผนการศึกษา เมนูในโปรแกรมมาทีหลัง</p>
+          <p class="meta">หมวด: สถิติ / SPSS / R · อ่านประมาณ 7 นาที</p>
+        </div>
+      </header>
+
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>ปัญหา</h2>
+          <p>มีคำถามวิจัยและตารางข้อมูลแล้ว แต่ยังไม่แน่ใจว่าจะใช้ t-test, ANOVA, ไคสแควร์ สหสัมพันธ์ หรือการถดถอย การเลือกผิดตระกูลทำให้ตอบคนละคำถาม แม้โปรแกรมจะคำนวณค่า p ออกมาได้</p>
+
+          <h2>ทำไมถึงเกิด</h2>
+          <p>หลายวิชาสอนสถิติเป็นรายชื่อวิธี ในทางปฏิบัติ การเลือกขึ้นกับสามอย่างที่อยู่เหนือโปรแกรม คือ อยากรู้อะไร วัดตัวแปรผลแบบไหน และเก็บข้อมูลมาอย่างไร อีกปัญหาคือเปลี่ยนสถิติหลังเห็นผล ซึ่งเท่ากับเปลี่ยนคำถามหลังมีข้อมูลแล้ว</p>
+
+          <h2>ขั้นตอนแก้</h2>
+          <ol>
+            <li><strong>เขียนคำถามเป็นประโยคเดียว</strong> กำลังเปรียบเทียบกลุ่ม ติดตามการเปลี่ยนแปลงในคนเดิม หรือดูความสัมพันธ์</li>
+            <li><strong>ระบุตัวแปรผล</strong> เป็นค่าต่อเนื่อง ค่าสองทาง มาตรอันดับ จำนวนนับ หรือระยะเวลาจนเกิดเหตุการณ์</li>
+            <li><strong>ระบุแบบแผน</strong> กลุ่มอิสระ การวัดซ้ำในหน่วยเดิม หรือความสัมพันธ์เชิงสังเกต การวัดสองครั้งในคนเดียวกันไม่ใช่สองกลุ่มอิสระ</li>
+            <li><strong>นับตัวทำนาย</strong> ตัวแปรจัดกลุ่มตัวเดียว คนละปัญหากับหลายตัวทำนาย ตัวแปรร่วม หรือปฏิสัมพันธ์</li>
+            <li><strong>เลือกตระกูลสถิติก่อน แล้วค่อยตรวจข้อตกลงเบื้องต้น</strong>
+              <ul>
+                <li>สองกลุ่มอิสระ ผลต่อเนื่อง: independent-samples t-test ถ้าความแปรปรวนต่างกันมาก ให้พิจารณา Welch</li>
+                <li>วัดสองครั้งในหน่วยเดิม: paired t-test</li>
+                <li>สามกลุ่มอิสระขึ้นไป: one-way ANOVA</li>
+                <li>ตัวแปรจัดกลุ่มสองตัว: ไคสแควร์ หรือ Fisher’s exact เมื่อค่าคาดหมายต่ำ</li>
+                <li>ตัวแปรต่อเนื่องสองตัว: สหสัมพันธ์หรือการถดถอยอย่างง่าย</li>
+                <li>ผลหนึ่งตัวกับหลายตัวทำนาย: การถดถอย ใช้แบบเชิงเส้นเมื่อผลต่อเนื่อง และโลจิสติกเมื่อผลเป็นสองทาง</li>
+              </ul>
+            </li>
+            <li><strong>ถ้าข้อตกลงเบื้องต้นไม่ผ่าน ให้คงคำถามเดิม</strong> พิจารณาแปลงค่า วิธีที่ทนทาน หรือสถิติไร้พารามิเตอร์ที่ยังตรงแบบแผน อย่าเปลี่ยนสถิติเพียงเพื่อให้ได้ p &lt; .05</li>
+            <li><strong>ถ้าเป็นการยืนยันสมมติฐาน ให้เขียนแผนวิเคราะห์ก่อนดูค่า p</strong> งานสำรวจทำได้ แต่ต้องระบุว่าเป็นการสำรวจ</li>
+          </ol>
+          <p class="note">ข้อคำถามลิเคิร์ตรายข้อเป็นมาตรอันดับ คะแนนรวมหลายข้อมักถูกปฏิบัติเสมือนต่อเนื่องได้ แต่ต้องอธิบายได้ ไม่ใช่กฎอัตโนมัติ</p>
+
+          <div class="help-box">
+            <h2>เมื่อไรควรขอความช่วยเหลือ</h2>
+            <p>ขอความช่วยเหลือเมื่อแบบแผนซ้อนกันหรือติดตามระยะยาว ตัวแปรผลเป็นจำนวนนับหรือระยะเวลาจนเกิดเหตุ ต้องใช้ SEM, CFA, IRT หรืออภิวิเคราะห์ หรือกรรมการขอให้ชี้แจงสถิติ การปรึกษาช่วยตรวจแผนและแปลผล ไม่ใช่การเขียนวิทยานิพนธ์แทน</p>
+            <div class="cta-row">
+              <a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener">ปรึกษาผ่าน LINE</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">ปัญหา → สาเหตุ → ขั้นตอนแก้ → เมื่อไรควรขอความช่วยเหลือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/th/articles/p-value-and-effect-size">ถัดไป: ค่า p และขนาดอิทธิพล</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>คลังแก้ปัญหาวิจัยและสถิติฟรี และบริการปรึกษาเมื่อต้องการความช่วยเหลือเพิ่ม</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li>
+        <li><a href="/articles/choosing-the-right-statistical-test">English</a></li>
+        <li><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

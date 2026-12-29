@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Interpreting a p-value and effect size — Easy Research</title>
+  <meta name="description" content="What a p-value means, what it does not mean, and why effect size and confidence intervals belong next to it.">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/p-value-and-effect-size">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/p-value-and-effect-size">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <li><a href="/#newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="/articles/p-value-and-effect-size" aria-current="true" hreflang="en">EN</a>
+          <a href="/th/articles/p-value-and-effect-size" hreflang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>p-value and effect size</span>
+          </nav>
+          <span class="draft-pill">Draft — replace before launch</span>
+          <h1>Interpreting a p-value and effect size</h1>
+          <p class="lead">A p-value is about compatibility with a null model. The size of the effect is a separate question.</p>
+          <p class="meta">Category: Data analysis &amp; interpretation · About 6 minutes</p>
+        </div>
+      </header>
+
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>The problem</h2>
+          <p>The output says <em>p</em> = .03 or <em>p</em> = .21, and the next sentence in the thesis is either “the hypothesis is proven” or “there is no effect.” Both readings go beyond what a p-value can support.</p>
+
+          <h2>Why it happens</h2>
+          <p>p-values are required in many reports and easy to extract from software. They are also widely misdefined. A small p is treated as a large effect, and a large p is treated as evidence that the null is true. Sample size drives the p-value as much as the size of the difference does, so the same effect can look “significant” in a large study and “nonsignificant” in a small one.</p>
+
+          <h2>Step-by-step fix</h2>
+          <ol>
+            <li><strong>State the null hypothesis in words.</strong> Example: “In the population, the two group means are equal.” The p-value is tied to that statement and to the model behind the test.</li>
+            <li><strong>Read p as a tail probability under the null.</strong> If the null model were true, p is the probability of a result at least as extreme as the one observed. It is not the probability that the null is true, and it is not the probability that you are wrong.</li>
+            <li><strong>Do not treat .05 as a cliff.</strong> p = .049 and p = .051 are almost the same evidence. Report the actual p-value, not only “significant” or “n.s.”</li>
+            <li><strong>Put an effect size next to every p-value.</strong> Common choices: Cohen’s <em>d</em> or a raw mean difference for two means; <em>r</em> for a correlation; an odds ratio or risk difference for a binary outcome; eta-squared or omega-squared for ANOVA. Prefer the raw difference when the units are meaningful (points, minutes, millimetres of mercury).</li>
+            <li><strong>Report a confidence interval.</strong> The interval shows the range of values compatible with the data under the model. A wide interval means the estimate is imprecise, even if p is small or large.</li>
+            <li><strong>Separate statistical significance from practical importance.</strong> A large sample can make a tiny difference statistically significant. A small sample can miss a difference that would matter in practice.</li>
+            <li><strong>Write one plain-language sentence.</strong> Include the estimate, the interval, n, and what the result does not prove. Example: “The intervention group scored 3.1 points higher on average (95% CI 0.4 to 5.8, p = .024, n = 86). The interval still includes small effects.”</li>
+          </ol>
+          <p class="note">A nonsignificant result is not proof of no effect. It means the data are compatible with a range of effects, including zero and possibly including effects you would care about.</p>
+
+          <div class="help-box">
+            <h2>When to get help</h2>
+            <p>Get help if you need to choose an effect-size measure for a complex model, if reviewers asked for confidence intervals you do not know how to extract, or if several tests were run and you are unsure how to report them. Consulting is for interpretation and reporting, not for rewriting results to look stronger.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener">Hire me on Upwork</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">Problem → why it happens → step-by-step fix → when to get help.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+          <p><a href="/articles/small-sample-size">Next: small sample size</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid consulting when you need it.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/articles">Problem fixes</a></li>
+        <li><a href="/privacy">Privacy / PDPA</a></li>
+        <li><a href="/th/articles/p-value-and-effect-size">ภาษาไทย</a></li>
+        <li><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener">Upwork</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

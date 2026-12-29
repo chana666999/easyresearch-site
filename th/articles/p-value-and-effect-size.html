@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>แปลค่า p และขนาดอิทธิพล — พี่ฝนทำวิจัย</title>
+  <meta name="description" content="ค่า p บอกอะไร ไม่ได้บอกอะไร และทำไมต้องรายงานขนาดอิทธิพลกับช่วงความเชื่อมั่นคู่กัน">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/p-value-and-effect-size">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <li><a href="/th#newsletter">จดหมายข่าว</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/p-value-and-effect-size" hreflang="en">EN</a>
+          <a href="/th/articles/p-value-and-effect-size" aria-current="true" hreflang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>ค่า p และขนาดอิทธิพล</span>
+          </nav>
+          <span class="draft-pill">ฉบับร่าง — เปลี่ยนก่อนเปิดเว็บ</span>
+          <h1>แปลค่า p และขนาดอิทธิพล</h1>
+          <p class="lead">ค่า p พูดถึงความเข้ากันได้กับโมเดลภายใต้สมมติฐานหลัก ขนาดของผลเป็นคนละคำถาม</p>
+          <p class="meta">หมวด: วิเคราะห์และแปลผล · อ่านประมาณ 6 นาที</p>
+        </div>
+      </header>
+
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>ปัญหา</h2>
+          <p>ผลออกมาเป็น <em>p</em> = .03 หรือ <em>p</em> = .21 แล้วประโยคถัดไปในเล่มคือ “พิสูจน์สมมติฐานแล้ว” หรือ “ไม่มีผล” ทั้งสองแบบเกินสิ่งที่ค่า p รองรับได้</p>
+
+          <h2>ทำไมถึงเกิด</h2>
+          <p>หลายรายงานบังคับให้ใส่ค่า p และโปรแกรมดึงออกมาได้ง่าย แต่คนนิยามผิดบ่อย ค่า p ที่เล็กถูกอ่านว่าผลใหญ่ และค่า p ที่ใหญ่ถูกอ่านว่าสมมติฐานหลักเป็นจริง ขนาดตัวอย่างมีผลต่อค่า p พอๆ กับขนาดของความต่าง ผลขนาดเดียวกันจึงอาจ “มีนัยสำคัญ” ในงานตัวอย่างใหญ่ และ “ไม่มีนัยสำคัญ” ในงานตัวอย่างเล็ก</p>
+
+          <h2>ขั้นตอนแก้</h2>
+          <ol>
+            <li><strong>เขียนสมมติฐานหลักเป็นภาษาคน</strong> เช่น “ในประชากร ค่าเฉลี่ยของสองกลุ่มเท่ากัน” ค่า p ผูกกับข้อความนี้และโมเดลของสถิติที่ใช้</li>
+            <li><strong>อ่าน p เป็นความน่าจะเป็นที่หางภายใต้สมมติฐานหลัก</strong> ถ้าโมเดลสมมติฐานหลักเป็นจริง p คือความน่าจะเป็นที่จะได้ผลสุดขั้วอย่างน้อยเท่าที่สังเกต ไม่ใช่ความน่าจะเป็นที่สมมติฐานหลักเป็นจริง และไม่ใช่ความน่าจะเป็นที่คุณผิด</li>
+            <li><strong>อย่าถือ .05 เป็นหน้าผา</strong> p = .049 กับ p = .051 ให้หลักฐานใกล้กัน รายงานค่า p จริง ไม่ใช่แค่ “มีนัยสำคัญ” หรือ “ไม่มี”</li>
+            <li><strong>วางขนาดอิทธิพลคู่กับค่า p ทุกครั้ง</strong> เช่น Cohen’s <em>d</em> หรือผลต่างค่าเฉลี่ยดิบ, <em>r</em> สำหรับสหสัมพันธ์, odds ratio สำหรับผลสองทาง, eta-squared หรือ omega-squared สำหรับ ANOVA ถ้าหน่วยมีความหมาย ให้รายงานผลต่างดิบด้วย</li>
+            <li><strong>รายงานช่วงความเชื่อมั่น</strong> ช่วงนี้บอกค่าที่ยังเข้ากับข้อมูลภายใต้โมเดล ช่วงกว้างแปลว่าประมาณได้ไม่แม่น แม้ p จะเล็กหรือใหญ่</li>
+            <li><strong>แยกนัยสำคัญทางสถิติออกจากความสำคัญในทางปฏิบัติ</strong> ตัวอย่างใหญ่ทำให้ความต่างเล็กน้อยมีนัยสำคัญได้ ตัวอย่างเล็กอาจพลาดความต่างที่สำคัญในงานจริง</li>
+            <li><strong>เขียนประโยคภาษาคนหนึ่งประโยค</strong> ใส่ค่าประมาณ ช่วง n และสิ่งที่ผลไม่ได้พิสูจน์</li>
+          </ol>
+          <p class="note">ผลที่ไม่มีนัยสำคัญไม่ใช่หลักฐานว่าไม่มีผล แปลว่าข้อมูลยังเข้ากับช่วงของผลหลายค่า รวมทั้งศูนย์ และอาจรวมผลที่คุณใส่ใจด้วย</p>
+
+          <div class="help-box">
+            <h2>เมื่อไรควรขอความช่วยเหลือ</h2>
+            <p>ขอความช่วยเหลือเมื่อต้องเลือกขนาดอิทธิพลในโมเดลซับซ้อน ผู้ประเมินขอช่วงความเชื่อมั่นแต่ดึงจากโปรแกรมไม่เป็น หรือรันหลายการทดสอบแล้วไม่แน่ใจว่าจะรายงานอย่างไร การปรึกษาเป็นการแปลผลและรายงาน ไม่ใช่การเขียนผลให้ดูแข็งแรงขึ้น</p>
+            <div class="cta-row">
+              <a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener">ปรึกษาผ่าน LINE</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">ปัญหา → สาเหตุ → ขั้นตอนแก้ → เมื่อไรควรขอความช่วยเหลือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/th/articles/small-sample-size">ถัดไป: กลุ่มตัวอย่างขนาดเล็ก</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>คลังแก้ปัญหาวิจัยและสถิติฟรี และบริการปรึกษาเมื่อต้องการความช่วยเหลือเพิ่ม</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li>
+        <li><a href="/articles/p-value-and-effect-size">English</a></li>
+        <li><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

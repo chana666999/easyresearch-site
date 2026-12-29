@@ -1,2 +1,89 @@
-# easyresearch-site
-Easy Research (พี่ฝนทำวิจัย) website
+# Easy Research (พี่ฝนทำวิจัย)
+
+Static bilingual site for Easy Research, owned by Chana Kums. English is the default language at `/`. Thai is at `/th`.
+
+The site is a free help resource for research and statistics problems, plus paid consulting. This repository is the v1 landing page, a problem→solution article index, three draft articles, and a privacy placeholder.
+
+**This site is not public yet.** Every page has `<meta name="robots" content="noindex, nofollow">`, `robots.txt` disallows all crawlers, and `vercel.json` sends `X-Robots-Tag: noindex, nofollow`.
+
+## Hosting
+
+Host on **Vercel** from this GitHub repo (project `easyresearch-site`, Hobby, framework preset **Other**). There is no build step. Vercel serves the HTML, CSS, and JS at the repo root.
+
+`vercel.json` turns on clean URLs, so `/articles/small-sample-size` maps to `articles/small-sample-size.html`.
+
+Local preview:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open `http://127.0.0.1:4173/` (English) and `http://127.0.0.1:4173/th/` (Thai).
+
+## Pages
+
+| Path | Purpose |
+| --- | --- |
+| `/` | English landing page |
+| `/th/` | Thai landing page |
+| `/articles/` | English problem→solution index |
+| `/th/articles/` | Thai problem→solution index |
+| `/articles/_template.html` | English article template (copy this; do not link it in the nav) |
+| `/th/articles/_template.html` | Thai article template |
+| `/privacy` | PDPA / privacy placeholder |
+| `/th/privacy` | Thai privacy placeholder |
+
+Article pages follow one structure: problem statement, why it happens, step-by-step fix, when to get help, and a contact CTA.
+
+## Draft articles (swap later)
+
+These three English articles, and their Thai counterparts, are **drafts**. They are accurate starter copy so the template can be reviewed. Replace the body text before launch if newer articles are ready. Each draft page shows a “Draft” label.
+
+1. `articles/choosing-the-right-statistical-test.html` — choosing a statistical test
+2. `articles/p-value-and-effect-size.html` — interpreting a p-value and effect size
+3. `articles/small-sample-size.html` — dealing with a small sample size
+
+Thai copies live under `th/articles/` with the same file names.
+
+To add an article:
+
+1. Copy `articles/_template.html` to `articles/your-slug.html`.
+2. Copy `th/articles/_template.html` to `th/articles/your-slug.html`.
+3. Replace `SLUG` and the placeholder copy.
+4. Add a card on `articles/index.html`, `th/articles/index.html`, and the landing pages if the article should be featured.
+
+The six “What we help with” cards on the landing pages are placeholders and are safe to edit.
+
+## Contact buttons
+
+- English primary CTA: **Hire me on Upwork** → `https://www.upwork.com/freelancers/~0128673c5bd2d91654`
+- Thai primary CTA: **ปรึกษาผ่าน LINE** → `https://line.me/R/ti/p/@620wcmax`
+
+Both open in a new tab with `rel="noopener"`. LINE is shown mainly on the Thai pages.
+
+## beehiiv newsletter embed
+
+The signup form is **not** wired to the beehiiv API. Paste the Subscribe Form snippet by hand.
+
+1. In beehiiv, open **Subscribe Forms** and copy the embed code (iframe or script).
+2. Paste it in **one** of these two equivalent spots, replacing the placeholder inside the comment block:
+   - English home: `index.html`, inside `<!-- BEEHIIV_EMBED -->` … `<!-- /BEEHIIV_EMBED -->` in the `#newsletter` section
+   - Thai home: `th/index.html`, the same `<!-- BEEHIIV_EMBED -->` block
+3. Leave the HTML comments in place so the paste location stays obvious.
+4. Do not add a beehiiv API key or any other secret.
+
+Search the repo for `BEEHIIV_EMBED` to find both blocks.
+
+## Before public launch
+
+Remove the noindex controls only after the owner approves a public launch:
+
+1. Delete `<meta name="robots" content="noindex, nofollow">` from every HTML page.
+2. Replace `robots.txt` with rules that allow crawling, or delete the `Disallow: /` rule.
+3. Remove the `X-Robots-Tag` header block from `vercel.json`.
+4. Remove draft labels if the articles are final.
+5. Replace the privacy placeholders with the full PDPA notice.
+
+## What this repo does not include
+
+No analytics, no backend, no environment variables, and no secrets. Later pages (full article library, services and pricing) can be added as more static HTML files next to the current pages.

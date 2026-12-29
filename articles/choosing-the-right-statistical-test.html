@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Choosing the right statistical test — Easy Research</title>
+  <meta name="description" content="How to choose a statistical test from the research question, outcome type, and study design.">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <li><a href="/#newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="/articles/choosing-the-right-statistical-test" aria-current="true" hreflang="en">EN</a>
+          <a href="/th/articles/choosing-the-right-statistical-test" hreflang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Choosing a test</span>
+          </nav>
+          <span class="draft-pill">Draft — replace before launch</span>
+          <h1>Choosing the right statistical test</h1>
+          <p class="lead">The test follows the question, the outcome, and the design. Software menus come last.</p>
+          <p class="meta">Category: Statistics / SPSS / R · About 7 minutes</p>
+        </div>
+      </header>
+
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>The problem</h2>
+          <p>You have a research question and a spreadsheet, but you are not sure whether to run a t-test, ANOVA, chi-square, correlation, or regression. Picking the wrong family of test can answer a different question from the one you asked, even if the software produces a p-value.</p>
+
+          <h2>Why it happens</h2>
+          <p>Many courses teach tests as a list of named procedures. In practice, the choice depends on three things that sit above the software: what you want to know, what kind of outcome you measured, and how the observations were collected. People also switch tests after seeing results, which changes the question after the data are in.</p>
+
+          <h2>Step-by-step fix</h2>
+          <ol>
+            <li><strong>Write the question in one sentence.</strong> Are you comparing groups, tracking change within the same people, or describing an association?</li>
+            <li><strong>Name the outcome.</strong> Is it continuous (score, time, concentration), binary (yes/no), ordinal (Likert item treated as ranks), a count, or time-to-event?</li>
+            <li><strong>Name the design.</strong> Independent groups, paired or repeated measures, or a purely observational association? Pairing matters: two measurements on the same person are not two independent samples.</li>
+            <li><strong>Count the predictors.</strong> One grouping variable is a different problem from several predictors, covariates, or an interaction.</li>
+            <li><strong>Choose a candidate family, then check assumptions.</strong> Assumptions are a check on a chosen model. They are not a substitute for matching the question.
+              <ul>
+                <li>Two independent groups, continuous outcome: independent-samples t-test. Prefer Welch’s version if the group variances look unequal.</li>
+                <li>Two measurements on the same units: paired t-test.</li>
+                <li>Three or more independent groups: one-way ANOVA, with a planned contrast or a follow-up procedure if you need pairwise detail.</li>
+                <li>Two categorical variables: chi-square test, or Fisher’s exact test when expected counts are small.</li>
+                <li>Two continuous variables: correlation or simple linear regression, depending on whether you only want association or a predictive equation.</li>
+                <li>One outcome and several predictors: regression. Use linear regression for a continuous outcome and logistic regression for a binary outcome.</li>
+              </ul>
+            </li>
+            <li><strong>If assumptions fail, stay with the same question.</strong> Consider a transformation, a robust or Welch-type procedure, or a nonparametric alternative that still matches the design. Do not switch tests just to obtain p &lt; .05.</li>
+            <li><strong>Write the analysis plan before you look at the p-values</strong> if the study is confirmatory. Exploratory work is allowed, but label it as exploratory.</li>
+          </ol>
+          <p class="note">A Likert <em>item</em> is ordinal. A multi-item scale score is often treated as approximately continuous, but that is a measurement decision you should be able to defend, not an automatic rule.</p>
+
+          <div class="help-box">
+            <h2>When to get help</h2>
+            <p>Ask for specialist help if the design is nested or longitudinal, the outcome is a count or time-to-event, you need SEM, CFA, IRT, or meta-analysis, or a committee asked you to justify the test. Consulting can check the plan and the interpretation. It does not replace writing the thesis.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener">Hire me on Upwork</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">Problem → why it happens → step-by-step fix → when to get help.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+          <p><a href="/articles/p-value-and-effect-size">Next: p-values and effect size</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid consulting when you need it.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/articles">Problem fixes</a></li>
+        <li><a href="/privacy">Privacy / PDPA</a></li>
+        <li><a href="/th/articles/choosing-the-right-statistical-test">ภาษาไทย</a></li>
+        <li><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener">Upwork</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
