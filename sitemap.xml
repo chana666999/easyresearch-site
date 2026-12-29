@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://easyresearch-site.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles/p-value-and-effect-size</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/p-value-and-effect-size"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/p-value-and-effect-size"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/p-value-and-effect-size"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/p-value-and-effect-size"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles/small-sample-size</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/small-sample-size"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/small-sample-size"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/small-sample-size"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/small-sample-size</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/small-sample-size"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/small-sample-size"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/small-sample-size"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles/cronbachs-alpha-too-low</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/cronbachs-alpha-too-low"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/cronbachs-alpha-too-low"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/cronbachs-alpha-too-low"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/cronbachs-alpha-too-low</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/cronbachs-alpha-too-low"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/cronbachs-alpha-too-low"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/cronbachs-alpha-too-low"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles/mediation-analysis-apa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/mediation-analysis-apa"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/mediation-analysis-apa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/mediation-analysis-apa"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/mediation-analysis-apa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/mediation-analysis-apa"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/mediation-analysis-apa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/mediation-analysis-apa"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/likert-scale-statistical-test"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/likert-scale-statistical-test</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/likert-scale-statistical-test"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles/nonsignificant-results</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/nonsignificant-results"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/nonsignificant-results"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/nonsignificant-results"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/nonsignificant-results</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/nonsignificant-results"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/nonsignificant-results"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/nonsignificant-results"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/privacy"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/privacy"/>
+  </url>
+</urlset>

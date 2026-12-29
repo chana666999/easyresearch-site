@@ -232,6 +232,26 @@ a:hover {
   gap: 8px;
 }
 
+.btn.btn-nav {
+  display: none;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.nav-cta {
+  display: block;
+}
+
+.nav-cta a {
+  font-weight: 700;
+}
+
+.article-help {
+  margin: 16px 0 0;
+}
+
 .lang-toggle {
   display: inline-flex;
   border: 1px solid var(--line-strong);
@@ -770,6 +790,14 @@ a:hover {
   }
 
   .nav-toggle {
+    display: none;
+  }
+
+  .btn.btn-nav {
+    display: inline-flex;
+  }
+
+  .nav-cta {
     display: none;
   }
 

@@ -4,11 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>เลือกสถิติให้ถูกตัว — พี่ฝนทำวิจัย</title>
-  <meta name="description" content="วิธีเลือกสถิติจากคำถามวิจัย ชนิดของตัวแปรผล และแบบแผนการศึกษา">
+  <title>ควรใช้สถิติตัวไหน เลือกจากคำถามวิจัยและแบบแผน</title>
+  <meta name="description" content="วิธีเลือกสถิติจากคำถามวิจัย ชนิดของตัวแปรผล และแบบแผนการศึกษา รวมถึงข้อมูลมาตรอันดับและการวัดซ้ำ">
+  <meta property="og:title" content="ควรใช้สถิติตัวไหน เลือกจากคำถามวิจัยและแบบแผน">
+  <meta property="og:description" content="วิธีเลือกสถิติจากคำถามวิจัย ชนิดของตัวแปรผล และแบบแผนการศึกษา รวมถึงข้อมูลมาตรอันดับและการวัดซ้ำ">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ควรใช้สถิติตัวไหน เลือกจากคำถามวิจัยและแบบแผน">
+  <meta name="twitter:description" content="วิธีเลือกสถิติจากคำถามวิจัย ชนิดของตัวแปรผล และแบบแผนการศึกษา รวมถึงข้อมูลมาตรอันดับและการวัดซ้ำ">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
   <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test">
   <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">
   <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "เลือกสถิติให้ถูกตัว", "description": "วิธีเลือกสถิติจากคำถามวิจัย ชนิดของตัวแปรผล และแบบแผนการศึกษา รวมถึงข้อมูลมาตรอันดับและการวัดซ้ำ", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +43,7 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
         <ul class="nav-list">
+          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></li>
           <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
           <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
           <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
@@ -35,6 +51,7 @@
         </ul>
       </nav>
       <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a>
         <div class="lang-toggle" role="group" aria-label="ภาษา">
           <a href="/articles/choosing-the-right-statistical-test" hreflang="en">EN</a>
           <a href="/th/articles/choosing-the-right-statistical-test" aria-current="true" hreflang="th">TH</a>
@@ -57,6 +74,7 @@
           <span class="draft-pill">ฉบับร่าง — เปลี่ยนก่อนเปิดเว็บ</span>
           <h1>เลือกสถิติให้ถูกตัว</h1>
           <p class="lead">เลือกสถิติจากคำถามวิจัย ตัวแปรผล และแบบแผนการศึกษา ส่วนเมนูในโปรแกรมเป็นเรื่องที่พิจารณาทีหลัง</p>
+          <p class="article-help"><a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="article-top">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></p>
           <p class="meta">หมวด: สถิติ / SPSS / R · อ่านประมาณ 7 นาที</p>
         </div>
       </header>
@@ -108,7 +126,7 @@
             <h2>เมื่อไรควรขอความช่วยเหลือ</h2>
             <p>ขอความช่วยเหลือเมื่อแบบแผนซ้อนกันหรือติดตามระยะยาว ตัวแปรผลเป็นจำนวนนับหรือระยะเวลาจนเกิดเหตุ ต้องใช้ SEM, CFA, IRT หรืออภิวิเคราะห์ หรือกรรมการขอให้ชี้แจงสถิติ การปรึกษาช่วยตรวจแผนและแปลผล ไม่ใช่การเขียนวิทยานิพนธ์แทน</p>
             <div class="cta-row">
-              <a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener">ปรึกษาผ่าน LINE</a>
+              <a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">ปรึกษาผ่าน LINE</a>
             </div>
           </div>
         </div>
@@ -133,7 +151,7 @@
         <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
         <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li>
         <li><a href="/articles/choosing-the-right-statistical-test">English</a></li>
-        <li><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener">LINE @620wcmax</a></li>
+        <li><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
       </ul>
     </div>
   </footer>

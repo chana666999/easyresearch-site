@@ -37,11 +37,15 @@ Article pages follow one structure: problem statement, why it happens, step-by-s
 
 ## Draft articles (swap later)
 
-These three English articles, and their Thai counterparts, are **drafts**. They are accurate starter copy so the template can be reviewed. Replace the body text before launch if newer articles are ready. Each draft page shows a “Draft” label.
+These English articles, and their Thai counterparts, are **drafts**. They are accurate starter copy so the template can be reviewed. Replace the body text before launch if newer articles are ready. Each draft page shows a “Draft” label.
 
 1. `articles/choosing-the-right-statistical-test.html` — choosing a statistical test
 2. `articles/p-value-and-effect-size.html` — interpreting a p-value and effect size
 3. `articles/small-sample-size.html` — dealing with a small sample size
+4. `articles/cronbachs-alpha-too-low.html` — Cronbach's alpha is too low
+5. `articles/mediation-analysis-apa.html` — reporting mediation analysis in APA style
+6. `articles/likert-scale-statistical-test.html` — which statistical test for Likert scale data
+7. `articles/nonsignificant-results.html` — how to write up non-significant results
 
 Thai copies live under `th/articles/` with the same file names.
 
@@ -84,15 +88,32 @@ The signup form is **not** wired to the beehiiv API. Paste the Subscribe Form sn
 
 Search the repo for `BEEHIIV_EMBED` to find both blocks.
 
-## Before public launch
+## Launch-day checklist
 
-Remove the noindex controls only after the owner approves a public launch:
+Keep these controls **on** until launch day, even after Search Console verification:
 
-1. Delete `<meta name="robots" content="noindex, nofollow">` from every HTML page.
-2. Replace `robots.txt` with rules that allow crawling, or delete the `Disallow: /` rule.
+- `<meta name="robots" content="noindex, nofollow">` on every HTML page
+- `robots.txt` with `Disallow: /`
+- `X-Robots-Tag: noindex, nofollow` in `vercel.json`
+
+`sitemap.xml` is already prepared. Do not point `robots.txt` at it until launch day.
+
+On launch day, after the owner approves going public, make one launch commit that does exactly this:
+
+1. Delete `<meta name="robots" content="noindex, nofollow">` from every HTML page. Leave the Google Search Console tag in `index.html`.
+2. Replace `robots.txt` with:
+
+```
+User-agent: *
+Allow: /
+Sitemap: https://easyresearch-site.vercel.app/sitemap.xml
+```
+
 3. Remove the `X-Robots-Tag` header block from `vercel.json`.
-4. Remove draft labels if the articles are final.
-5. Replace the privacy placeholders with the full PDPA notice.
+4. Remove the Draft / ฉบับร่าง labels from article pages, the article indexes, and the homepage article cards.
+5. Do not change the beehiiv placeholder or the privacy page body in that launch commit unless the real form and the legal notice are ready.
+
+Until that commit, the site stays blocked from indexing.
 
 ## What this repo does not include
 

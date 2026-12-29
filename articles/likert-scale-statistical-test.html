@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Which statistical test for Likert scale data?</title>
+  <meta name="description" content="How to choose an analysis for Likert items and Likert-type scale scores, and why one item is not the same as a multi-item score.">
+  <meta property="og:title" content="Which statistical test for Likert scale data?">
+  <meta property="og:description" content="How to choose an analysis for Likert items and Likert-type scale scores, and why one item is not the same as a multi-item score.">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Which statistical test for Likert scale data?">
+  <meta name="twitter:description" content="How to choose an analysis for Likert items and Likert-type scale scores, and why one item is not the same as a multi-item score.">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/likert-scale-statistical-test">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Which statistical test for Likert scale data?","description":"How to choose an analysis for Likert items and Likert-type scale scores, and why one item is not the same as a multi-item score.","inLanguage":"en","mainEntityOfPage":"https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test","image":"https://easyresearch-site.vercel.app/og.png","author":{"@type":"Organization","name":"Easy Research"},"publisher":{"@type":"Organization","name":"Easy Research","url":"https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav-menu">Get help / Free 3-point check</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <li><a href="/#newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav">Get help / Free 3-point check</a>
+        <div class="lang-toggle" role="group" aria-label="Language"><a href="/articles/likert-scale-statistical-test" aria-current="true" hreflang="en">EN</a><a href="/th/articles/likert-scale-statistical-test" hreflang="th">TH</a></div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Likert scale tests</span></nav>
+          <span class="draft-pill">Draft — replace before launch</span>
+          <h1>Which statistical test for Likert scale data?</h1>
+          <p class="lead">Decide first whether you are analyzing one ordered item or a multi-item score. Those are different measurement situations.</p>
+          <p class="article-help"><a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="article-top">Get help / Free 3-point check</a></p>
+          <p class="meta">Category: Statistics / SPSS / R · About 7 minutes</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>The problem</h2>
+          <p>The questionnaire uses 5-point agree–disagree items, and the question is whether to run a t-test, a Mann–Whitney test, chi-square, or a correlation. The software will run any of them. The choice depends on what number you are analyzing and what question that number is supposed to answer.</p>
+          <h2>Why it happens</h2>
+          <p>A single Likert item is an ordered category. The distance between “agree” and “strongly agree” is not known to be the same as the distance between “neutral” and “agree.” A score built from several items is a different object. Many researchers treat a multi-item sum or mean as approximately continuous, especially when the items are intended to measure one construct. That practice is debated: some authors warn against parametric tests on Likert data, and others argue that those tests are often robust enough for scale scores. The useful response is to say which number you analyzed and why, not to apply one rule to every Likert questionnaire.</p>
+          <h2>Step-by-step fix</h2>
+          <ol>
+            <li><strong>Separate items from scale scores.</strong> If the claim is about one statement, analyze that item as ordinal. If the claim is about a construct score, say how the score was built and how many items it contains.</li>
+            <li><strong>Match the test to the question and the design.</strong> Two independent groups: Mann–Whitney U for one ordinal item; a t-test or Mann–Whitney for a scale score, with the choice stated. Paired measurements: Wilcoxon signed-rank for an ordinal item. Three or more groups: Kruskal–Wallis for an ordinal item. Association: Spearman’s rank correlation for ordinal variables.</li>
+            <li><strong>If you treat a scale score as continuous, check the usual model assumptions</strong> on that score, such as residual plots for a t-test or regression. Do not skip the design just because the response options were Likert-type.</li>
+            <li><strong>Do not turn the item into categories only to force a chi-square test</strong> unless the question is really about category counts. Collapsing “agree” and “strongly agree” throws away order.</li>
+            <li><strong>Report the coding.</strong> Give the response anchors, whether items were reverse-coded, and whether the analysis used the item or the scale score.</li>
+            <li><strong>Keep the conclusion inside the measurement.</strong> A difference in mean scale scores is not automatically a difference on every item. If item-level claims matter, analyze the items or say that you did not.</li>
+          </ol>
+          <p class="note">A 1-to-5 item is not continuous just because the software stores it as a number. A multi-item score is not ordinal just because each item was ordinal. Write down which one you analyzed.</p>
+          <div class="references">
+            <h2>Further reading</h2>
+            <ol>
+              <li>Jamieson, S. (2004). Likert scales: How to (ab)use them. <em>Medical Education, 38</em>(12), 1217–1218. <a href="https://doi.org/10.1111/j.1365-2929.2004.02012.x">https://doi.org/10.1111/j.1365-2929.2004.02012.x</a></li>
+              <li>Norman, G. (2010). Likert scales, levels of measurement and the “laws” of statistics. <em>Advances in Health Sciences Education, 15</em>(5), 625–632. <a href="https://doi.org/10.1007/s10459-010-9222-y">https://doi.org/10.1007/s10459-010-9222-y</a></li>
+              <li>Sullivan, G. M., &amp; Artino, A. R., Jr. (2013). Analyzing and interpreting data from Likert-type scales. <em>Journal of Graduate Medical Education, 5</em>(4), 541–542. <a href="https://doi.org/10.4300/JGME-5-4-18">https://doi.org/10.4300/JGME-5-4-18</a></li>
+            </ol>
+          </div>
+          <div class="help-box">
+            <h2>When to get help</h2>
+            <p>Send the item list and the planned analysis if you want the free 3-point check. We can help you match the test to the score you actually have. We do not run the analysis and write it up as your own work.</p>
+            <div class="cta-row"><a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="article-end">Get help / Free 3-point check</a></div>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">Problem → why it happens → step-by-step fix → when to get help.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid consulting when you need it.</p>
+      </div>
+      <ul class="footer-links"><li><a href="/articles">Problem fixes</a></li><li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/th/articles/likert-scale-statistical-test">ภาษาไทย</a></li></ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

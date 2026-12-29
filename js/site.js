@@ -22,3 +22,17 @@
     if (event.key === "Escape") setOpen(false);
   });
 })();
+
+(function () {
+  document.addEventListener("click", function (event) {
+    var target = event.target.closest("[data-cta]");
+    if (!target) return;
+    document.dispatchEvent(new CustomEvent("er:cta", {
+      detail: {
+        cta: target.getAttribute("data-cta"),
+        place: target.getAttribute("data-cta-place") || "",
+        href: target.getAttribute("href") || ""
+      }
+    }));
+  });
+})();

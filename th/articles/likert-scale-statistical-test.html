@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ข้อมูลมาตรลิเคิร์ตควรใช้สถิติตัวไหน</title>
+  <meta name="description" content="วิธีเลือกการวิเคราะห์สำหรับข้อลิเคิร์ตและคะแนนรวมหลายข้อ และเหตุผลที่ข้อเดียวไม่เหมือนคะแนนจากหลายข้อ">
+  <meta property="og:title" content="ข้อมูลมาตรลิเคิร์ตควรใช้สถิติตัวไหน">
+  <meta property="og:description" content="วิธีเลือกการวิเคราะห์สำหรับข้อลิเคิร์ตและคะแนนรวมหลายข้อ และเหตุผลที่ข้อเดียวไม่เหมือนคะแนนจากหลายข้อ">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/likert-scale-statistical-test">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ข้อมูลมาตรลิเคิร์ตควรใช้สถิติตัวไหน">
+  <meta name="twitter:description" content="วิธีเลือกการวิเคราะห์สำหรับข้อลิเคิร์ตและคะแนนรวมหลายข้อ และเหตุผลที่ข้อเดียวไม่เหมือนคะแนนจากหลายข้อ">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/likert-scale-statistical-test">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/likert-scale-statistical-test">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/likert-scale-statistical-test">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ข้อมูลมาตรลิเคิร์ตควรใช้สถิติตัวไหน","description":"วิธีเลือกการวิเคราะห์สำหรับข้อลิเคิร์ตและคะแนนรวมหลายข้อ และเหตุผลที่ข้อเดียวไม่เหมือนคะแนนจากหลายข้อ","inLanguage":"th","mainEntityOfPage":"https://easyresearch-site.vercel.app/th/articles/likert-scale-statistical-test","image":"https://easyresearch-site.vercel.app/og.png","author":{"@type":"Organization","name":"Easy Research"},"publisher":{"@type":"Organization","name":"Easy Research","url":"https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <li><a href="/th#newsletter">จดหมายข่าว</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a>
+        <div class="lang-toggle" role="group" aria-label="Language"><a href="/articles/likert-scale-statistical-test" hreflang="en">EN</a><a href="/th/articles/likert-scale-statistical-test" aria-current="true" hreflang="th">TH</a></div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า"><a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>สถิติสำหรับลิเคิร์ต</span></nav>
+          <span class="draft-pill">ฉบับร่าง — เปลี่ยนก่อนเปิดเว็บ</span>
+          <h1>ข้อมูลมาตรลิเคิร์ตควรใช้สถิติตัวไหน</h1>
+          <p class="lead">ตัดสินก่อนว่ากำลังวิเคราะห์ข้อเรียงอันดับหนึ่งข้อ หรือคะแนนจากหลายข้อ สองอย่างนี้เป็นสถานการณ์การวัดคนละแบบ</p>
+          <p class="article-help"><a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="article-top">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></p>
+          <p class="meta">หมวด: สถิติ / SPSS / R · อ่านประมาณ 7 นาที</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>ปัญหา</h2>
+          <p>แบบสอบถามใช้ข้อเห็นด้วย 5 ระดับ และคำถามคือจะใช้ t-test, Mann–Whitney, ไคสแควร์ หรือสหสัมพันธ์ โปรแกรมรันได้ทุกตัว การเลือกขึ้นกับว่ากำลังวิเคราะห์ตัวเลขใด และตัวเลขนั้นต้องตอบคำถามอะไร</p>
+          <h2>ทำไมถึงเกิด</h2>
+          <p>ข้อลิเคิร์ตข้อเดียวเป็นหมวดที่เรียงอันดับ ระยะจาก “เห็นด้วย” ถึง “เห็นด้วยอย่างยิ่ง” ไม่ได้รู้ว่าเท่ากับระยะจาก “เฉยๆ” ถึง “เห็นด้วย” คะแนนที่สร้างจากหลายข้อเป็นคนละอย่าง นักวิจัยจำนวนมากปฏิบัติต่อผลรวมหรือค่าเฉลี่ยหลายข้อเสมือนต่อเนื่อง โดยเฉพาะเมื่อตั้งใจให้ข้อเหล่านั้นวัดสิ่งเดียวกัน แนวนี้ยังเป็นที่ถกเถียง บางท่านเตือนไม่ให้ใช้สถิติพารามิเตอร์กับข้อมูลลิเคิร์ต และบางท่านเห็นว่าวิธีเหล่านั้นมักทนพอสำหรับคะแนนมาตร ทางที่ใช้ได้คือบอกว่าวิเคราะห์ตัวเลขใดและเพราะอะไร ไม่ใช่ใช้กฎเดียวกับแบบสอบถามลิเคิร์ตทุกชุด</p>
+          <h2>ขั้นตอนแก้</h2>
+          <ol>
+            <li><strong>แยกข้อคำถามออกจากคะแนนมาตร</strong> ถ้าข้อสรุปเกี่ยวกับข้อความเดียว ให้วิเคราะห์ข้อนั้นแบบมาตรอันดับ ถ้าข้อสรุปเกี่ยวกับคะแนนของสิ่งที่วัด ให้บอกว่าสร้างคะแนนอย่างไรและมีกี่ข้อ</li>
+            <li><strong>จับคู่สถิติกับคำถามและแบบแผน</strong> สองกลุ่มอิสระ: Mann–Whitney U สำหรับข้อเรียงอันดับหนึ่งข้อ ส่วนคะแนนมาตรใช้ t-test หรือ Mann–Whitney ได้ แต่ต้องระบุว่าเลือกแบบใด การวัดคู่: Wilcoxon signed-rank สำหรับข้อเรียงอันดับ สามกลุ่มขึ้นไป: Kruskal–Wallis สำหรับข้อเรียงอันดับ ความสัมพันธ์: สหสัมพันธ์อันดับของ Spearman สำหรับตัวแปรเรียงอันดับ</li>
+            <li><strong>ถ้าปฏิบัติต่อคะแนนมาตรเสมือนต่อเนื่อง ให้ตรวจข้อตกลงของโมเดล</strong> เช่น กราฟส่วนเหลือของ t-test หรือการถดถอย อย่าข้ามแบบแผนเพียงเพราะตัวเลือกตอบเป็นแบบลิเคิร์ต</li>
+            <li><strong>อย่ายุบข้อเป็นหมวดเพียงเพื่อใช้ไคสแควร์</strong> เว้นแต่คำถามเป็นเรื่องจำนวนในแต่ละหมวดจริง การรวม “เห็นด้วย” กับ “เห็นด้วยอย่างยิ่ง” ทำให้เสียลำดับ</li>
+            <li><strong>รายงานการให้รหัส</strong> ระบุข้อความของตัวเลือก ว่ากลับรหัสข้อใดหรือไม่ และวิเคราะห์ที่ระดับข้อหรือคะแนนมาตร</li>
+            <li><strong>ให้ข้อสรุปอยู่ในขอบของการวัด</strong> ความต่างของค่าเฉลี่ยคะแนนมาตรไม่ได้แปลว่าทุกข้อต่างกันโดยอัตโนมัติ ถ้าข้อสรุประดับข้อสำคัญ ให้วิเคราะห์รายข้อ หรือบอกว่าไม่ได้ทำ</li>
+          </ol>
+          <p class="note">ข้อที่ตอบ 1 ถึง 5 ไม่ได้เป็นตัวแปรต่อเนื่องเพียงเพราะโปรแกรมเก็บเป็นตัวเลข คะแนนหลายข้อก็ไม่ได้เป็นมาตรอันดับเพียงเพราะแต่ละข้อเป็นมาตรอันดับ ให้เขียนว่าวิเคราะห์ตัวไหน</p>
+          <div class="references">
+            <h2>อ่านเพิ่มเติม</h2>
+            <ol>
+              <li>Jamieson, S. (2004). Likert scales: How to (ab)use them. <em>Medical Education, 38</em>(12), 1217–1218. <a href="https://doi.org/10.1111/j.1365-2929.2004.02012.x">https://doi.org/10.1111/j.1365-2929.2004.02012.x</a></li>
+              <li>Norman, G. (2010). Likert scales, levels of measurement and the “laws” of statistics. <em>Advances in Health Sciences Education, 15</em>(5), 625–632. <a href="https://doi.org/10.1007/s10459-010-9222-y">https://doi.org/10.1007/s10459-010-9222-y</a></li>
+              <li>Sullivan, G. M., &amp; Artino, A. R., Jr. (2013). Analyzing and interpreting data from Likert-type scales. <em>Journal of Graduate Medical Education, 5</em>(4), 541–542. <a href="https://doi.org/10.4300/JGME-5-4-18">https://doi.org/10.4300/JGME-5-4-18</a></li>
+            </ol>
+          </div>
+          <div class="help-box">
+            <h2>เมื่อไรควรขอความช่วยเหลือ</h2>
+            <p>ส่งรายการข้อคำถามและแผนวิเคราะห์มาได้ หากต้องการตรวจฟรี 3 จุด เราช่วยจับคู่สถิติกับคะแนนที่มีจริง ไม่รับวิเคราะห์และเขียนผลให้เป็นผลงานของลูกค้า</p>
+            <div class="cta-row"><a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="article-end">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></div>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">ปัญหา → สาเหตุ → ขั้นตอนแก้ → เมื่อไรควรขอความช่วยเหลือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย</strong>
+        <p>คลังแก้ปัญหาวิจัยและสถิติฟรี และบริการปรึกษาเมื่อต้องการความช่วยเหลือเพิ่ม</p>
+      </div>
+      <ul class="footer-links"><li><a href="/th/articles">ปัญหาและวิธีแก้</a></li><li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/articles/likert-scale-statistical-test">English</a></li></ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
