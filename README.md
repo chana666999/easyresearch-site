@@ -79,6 +79,16 @@ English CTA: message the Upwork profile. Thai CTA: send the work on LINE `@620wc
 
 Both open in a new tab with `rel="noopener"`. LINE is shown mainly on the Thai pages.
 
+### English contact fallback, not turned on
+
+If the Upwork profile is not published by launch day, switch the English-side destination in one line in `js/site.js`:
+
+```js
+var ER_EN_CONTACT = "upwork";
+```
+
+Change `"upwork"` to `"email"`. That sends every English `data-cta="upwork"` link to `mailto:chanayus.kumsom@gmail.com?subject=Free%203-point%20check` and changes those button labels to **Email me**. Change the same line back to `"upwork"` to restore the Upwork profile. Thai LINE buttons are not affected. Leave the value as `"upwork"` until the owner asks to switch.
+
 ## beehiiv newsletter embed
 
 The signup form is **not** wired to the beehiiv API, and the newsletter block is commented out until the form is ready. The `<!-- BEEHIIV_EMBED -->` marker is still in `index.html` and `th/index.html`.

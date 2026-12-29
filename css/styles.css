@@ -38,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
 }
 
 html[lang="th"] {
@@ -519,6 +520,32 @@ html[lang="th"] .lead {
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: var(--shadow);
+}
+
+a.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.card:hover {
+  border-color: var(--teal);
+  color: inherit;
+}
+
+a.card:focus-visible {
+  outline: 3px solid #0b4f6c;
+  outline-offset: 3px;
+}
+
+#check,
+#help,
+#articles {
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+.see-all {
+  margin: 22px 0 0;
 }
 
 .card h3 {

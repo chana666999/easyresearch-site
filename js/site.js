@@ -1,3 +1,26 @@
+/* English contact destination. Change "upwork" to "email" to use the mailto fallback.
+   Change it back to "upwork" to restore the Upwork profile. Thai LINE buttons are not affected. */
+var ER_EN_CONTACT = "upwork";
+var ER_EN_CONTACT_URLS = {
+  upwork: "https://www.upwork.com/freelancers/~0128673c5bd2d91654",
+  email: "mailto:chanayus.kumsom@gmail.com?subject=Free%203-point%20check"
+};
+
+(function () {
+  if (ER_EN_CONTACT !== "email") return;
+  var emailHref = ER_EN_CONTACT_URLS.email;
+  document.querySelectorAll('a[data-cta="upwork"]').forEach(function (link) {
+    link.setAttribute("href", emailHref);
+    link.removeAttribute("target");
+    link.removeAttribute("rel");
+    link.setAttribute("data-cta", "email");
+    var label = (link.textContent || "").trim();
+    if (label === "Upwork" || /upwork/i.test(label)) {
+      link.textContent = "Email me";
+    }
+  });
+})();
+
 (function () {
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".site-nav");
