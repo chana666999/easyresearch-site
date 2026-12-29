@@ -82,7 +82,7 @@ English CTA: message the Upwork profile. Thai CTA: send the work on LINE `@620wc
 ## Contact buttons
 
 - English primary CTA: **Hire me on Upwork** → `https://www.upwork.com/freelancers/~0128673c5bd2d91654`
-- Thai primary CTA: **ปรึกษาผ่าน LINE** → `https://line.me/R/ti/p/@620wcmax`
+- Thai primary CTA: **ติดต่อทาง LINE** → `https://line.me/R/ti/p/@620wcmax`
 
 Both open in a new tab with `rel="noopener"`. LINE is shown mainly on the Thai pages.
 
