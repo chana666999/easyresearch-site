@@ -2,7 +2,7 @@
 
 Static bilingual site for Easy Research, owned by Chana Kums. English is the default language at `/`. Thai is at `/th`.
 
-The site is a free help resource for research and statistics problems, plus paid consulting. This repository is the v1 landing page, a problem→solution article index, draft articles, and the PDPA privacy policy.
+The site is a free help resource for research and statistics problems, plus paid data analysis when needed. This repository is the v1 landing page, a problem→solution article index, draft articles, and the PDPA privacy policy.
 
 **This site is not public yet.** Every page has `<meta name="robots" content="noindex, nofollow">`, `robots.txt` disallows all crawlers, and `vercel.json` sends `X-Robots-Tag: noindex, nofollow`.
 
