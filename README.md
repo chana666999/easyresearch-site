@@ -49,7 +49,7 @@ To add an article:
 
 1. Copy `articles/_template.html` to `articles/your-slug.html`.
 2. Copy `th/articles/_template.html` to `th/articles/your-slug.html`.
-3. Replace `SLUG` and the placeholder copy. Keep the article structure: problem, why it happens, step-by-step fix, references, and when to get help. Use only sources you have opened and checked.
+3. Replace `SLUG` and the placeholder copy. Keep the article structure: problem, why it happens, step-by-step fix, further reading, and when to get help. Use only sources you have opened and checked. If the article cites those sources in the body, the heading can be References / เอกสารอ้างอิง instead.
 4. Add a card on `articles/index.html`, `th/articles/index.html`, and the landing pages if the article should be featured.
 
 The six “What we help with” cards on the landing pages are placeholders and are safe to edit.

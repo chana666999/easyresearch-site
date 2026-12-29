@@ -82,12 +82,12 @@
                 <li>Three or more measurements on the same units: repeated-measures ANOVA, or the Friedman test if the outcome is ordinal or the assumptions are not met.</li>
                 <li>Three or more independent groups: one-way ANOVA, with a planned contrast or a follow-up procedure that adjusts for multiple comparisons if you need pairwise detail.</li>
                 <li>Ordinal outcome, for example a single Likert item: Mann–Whitney U test for two independent groups, Wilcoxon signed-rank test for two paired measurements, Kruskal–Wallis test for three or more independent groups, or Spearman’s rank correlation for association. Ordinal logistic regression is an option when there are several predictors.</li>
-                <li>Two categorical variables: chi-square test, or Fisher’s exact test when any expected count is below 5, a common rule of thumb, including in tables larger than 2×2.</li>
+                <li>Two categorical variables: chi-square test, or Fisher’s exact test, including in tables larger than 2×2, when any expected count is below 5 (a common rule of thumb).</li>
                 <li>Two paired categorical measurements, for example yes/no before and after: McNemar’s test.</li>
                 <li>Two continuous variables: correlation or simple linear regression, depending on whether you only want association or a predictive equation.</li>
                 <li>One outcome and several predictors: regression. Use linear regression for a continuous outcome and logistic regression for a binary outcome.</li>
               </ul>
-              Independence of observations applies to almost every test. For t-tests and ANOVA, check the distribution of residuals within groups, for example with Q–Q plots, and whether group variances are similar. For chi-square, check expected cell counts. For linear regression, check linearity, residual spread, and influential points.
+              <p>Independence of observations applies to almost every test. For t-tests and ANOVA, check the distribution of residuals within groups, for example with Q–Q plots, and whether group variances are similar. For chi-square, check expected cell counts. For linear regression, check linearity, residual spread, and influential points.</p>
             </li>
             <li><strong>If assumptions fail, stay with the same question.</strong> Consider a transformation, a robust or Welch-type procedure, or a nonparametric alternative that still matches the design. Do not switch tests just to obtain p &lt; .05.</li>
             <li><strong>Write the analysis plan before you look at the p-values</strong> if the study is confirmatory. Exploratory work is allowed, but label it as exploratory.</li>
@@ -95,11 +95,11 @@
           <p class="note">A Likert <em>item</em> is ordinal. A multi-item scale score is often treated as approximately continuous, but that is a measurement decision you should be able to defend, not an automatic rule.</p>
 
           <div class="references">
-            <h2>References</h2>
+            <h2>Further reading</h2>
             <ol>
               <li>NIST/SEMATECH. (n.d.). <em>e-Handbook of Statistical Methods</em>. National Institute of Standards and Technology. <a href="https://www.itl.nist.gov/div898/handbook/">https://www.itl.nist.gov/div898/handbook/</a></li>
               <li>Delacre, M., Lakens, D., &amp; Leys, C. (2017). Why psychologists should by default use Welch’s t-test instead of Student’s t-test. <em>International Review of Social Psychology, 30</em>(1), 92–101. <a href="https://doi.org/10.5334/irsp.82">https://doi.org/10.5334/irsp.82</a></li>
-              <li>Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. <em>Biometrics, 10</em>(4), 417. <a href="https://doi.org/10.2307/3001616">https://doi.org/10.2307/3001616</a></li>
+              <li>Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. <em>Biometrics, 10</em>(4), 417–451. <a href="https://doi.org/10.2307/3001616">https://doi.org/10.2307/3001616</a></li>
               <li>Kroonenberg, P. M., &amp; Verbeek, A. (2018). The tale of Cochran’s rule: My contingency table has so many expected values smaller than 5, what am I to do? <em>The American Statistician, 72</em>(2), 175–183. <a href="https://doi.org/10.1080/00031305.2017.1286260">https://doi.org/10.1080/00031305.2017.1286260</a></li>
             </ol>
           </div>
