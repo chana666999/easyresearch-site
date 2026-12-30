@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is p &lt; .05 Enough? Reading Research Results with Effect Sizes and Confidence Intervals</title>
+  <meta name="description" content="Why p &lt; .05 does not mean a finding matters: reading p-values together with effect sizes and confidence intervals, non-significant results, multiple testing, and reporting all outcomes, with nursing examples.">
+  <meta property="og:title" content="Is p &lt; .05 Enough? Reading Research Results with Effect Sizes and Confidence Intervals">
+  <meta property="og:description" content="Why p &lt; .05 does not mean a finding matters: reading p-values together with effect sizes and confidence intervals, non-significant results, multiple testing, and reporting all outcomes, with nursing examples.">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/p-value-effect-size">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Is p &lt; .05 Enough? Reading Research Results with Effect Sizes and Confidence Intervals">
+  <meta name="twitter:description" content="Why p &lt; .05 does not mean a finding matters: reading p-values together with effect sizes and confidence intervals, non-significant results, multiple testing, and reporting all outcomes, with nursing examples.">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/p-value-effect-size">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/p-value-effect-size">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/p-value-effect-size">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/p-value-effect-size">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is p < .05 Enough? Reading Research Results with Effect Sizes and Confidence Intervals", "description": "Why p < .05 does not mean a finding matters: reading p-values together with effect sizes and confidence intervals, non-significant results, multiple testing, and reporting all outcomes, with nursing examples.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.vercel.app/articles/p-value-effect-size", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav-menu">Order on Fiverr</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav">Order on Fiverr</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="/articles/p-value-effect-size" aria-current="true" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/p-value-effect-size" hreflang="th" aria-label="TH Thai" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Interpreting results</span>
+          </nav>
+          <h1>Is <i>p</i> &lt; .05 Enough? Reading Research Results with Effect Sizes and Confidence Intervals</h1>
+          <p class="lead">Why p &lt; .05 does not mean a finding matters: reading p-values together with effect sizes and confidence intervals, non-significant results, multiple testing, and reporting all outcomes, with nursing examples.</p>
+          <p class="meta">Category: Interpreting results · About 6 minutes</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/th/articles/p-value-effect-size">อ่านภาษาไทย / Read in Thai</a></p>
+          <h2>A common problem: seeing the stars and calling it a success</h2>
+          <p>Suppose a nurse runs a Routine to Research (R2R) project on a pre-discharge education program and finds that knowledge scores after the program are statistically significantly higher than before it (<em>p</em> &lt; .05). The next question is whether patients learned enough to look after themselves better. A <em>p</em>-value cannot answer that. Informally, it is the probability, under a specified statistical model that includes the null hypothesis and its assumptions, that a statistical summary of the data would be equal to or more extreme than its observed value (Wasserstein &amp; Lazar, 2016). Deciding whether a result matters also requires the size of the effect, the uncertainty around the estimate, and what the result means for patient care.</p>
+          <h2>1. With a very large sample, a tiny difference can be significant</h2>
+          <p>As the sample size grows, the power of a test grows too, so even a very small difference can produce a very small <em>p</em>-value (Wang, 2011). A hypothetical example: a hospital surveys 2,000 outpatients and finds a mean satisfaction score of 4.12 out of 5 this year, compared with 4.05 last year. A difference of 0.07 points may be statistically significant, yet it hardly changes what managers should do. The reverse also happens: a small study may show a clinically large difference that is not statistically significant. The size of a <em>p</em>-value therefore does not tell you the size of an effect.</p>
+          <h2>2. Read the <em>p</em>-value together with the effect size and confidence interval</h2>
+          <p>An effect size describes how large a difference or association is. It can be expressed in the original units of the measure, such as a mean difference in pain scores in millimetres, or in standardized units, such as Cohen's <em>d</em> or a correlation coefficient. State which effect size you used and report a confidence interval alongside it (Sullivan &amp; Feinn, 2012). The interval shows which effect sizes are compatible with the data.</p>
+          <p>Three cautions apply:</p>
+          <ul>
+          <li>Benchmarks such as <em>d</em> = 0.2, 0.5, and 0.8 for small, medium, and large effects are only rough guides (Cohen, 1992). What counts as important depends on context; a small effect can matter a great deal when the outcome is death.</li>
+          <li>A 95% confidence interval does not mean there is a 95% probability that the true value lies inside the interval calculated from this particular sample. In the frequentist framework, the 95% refers to the proportion of intervals that would contain the true value if the study were repeated many times with the same method (Tanur, 2011).</li>
+          <li>Effect sizes estimated from small samples are often imprecise, so always look at the width of the confidence interval.</li>
+          </ul>
+          <h2>3. A non-significant result does not prove there is no effect</h2>
+          <p>A hypothesis test can go wrong in two ways: rejecting the null hypothesis when it is true (a Type I error), or failing to reject it when it is false (a Type II error). With a fixed sample size, reducing one error probability usually increases the other, and the consequences of each kind of error should be weighed (Stępniak, 2011). If a study has low power, for example because few people took part, a non-significant result may simply mean the study could not detect a real effect.</p>
+          <p>A hypothetical example: a ward tries a fall-prevention protocol with 30 patients. Falls decrease, but <em>p</em> = .21. The confidence interval for the difference may include both almost no change and a reduction large enough to matter clinically. In this case, write that there is not yet enough evidence to conclude that the new protocol reduces falls, not that the protocol has no effect, and report the effect size with its confidence interval.</p>
+          <h2>4. The more tests you run, the more likely a chance "significant" finding</h2>
+          <p>If several hypotheses are tested at the .05 level, you may wrongly declare one or more results significant, and this risk, called the familywise error rate, can exceed .05. This can happen when comparing several groups, measuring several outcomes, measuring at several time points, analysing several subgroups, or looking at the data several times during collection (Morikawa &amp; Yamanaka, 2011). The significance level should be set before testing.</p>
+          <p>The right adjustment depends on the question. The Bonferroni method is widely applicable but fairly conservative, Tukey's method suits all pairwise comparisons, and Dunnett's method suits comparisons of each group with a control group (Morikawa &amp; Yamanaka, 2011). Subgroup analyses that were not planned in advance should be reported as exploratory findings that need confirmation.</p>
+          <h2>5. Report all results, not only the significant ones</h2>
+          <p>If researchers run many analyses and present only those that pass the .05 threshold, the conclusions of that study, and of the literature as a whole, become biased toward exaggerated findings (Wang, 2011). A better approach is to define the primary outcome and the analysis plan before looking at the results, keep a record of every analysis performed, and report both significant and non-significant results with effect sizes and confidence intervals (Wasserstein &amp; Lazar, 2016). If the plan changed along the way, say so plainly.</p>
+          <h2>Summary: five questions to ask when reading results</h2>
+          <ol>
+          <li>How large is the effect, and which effect size was used?</li>
+          <li>How wide is the confidence interval, and does it include clinically meaningful values?</li>
+          <li>If the result is not significant, did the study have enough power to detect an important effect?</li>
+          <li>How many tests were run, and was any adjustment made for multiple testing?</li>
+          <li>Did the authors report every outcome they planned to measure?</li>
+          </ol>
+          <h2>When to get help</h2>
+          <p>If you already have results but are unsure how to read the <em>p</em>-values, effect sizes, and confidence intervals, <a href="/#check">send your question for a free check and price estimate</a>. We'll point out what to fix first and quote a price if you'd like us to run the analysis. To practise matching statistical tests to questions and data types, see the <a href="/go/etsy-worksheet">Statistical Test Selection Worksheet on Etsy</a>.</p>
+          <p>Data analysis service: <strong>We run the analysis and deliver results files, with an explanation of the methods so you can understand and report them. We don't write theses or assignments for you to submit as your own.</strong></p>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Cohen, J. (1992). A power primer. <em>Psychological Bulletin, 112</em>(1), 155–159. <a href="https://doi.org/10.1037/0033-2909.112.1.155">https://doi.org/10.1037/0033-2909.112.1.155</a></li>
+            <li>Morikawa, T., &amp; Yamanaka, T. (2011). Multiple comparison. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 888–890). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_390">https://doi.org/10.1007/978-3-642-04898-2_390</a></li>
+            <li>Stępniak, C. (2011). Most powerful test. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 864–866). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_379">https://doi.org/10.1007/978-3-642-04898-2_379</a></li>
+            <li>Sullivan, G. M., &amp; Feinn, R. (2012). Using effect size—or why the P value is not enough. <em>Journal of Graduate Medical Education, 4</em>(3), 279–282. <a href="https://doi.org/10.4300/jgme-d-12-00156.1">https://doi.org/10.4300/jgme-d-12-00156.1</a></li>
+            <li>Tanur, J. M. (2011). Margin of error. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (p. 765). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_34">https://doi.org/10.1007/978-3-642-04898-2_34</a></li>
+            <li>Wang, C. (2011). Misuse of statistics. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 821–824). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_366">https://doi.org/10.1007/978-3-642-04898-2_366</a></li>
+            <li>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on <em>p</em>-values: Context, process, and purpose. <em>The American Statistician, 70</em>(2), 129–133. <a href="https://doi.org/10.1080/00031305.2016.1154108">https://doi.org/10.1080/00031305.2016.1154108</a></li>
+            </ol>
+            </div>
+        </div>
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">The guide, then when to get help.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+          <p><a href="/th/articles/p-value-effect-size">ภาษาไทย</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid data analysis when you need it. Thai brand: พี่ฝนทำวิจัย.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/articles">Problem fixes</a></li>
+        <li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/terms">Terms</a></li>
+        <li><a href="/th/articles/p-value-effect-size">ภาษาไทย</a></li>
+        <li><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="page">Order on Fiverr</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

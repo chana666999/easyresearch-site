@@ -42,7 +42,7 @@ Article pages follow one structure: problem statement, why it happens, step-by-s
 These English articles and their Thai counterparts are the published problem-fix guides. The launch commit removes the Draft / ฉบับร่าง labels and leaves the article text unchanged.
 
 1. `articles/choosing-the-right-statistical-test.html` — choosing a statistical test
-2. `articles/p-value-and-effect-size.html` — interpreting a p-value and effect size
+2. `articles/p-value-effect-size.html` — interpreting a p-value and effect size
 3. `articles/small-sample-size.html` — dealing with a small sample size
 4. `articles/cronbachs-alpha-too-low.html` — Cronbach's alpha is too low
 5. `articles/mediation-analysis-apa.html` — reporting mediation analysis in APA style
