@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>วิธีหาค่า IOC และตรวจความตรงเชิงเนื้อหาของแบบสอบถาม</title>
+  <meta name="description" content="วิธีให้ผู้เชี่ยวชาญประเมินข้อคำถาม คำนวณค่า IOC ตามแนวคิดต้นฉบับ และแยกจากค่าเฉลี่ยที่วิทยานิพนธ์ไทยใช้บ่อย รวมถึงเมื่อไรควรใช้ CVI แทน">
+  <meta property="og:title" content="วิธีหาค่า IOC และตรวจความตรงเชิงเนื้อหาของแบบสอบถาม">
+  <meta property="og:description" content="วิธีให้ผู้เชี่ยวชาญประเมินข้อคำถาม คำนวณค่า IOC ตามแนวคิดต้นฉบับ และแยกจากค่าเฉลี่ยที่วิทยานิพนธ์ไทยใช้บ่อย รวมถึงเมื่อไรควรใช้ CVI แทน">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/ioc-content-validity">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="วิธีหาค่า IOC และตรวจความตรงเชิงเนื้อหาของแบบสอบถาม">
+  <meta name="twitter:description" content="วิธีให้ผู้เชี่ยวชาญประเมินข้อคำถาม คำนวณค่า IOC ตามแนวคิดต้นฉบับ และแยกจากค่าเฉลี่ยที่วิทยานิพนธ์ไทยใช้บ่อย รวมถึงเมื่อไรควรใช้ CVI แทน">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/ioc-content-validity">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/ioc-content-validity">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/ioc-content-validity">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/ioc-content-validity">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"วิธีหาค่า IOC และตรวจความตรงเชิงเนื้อหาของแบบสอบถาม","description":"วิธีให้ผู้เชี่ยวชาญประเมินข้อคำถาม คำนวณค่า IOC ตามแนวคิดต้นฉบับ และแยกจากค่าเฉลี่ยที่วิทยานิพนธ์ไทยใช้บ่อย รวมถึงเมื่อไรควรใช้ CVI แทน","inLanguage":"th","mainEntityOfPage":"https://easyresearch-site.vercel.app/th/articles/ioc-content-validity","image":"https://easyresearch-site.vercel.app/og.png","author":{"@type":"Person","name":"Chanayus Kumsom","description":"อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"},"publisher":{"@type":"Organization","name":"Easy Research","url":"https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา"><a href="/articles/ioc-content-validity" hreflang="en" lang="en" aria-label="EN English">EN</a><a href="/th/articles/ioc-content-validity" aria-current="true" hreflang="th" lang="th" aria-label="TH ภาษาไทย">TH</a></div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า"><a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>ค่า IOC และความตรงเชิงเนื้อหา</span></nav>
+          <h1>วิธีหาค่า IOC และตรวจความตรงเชิงเนื้อหาของแบบสอบถาม</h1>
+          <p class="lead">ค่า IOC เป็นหลักฐานจากผู้เชี่ยวชาญว่าข้อคำถามตรงกับสิ่งที่ตั้งใจวัด ไม่ใช่คะแนนที่คำนวณแล้วจบโดยไม่ดูว่าผู้เชี่ยวชาญถูกขอให้ตัดสินอะไร</p>
+          <p class="article-help"><a class="btn btn-line" href="/th#check">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></p>
+          <p class="meta">หมวด: การสุ่มตัวอย่างและแบบสอบถาม · อ่านประมาณ 10 นาที</p>
+          <p class="meta">ผู้เขียน: Chanayus Kumsom · อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>ปัญหา</h2>
+          <p>นักศึกษา ป.โท และ ป.เอก สายสุขภาพ การศึกษา และสังคมศาสตร์ มักถูกขอให้หาค่า IOC ก่อนเก็บข้อมูลจริง ผู้เชี่ยวชาญ 3 หรือ 5 คนให้คะแนน +1, 0 หรือ −1 แล้วตารางสรุปว่าทุกข้อผ่านเกณฑ์ 0.50 กรรมการยังถามต่อได้ว่า ข้อนั้นวัดวัตถุประสงค์ข้อใด ผู้เชี่ยวชาญดูนิยามหรือไม่ และค่าที่รายงานเป็นดัชนีต้นฉบับหรือเป็นค่าเฉลี่ยของคะแนน ความเสี่ยงคือการถือว่าแบบสอบถาม “ผ่านความตรง” ทั้งที่ยังไม่ชัดว่าข้อคำถามครอบคลุมเนื้อหาที่ต้องการวัด</p>
+          <p>ค่า IOC ย่อมาจาก Index of Item-Objective Congruence หรือดัชนีความสอดคล้องระหว่างข้อคำถามกับวัตถุประสงค์ Rovinelli และ Hambleton พัฒนาดัชนีนี้เพื่อใช้กับข้อสอบอิงเกณฑ์ โดยให้ผู้เชี่ยวชาญด้านเนื้อหาตัดสินว่าข้อสอบวัดวัตถุประสงค์ที่ตั้งไว้หรือไม่ งานวิทยานิพนธ์ไทยจำนวนมากนำแนวคิดนี้ไปใช้กับแบบสอบถามด้วย จึงต้องบอกให้ชัดว่ากำลังใช้สูตรใด และใช้กับเครื่องมือชนิดใด</p>
+
+          <h2>ทำไมถึงเกิด</h2>
+          <p>ต้นฉบับของ IOC ไม่ได้ให้ผู้เชี่ยวชาญดูข้อคำถามทีละข้อแล้วให้คะแนนเพียงช่องเดียว ผู้เชี่ยวชาญต้องพิจารณาข้อนั้นกับวัตถุประสงค์ทุกข้อในแบบทดสอบ ให้ +1 เมื่อเห็นชัดว่าข้อนั้นวัดวัตถุประสงค์นั้น ให้ 0 เมื่อยังตัดสินไม่ได้ และให้ −1 เมื่อเห็นชัดว่าไม่ได้วัดวัตถุประสงค์นั้น ดัชนีจะสูงเมื่อข้อนั้นได้คะแนนสูงในวัตถุประสงค์ที่ตั้งใจวัด และได้คะแนนต่ำในวัตถุประสงค์อื่น ค่า +1 เกิดเมื่อผู้เชี่ยวชาญทุกคนให้ +1 กับวัตถุประสงค์ที่ข้อนั้นมุ่งวัด และให้ −1 กับวัตถุประสงค์ที่เหลือทั้งหมด</p>
+          <p>พิศิษฐ ตัณฑวณิช และพนา จินดาศรี ทบทวนการใช้ IOC ในวงวิชาการไทย แล้วพบว่าแนวปฏิบัติที่พบบ่อยคือการหาความตรงรายข้อของเครื่องมือที่สื่อว่ามีวัตถุประสงค์เดียว แล้วใช้ค่าเฉลี่ยของคะแนนผู้เชี่ยวชาญแทนสูตรต้นฉบับ ค่าเฉลี่ยนี้คือผลรวมคะแนนหารด้วยจำนวนผู้เชี่ยวชาญ สูตรเฉลี่ยนี้ไม่เคยปรากฏในงานเขียนของ Rovinelli และ Hambleton เมื่อเครื่องมือมีวัตถุประสงค์เดียว สูตรต้นฉบับลดรูปได้เป็นค่าเฉลี่ยนั้น แต่เมื่อมีหลายวัตถุประสงค์ ค่าเฉลี่ยของช่องที่ข้อนั้นมุ่งวัดไม่ใช่ค่า IOC เพราะยังไม่ได้หักคะแนนที่ผู้เชี่ยวชาญให้กับวัตถุประสงค์อื่น</p>
+          <p>อีกสาเหตุหนึ่งคือการสับสนระหว่างความตรงเชิงเนื้อหากับความเที่ยง ค่า IOC หรือ CVI ตอบว่าข้อคำถามตรงกับเนื้อหาหรือนิยามที่ตั้งไว้หรือไม่ ส่วนค่าอย่าง Cronbach’s alpha ตอบว่าข้อคำถามในชุดเดียวกันไปด้วยกันมากน้อยเพียงใด หลักฐานสองชุดนี้ตอบคนละคำถาม</p>
+          <p>Standards for Educational and Psychological Testing ของ AERA, APA และ NCME อธิบายว่าความตรงเป็นเรื่องของหลักฐานที่สนับสนุนการแปลความหมายของคะแนนเพื่อการใช้ที่ระบุไว้ หลักฐานจากเนื้อหารวมถึงการนิยามขอบเขตเนื้อหา การจับคู่ข้อกับขอบเขตนั้น และวิจารณญาณของผู้เชี่ยวชาญว่าข้อที่เลือกเป็นตัวแทนของเนื้อหาได้เพียงใด ตัวเลขดัชนีเป็นเพียงส่วนหนึ่งของหลักฐานชุดนี้</p>
+
+          <h2>ขั้นตอนแก้</h2>
+          <ol>
+            <li><strong>เขียนสิ่งที่ต้องการวัดก่อนส่งให้ผู้เชี่ยวชาญ</strong> ระบุวัตถุประสงค์ของการวัด นิยามของตัวแปร และด้านย่อยถ้ามี ถ้าเป็นแบบทดสอบอิงเกณฑ์ ให้เขียนวัตถุประสงค์เชิงพฤติกรรมทีละข้อ ถ้าเป็นแบบสอบถามหลายด้าน ให้เขียนนิยามของแต่ละด้าน Standards แนะนำให้บอกกระบวนการกำหนดและสร้างเนื้อหา โดยอ้างถึงประชากรที่ตั้งใจวัดและสิ่งที่แบบวัดตั้งใจแทน ถ้าใช้เกณฑ์อย่างความสำคัญ ความถี่ หรือความจำเป็น ให้อธิบายเกณฑ์นั้นด้วย</li>
+            <li><strong>เลือกผู้เชี่ยวชาญจากเนื้อหา ไม่ใช่จากความสะดวกอย่างเดียว</strong> ผู้ประเมินควรรู้เรื่องที่แบบวัดตั้งใจวัด เช่น เนื้อหาวิชา การพยาบาลเฉพาะทาง หรือบริบทของกลุ่มตัวอย่าง Lynn ซึ่ง Polit และ Beck สรุปไว้ แนะนำผู้เชี่ยวชาญอย่างน้อย 3 คน และเห็นว่าเกิน 10 คนมักไม่จำเป็น บันทึกคุณสมบัติของผู้เชี่ยวชาญไว้ในภาคผนวก โดยไม่ต้องเปิดเผยข้อมูลส่วนบุคคลเกินความจำเป็นของรายงาน</li>
+            <li><strong>ทำแบบประเมินให้ตรงกับสูตรที่จะใช้</strong> ถ้าใช้ IOC ตามต้นฉบับ ให้ผู้เชี่ยวชาญให้คะแนนแต่ละข้อกับวัตถุประสงค์ทุกข้อ เป็น +1, 0 หรือ −1 และระบุว่าข้อนั้นตั้งใจวัดวัตถุประสงค์ใด ถ้าเครื่องมือมีด้านเดียวและกรรมการยอมรับค่าเฉลี่ย ให้เขียนในแบบประเมินว่า +1 หมายถึงแน่ใจว่าข้อนั้นตรงนิยาม 0 หมายถึงไม่แน่ใจ และ −1 หมายถึงแน่ใจว่าไม่ตรง อย่าผสมสองวิธีในตารางเดียวโดยไม่บอกผู้อ่าน</li>
+            <li><strong>คำนวณให้ตรงสูตร แล้วตรวจด้วยมืออย่างน้อยหนึ่งข้อ</strong> สูตรต้นฉบับเปรียบเทียบคะแนนของข้อนั้นในวัตถุประสงค์ที่ตั้งใจวัด กับคะแนนในวัตถุประสงค์อื่น ค่าอยู่ระหว่าง −1 ถึง +1 และเท่ากับ +1 เมื่อทุกคนให้ +1 กับวัตถุประสงค์ที่ตั้งใจ และให้ −1 กับวัตถุประสงค์ที่เหลือ ถ้าใช้ค่าเฉลี่ยแบบที่พบในวิทยานิพนธ์ไทย ให้รวมคะแนนของข้อนั้นแล้วหารด้วยจำนวนผู้เชี่ยวชาญ ตัวอย่างสมมติ: ผู้เชี่ยวชาญ 5 คนให้ +1, +1, 0, +1 และ +1 ค่าเฉลี่ยเท่ากับ 0.80 อย่าปัดค่านี้ขึ้นเป็น 1.00</li>
+            <li><strong>ใช้เกณฑ์ให้ตรงกับแหล่งที่อ้าง</strong> ในงานศึกษาของ Rovinelli และ Hambleton ผู้วิจัยตั้งจุดตัดของดัชนีไว้ที่ .70 ข้อที่ต่ำกว่านั้นถูกจัดว่ายังไม่ใช่ตัววัดที่ตรงกับวัตถุประสงค์ที่ตั้งไว้ จุดตัดนี้เป็นเกณฑ์ที่ใช้ในงานนั้น ไม่ใช่กฎสากลของแบบสอบถามทุกชนิด วิทยานิพนธ์ไทยจำนวนมากใช้ 0.50 กับค่าเฉลี่ย ถ้าใช้เกณฑ์นี้ ให้บอกว่าเป็นเกณฑ์ของสถาบันหรืออาจารย์ที่ปรึกษา และรายงานค่าจริงรายข้อ อย่าเขียนเพียงว่า “ทุกข้อผ่าน” โดยไม่มีตาราง</li>
+            <li><strong>อ่านความเห็น ไม่ใช่ดูแค่ตัวเลข</strong> ข้อที่ได้ค่าสูงยังอาจกำกวม ใช้ศัพท์ยาก หรือถามสองเรื่องในข้อเดียว ข้อที่ได้ค่าต่ำควรกลับไปดูว่าผู้เชี่ยวชาญไม่เห็นด้วยกับเนื้อหา หรือไม่เข้าใจคำถามจากแบบประเมิน แก้ถ้อยคำหรือย้ายข้อไปด้านที่ตรงกว่า แล้วให้ประเมินรอบใหม่ถ้าการแก้มีสาระสำคัญ เก็บแบบประเมินรอบแรกไว้ อย่าลบหลักฐานเดิม</li>
+            <li><strong>ถ้าเป็นแบบวัดหลายข้อในสายสุขภาพ ให้พิจารณารายงาน CVI ด้วย</strong> Content Validity Index ใช้มาตรความตรง 4 ระดับ โดยทั่วไป 1 คือไม่ตรง 2 คือค่อนข้างน้อย 3 คือค่อนข้างมาก และ 4 คือมาก I-CVI ของแต่ละข้อคือจำนวนผู้เชี่ยวชาญที่ให้ 3 หรือ 4 หารด้วยจำนวนผู้เชี่ยวชาญ ตัวอย่างจาก Polit และ Beck: ข้อที่ผู้เชี่ยวชาญ 4 ใน 5 คนให้ 3 หรือ 4 มี I-CVI เท่ากับ .80 Lynn แนะนำว่าเมื่อมีผู้เชี่ยวชาญ 5 คนหรือน้อยกว่า ทุกคนควรเห็นว่าข้อนั้นตรง เมื่อมี 6 คนขึ้นไป เกณฑ์ผ่อนได้ แต่ไม่ควรต่ำกว่า .78 ต่อมา Polit, Beck และ Owen เสนอว่าข้อที่มี I-CVI ตั้งแต่ .78 ขึ้นไป เมื่อมีผู้เชี่ยวชาญตั้งแต่ 3 คนขึ้นไป อาจถือเป็นหลักฐานของความตรงเชิงเนื้อหาที่ดีได้</li>
+            <li><strong>แยกระดับข้อกับระดับทั้งฉบับเมื่อรายงาน CVI</strong> Polit และ Beck ชี้ว่า S-CVI คำนวณได้อย่างน้อยสองวิธี S-CVI/UA คือสัดส่วนของข้อที่ผู้เชี่ยวชาญทุกคนให้ 3 หรือ 4 ส่วน S-CVI/Ave คือค่าเฉลี่ยของ I-CVI ทุกข้อ สองวิธีนี้ให้ค่าต่างกันได้มาก จึงต้องบอกว่าใช้วิธีใด และควรรายงานช่วงของ I-CVI ของข้อที่คงไว้ด้วย Polit และ Beck เสนอว่าแบบวัดที่มีความตรงเชิงเนื้อหาดีเยี่ยมควรมี I-CVI ตามเกณฑ์ของ Lynn และมี S-CVI/Ave อย่างน้อย .90 ส่วนเกณฑ์ S-CVI ที่ .80 ซึ่งพบในงานของ Davis และผู้อื่น อาจสมเหตุสมผลกว่าเมื่อใช้วิธีที่เข้มอย่าง S-CVI/UA</li>
+            <li><strong>อย่าใช้ CVI แทนการดูว่าเนื้อหาครบหรือไม่</strong> Polit และ Beck เตือนว่า CVI ดูความตรงของข้อที่นำมาให้ประเมิน แต่ไม่ได้บอกว่าแบบวัดมีข้อครบทุกด้านของสิ่งที่ต้องการวัดหรือไม่ หลังได้ค่าดัชนี ให้กลับไปดูตารางโครงสร้างเนื้อหาว่าด้านใดยังมีข้อน้อย ด้านใดมีข้อซ้ำ และข้อใดวัดสิ่งอื่นปนอยู่ เช่น ความสามารถในการอ่าน ทั้งที่ตั้งใจวัดความรู้หรือเจตคติ</li>
+            <li><strong>เขียนรายงานให้ตรวจซ้ำได้</strong> บอกจำนวนผู้เชี่ยวชาญ คุณสมบัติโดยสรุป มาตรที่ใช้ สูตร จุดตัด และจำนวนข้อที่แก้หรือตัด ตัวอย่างสมมติสำหรับค่าเฉลี่ยแบบที่ใช้บ่อยในไทย: “ผู้เชี่ยวชาญ 5 คนประเมินความสอดคล้องของข้อคำถาม 20 ข้อกับนิยามตัวแปร โดยให้ +1, 0 หรือ −1 ค่าเฉลี่ยรายข้ออยู่ระหว่าง 0.60 ถึง 1.00 ข้อ 7 ได้ 0.40 จึงปรับถ้อยคำตามความเห็น แล้วประเมินรอบที่สอง” ถ้าใช้สูตรต้นฉบับ ให้เขียนว่าเป็น Index of Item-Objective Congruence ของ Rovinelli และ Hambleton และแนบตารางคะแนนรายวัตถุประสงค์</li>
+          </ol>
+          <p class="note">หน้านี้ช่วยวางแผนและรายงานหลักฐานความตรงเชิงเนื้อหา ค่า IOC หรือ CVI ที่สูงไม่ได้แปลว่าคะแนนใช้แทนสิ่งที่วัดได้ทุกกรณี และไม่ได้แทนการทดลองใช้เครื่องมือกับกลุ่มที่ใกล้เคียงกลุ่มตัวอย่างจริง</p>
+          <p>หลังปรับข้อตามความเห็นผู้เชี่ยวชาญแล้ว จึงค่อยนำไปทดลองใช้ และดูหลักฐานด้านอื่น เช่น ความเที่ยงของคะแนน ถ้าผลทดลองใช้ชี้ว่าข้อใดทำงานไม่ดี ให้รายงานทั้งผลจากผู้เชี่ยวชาญและผลจากการทดลอง</p>
+
+          <div class="references">
+            <h2>เอกสารอ้างอิง</h2>
+            <ol>
+              <li>Rovinelli, R. J., &amp; Hambleton, R. K. (1976). <em>On the use of content specialists in the assessment of criterion-referenced test item validity</em> [Paper presentation]. American Educational Research Association, San Francisco, CA, United States. ERIC. <a href="https://eric.ed.gov/?id=ED121845">https://eric.ed.gov/?id=ED121845</a> (full text: <a href="https://files.eric.ed.gov/fulltext/ED121845.pdf">https://files.eric.ed.gov/fulltext/ED121845.pdf</a>)</li>
+              <li>Rovinelli, R. J., &amp; Hambleton, R. K. (1977). On the use of content specialists in the assessment of criterion-referenced test item validity. <em>Tijdschrift voor Onderwijsresearch, 2</em>(2), 49–60. <a href="https://www.psycnet.org/record/1979-12368-001">https://www.psycnet.org/record/1979-12368-001</a></li>
+              <li>Lynn, M. R. (1986). Determination and quantification of content validity. <em>Nursing Research, 35</em>(6), 382–386. <a href="https://doi.org/10.1097/00006199-198611000-00017">https://doi.org/10.1097/00006199-198611000-00017</a></li>
+              <li>Polit, D. F., &amp; Beck, C. T. (2006). The content validity index: Are you sure you know what’s being reported? Critique and recommendations. <em>Research in Nursing &amp; Health, 29</em>(5), 489–497. <a href="https://doi.org/10.1002/nur.20147">https://doi.org/10.1002/nur.20147</a></li>
+              <li>Polit, D. F., Beck, C. T., &amp; Owen, S. V. (2007). Is the CVI an acceptable indicator of content validity? Appraisal and recommendations. <em>Research in Nursing &amp; Health, 30</em>(4), 459–467. <a href="https://doi.org/10.1002/nur.20199">https://doi.org/10.1002/nur.20199</a></li>
+              <li>American Educational Research Association, American Psychological Association, &amp; National Council on Measurement in Education. (2014). <em>Standards for educational and psychological testing</em>. <a href="https://www.apa.org/science/programs/testing/standards">https://www.apa.org/science/programs/testing/standards</a> (full text: <a href="https://testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf">https://testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf</a>)</li>
+              <li>ตัณฑวณิช, พ., และ จินดาศรี, พ. (2561). ความหมายที่แท้จริงของค่า IOC. <em>วารสารการวัดผลการศึกษา มหาวิทยาลัยมหาสารคาม, 24</em>(2), 3–12. <a href="https://so02.tci-thaijo.org/index.php/jemmsu/article/view/174521">https://so02.tci-thaijo.org/index.php/jemmsu/article/view/174521</a></li>
+            </ol>
+          </div>
+          <div class="help-box">
+            <h2>เมื่อไรควรขอความช่วยเหลือ</h2>
+            <p>ส่งนิยามตัวแปร แบบประเมินผู้เชี่ยวชาญ และตารางคะแนนมาได้ หากต้องการตรวจฟรี 3 จุด เราช่วยดูว่าสูตร จุดตัด และข้อสรุปตรงกับหลักฐานหรือไม่ ไม่รับเขียนวิทยานิพนธ์หรือจัดทำผลประเมินแทนผู้เชี่ยวชาญ</p>
+            <div class="cta-row"><a class="btn btn-line" href="/th#check">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></div>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">ปัญหา → สาเหตุ → ขั้นตอนแก้ → เมื่อไรควรขอความช่วยเหลือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links"><li><a href="/th/articles">ปัญหาและวิธีแก้</a></li><li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li><li><a href="/articles/ioc-content-validity">English</a></li><li><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li></ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

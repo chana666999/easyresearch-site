@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แปลค่า p และขนาดอิทธิพลอย่างไร</title>
+  <meta name="description" content="ค่า p บอกอะไร ไม่ได้บอกอะไร และควรรายงานช่วงความเชื่อมั่นกับการทดสอบหลายครั้งอย่างไร">
+  <meta property="og:title" content="แปลค่า p และขนาดอิทธิพลอย่างไร">
+  <meta property="og:description" content="ค่า p บอกอะไร ไม่ได้บอกอะไร และควรรายงานช่วงความเชื่อมั่นกับการทดสอบหลายครั้งอย่างไร">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="แปลค่า p และขนาดอิทธิพลอย่างไร">
+  <meta name="twitter:description" content="ค่า p บอกอะไร ไม่ได้บอกอะไร และควรรายงานช่วงความเชื่อมั่นกับการทดสอบหลายครั้งอย่างไร">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/p-value-and-effect-size">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/p-value-and-effect-size">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "แปลค่า p และขนาดอิทธิพล", "description": "ค่า p บอกอะไร ไม่ได้บอกอะไร และควรรายงานช่วงความเชื่อมั่นกับการทดสอบหลายครั้งอย่างไร", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.vercel.app/th/articles/p-value-and-effect-size", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/p-value-and-effect-size" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/p-value-and-effect-size" aria-current="true" hreflang="th" aria-label="TH ภาษาไทย" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>ค่า p และขนาดอิทธิพล</span>
+          </nav>
+          <h1>แปลค่า p และขนาดอิทธิพล</h1>
+          <p class="lead">ค่า p บอกว่าข้อมูลเข้ากันได้กับโมเดลภายใต้สมมติฐานหลักมากน้อยเพียงใด ส่วนขนาดของผลเป็นคนละคำถาม</p>
+          <p class="article-help"><a class="btn btn-line" href="/th#check">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></p>
+          <p class="meta">หมวด: วิเคราะห์และแปลผล · อ่านประมาณ 6 นาที</p>
+        </div>
+      </header>
+
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>ปัญหา</h2>
+          <p>ผลออกมาเป็น <em>p</em> = .03 หรือ <em>p</em> = .21 แล้วประโยคถัดไปในเล่มคือ “พิสูจน์สมมติฐานแล้ว” หรือ “ไม่มีผล” ทั้งสองแบบเกินสิ่งที่ค่า p รองรับได้</p>
+
+          <h2>ทำไมถึงเกิด</h2>
+          <p>หลายรายงานบังคับให้ใส่ค่า p และโปรแกรมดึงออกมาได้ง่าย แต่คนนิยามผิดบ่อย ค่า p ที่เล็กถูกอ่านว่าผลใหญ่ และค่า p ที่ใหญ่ถูกอ่านว่าสมมติฐานหลักเป็นจริง ขนาดตัวอย่างมีผลต่อค่า p พอๆ กับขนาดของความต่าง ผลขนาดเดียวกันจึงอาจ “มีนัยสำคัญ” ในงานตัวอย่างใหญ่ และ “ไม่มีนัยสำคัญ” ในงานตัวอย่างเล็ก</p>
+
+          <h2>ขั้นตอนแก้</h2>
+          <ol>
+            <li><strong>เขียนสมมติฐานหลักเป็นภาษาคน</strong> เช่น “ในประชากร ค่าเฉลี่ยของสองกลุ่มเท่ากัน” ค่า p ผูกกับข้อความนี้และโมเดลของสถิติที่ใช้</li>
+            <li><strong>อ่านค่า p เป็นความน่าจะเป็นของผลที่อยู่ในส่วนหางของการแจกแจงภายใต้สมมติฐานหลัก</strong> ถ้าสมมติฐานหลักเป็นจริงและข้อตกลงเบื้องต้นของการทดสอบเป็นจริง p คือความน่าจะเป็นที่จะได้ผลสุดขั้วอย่างน้อยเท่าที่สังเกต ไม่ใช่ความน่าจะเป็นที่สมมติฐานหลักเป็นจริง และไม่ใช่ความน่าจะเป็นที่คุณผิด</li>
+            <li><strong>อย่าถือ .05 เป็นหน้าผา</strong> p = .049 กับ p = .051 ให้หลักฐานใกล้กัน รายงานค่า p จริง ไม่ใช่แค่ “มีนัยสำคัญ” หรือ “ไม่มี”</li>
+            <li><strong>วางขนาดอิทธิพลคู่กับค่า p ทุกครั้ง</strong> เช่น Cohen’s <em>d</em> หรือผลต่างค่าเฉลี่ยดิบ, <em>r</em> สำหรับสหสัมพันธ์, odds ratio หรือ risk difference (ผลต่างของความเสี่ยง) สำหรับตัวแปรผลสองค่า, eta-squared หรือ omega-squared สำหรับ ANOVA ถ้าหน่วยมีความหมาย ให้รายงานผลต่างดิบด้วย</li>
+            <li><strong>รายงานช่วงความเชื่อมั่น</strong> ช่วงนี้บอกค่าที่ยังเข้ากับข้อมูลภายใต้โมเดล ช่วงกว้างแปลว่าประมาณได้ไม่แม่น แม้ p จะเล็กหรือใหญ่ ช่วงความเชื่อมั่น 95% ไม่ได้แปลว่ามีความน่าจะเป็น 95% ที่ช่วงนี้ช่วงเดียวจะครอบคลุมค่าจริง เมื่อผลไม่มีนัยสำคัญ ช่วงแคบรอบศูนย์ชี้ว่าผลมีขนาดเล็ก ส่วนช่วงที่กว้างมากแปลว่างานนี้ยังตัดผลที่มีความหมายออกไม่ได้</li>
+            <li><strong>แยกนัยสำคัญทางสถิติออกจากความสำคัญในทางปฏิบัติ</strong> ตัวอย่างใหญ่ทำให้ความต่างเล็กน้อยมีนัยสำคัญได้ ตัวอย่างเล็กอาจพลาดความต่างที่สำคัญในงานจริง</li>
+            <li><strong>ถ้าทดสอบหลายครั้ง ให้บอกว่าทำกี่ครั้งและเพราะอะไร</strong> โอกาสได้อย่างน้อยหนึ่งค่า p &lt; .05 สูงขึ้นตามจำนวนการทดสอบ จึงควรพิจารณาการปรับแก้ เช่น Bonferroni หรือ Holm สำหรับการทดสอบเชิงยืนยัน และติดป้ายผลสำรวจที่ยังไม่ปรับว่าเป็นการสำรวจ รายงานทุกการทดสอบที่ทำ ไม่ใช่เฉพาะผลที่มีนัยสำคัญ</li>
+            <li><strong>เขียนประโยคภาษาคนหนึ่งประโยค</strong> ใส่ค่าประมาณ ช่วง n และสิ่งที่ผลไม่ได้พิสูจน์ ตัวอย่างสมมติ: “กลุ่มทดลองมีคะแนนเฉลี่ยสูงกว่า 3.1 คะแนน (95% CI 0.4 ถึง 5.8, p = .024, N = 86 รวมทั้งสองกลุ่ม) เพราะขอบล่างอยู่ที่เพียง 0.4 คะแนน ข้อมูลจึงยังเข้ากับความต่างที่เล็กมากได้”</li>
+          </ol>
+          <p class="note">ผลที่ไม่มีนัยสำคัญไม่ใช่หลักฐานว่าไม่มีผล แปลว่าข้อมูลยังเข้ากับช่วงของผลหลายค่า รวมทั้งศูนย์ และอาจรวมผลที่คุณใส่ใจด้วย</p>
+
+          <div class="references">
+            <h2>อ่านเพิ่มเติม</h2>
+            <ol>
+              <li>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. <em>The American Statistician, 70</em>(2), 129–133. <a href="https://doi.org/10.1080/00031305.2016.1154108">https://doi.org/10.1080/00031305.2016.1154108</a></li>
+              <li>Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for t-tests and ANOVAs. <em>Frontiers in Psychology, 4</em>, 863. <a href="https://doi.org/10.3389/fpsyg.2013.00863">https://doi.org/10.3389/fpsyg.2013.00863</a></li>
+              <li>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics, 6</em>(2), 65–70. <a href="https://www.jstor.org/stable/4615733">https://www.jstor.org/stable/4615733</a></li>
+            </ol>
+          </div>
+
+          <div class="help-box">
+            <h2>เมื่อไรควรขอความช่วยเหลือ</h2>
+            <p>ขอความช่วยเหลือเมื่อต้องเลือกขนาดอิทธิพลในโมเดลซับซ้อน ผู้ประเมินขอช่วงความเชื่อมั่นแต่ดึงจากโปรแกรมไม่เป็น หรือรันหลายการทดสอบแล้วไม่แน่ใจว่าจะรายงานอย่างไร บริการวิเคราะห์ข้อมูลส่งไฟล์ผลพร้อมคำอธิบายวิธี ไม่รับเขียนผลให้ดูแข็งแรงขึ้น และไม่รับเขียนงานส่งแทน</p>
+            <div class="cta-row">
+              <a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">ติดต่อทาง LINE</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">ปัญหา → สาเหตุ → ขั้นตอนแก้ → เมื่อไรควรขอความช่วยเหลือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/th/articles/small-sample-size">ถัดไป: กลุ่มตัวอย่างขนาดเล็ก</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li>
+        <li><a href="/articles/p-value-and-effect-size">English</a></li>
+        <li><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

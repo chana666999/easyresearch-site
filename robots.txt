@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://easyresearch-site.vercel.app/sitemap.xml

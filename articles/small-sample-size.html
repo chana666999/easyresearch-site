@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Small sample size in research: what you can still conclude</title>
+  <meta name="description" content="What a small sample does to precision and power, what to report, and when a small n cannot answer the question.">
+  <meta property="og:title" content="Small sample size in research: what you can still conclude">
+  <meta property="og:description" content="What a small sample does to precision and power, what to report, and when a small n cannot answer the question.">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/small-sample-size">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Small sample size in research: what you can still conclude">
+  <meta name="twitter:description" content="What a small sample does to precision and power, what to report, and when a small n cannot answer the question.">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/small-sample-size">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/small-sample-size">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/small-sample-size">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/small-sample-size">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Dealing with a small sample size", "description": "What a small sample does to precision and power, what to report, and when a small n cannot answer the question.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.vercel.app/articles/small-sample-size", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav-menu">Get help on Upwork</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav">Get help on Upwork</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="/articles/small-sample-size" aria-current="true" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/small-sample-size" hreflang="th" aria-label="TH Thai" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Small sample size</span>
+          </nav>
+          <h1>Dealing with a small sample size</h1>
+          <p class="lead">Small n makes estimates noisy. It does not automatically make the usual tests illegal, and it does not turn a non-significant result into “no effect.”</p>
+          <p class="article-help"><a class="btn btn-primary" href="/#check">Get help / Free 3-point check</a></p>
+          <p class="meta">Category: Sampling &amp; questionnaires · About 6 minutes</p>
+        </div>
+      </header>
+
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>The problem</h2>
+          <p>The study has a small sample: a pilot, a rare population, a thesis deadline, or a hard-to-reach group. You worry that the analysis is invalid, or you are tempted to change the test, drop cases, or over-interpret a p-value.</p>
+
+          <h2>Why it happens</h2>
+          <p>Sample size affects two different things. <strong>Precision</strong> is how tightly you can estimate a mean, difference, or association. <strong>Power</strong> is the chance of detecting an effect of a given size if it is real. Small n hurts both. Hypothetical example: for a two-sided independent-samples t-test with α = .05 and a medium effect of Cohen’s d = 0.50, power is about .19 with 10 people per group, about .34 with 20 per group, and about .80 with 64 per group. A second problem is folklore: rules such as “n &lt; 30 means you must use a nonparametric test” skip the actual assumptions, which are usually about residuals, outliers, and measurement scale, not a magic cutoff.</p>
+
+          <h2>Step-by-step fix</h2>
+          <ol>
+            <li><strong>Split the question.</strong> Ask “Can I estimate this with useful precision?” and “Could this study detect a plausible effect?” A study can fail the second question and still give a useful, wide estimate.</li>
+            <li><strong>Report confidence intervals.</strong> Wide intervals are the honest result of a small sample. They show which effect sizes remain compatible with the data.</li>
+            <li><strong>Check assumptions on the data you have.</strong> Look at plots, outliers, and the measurement scale. With very small samples, plots and normality tests have little power to detect problems, so also consider what is known about the measure and the population, and consider a method that relies on fewer distributional assumptions. Do not switch to a rank test only because n is small. Use a nonparametric or exact method when it matches the question and the scale, or when the parametric assumptions are clearly untenable.</li>
+            <li><strong>Use exact or permutation methods when samples are tiny and the test supports them.</strong> Fisher’s exact test is the usual example for a 2×2 table with small expected counts, and exact versions of rank tests or permutation tests can be used for continuous outcomes.</li>
+            <li><strong>Keep the model simple.</strong> Many covariates, interactions, or subgroups will overfit a small sample. Each extra parameter spends information you do not have.</li>
+            <li><strong>Do not delete inconvenient cases without a rule set in advance.</strong> Outlier handling after seeing the p-value is a different study from the one you planned.</li>
+            <li><strong>Say when the study cannot answer the question.</strong> A pilot can estimate variance and test procedures for a larger study. It rarely settles a confirmatory claim. Write that limit in the discussion.</li>
+          </ol>
+          <p class="note">If you have not collected the data yet, the better fix is a sample-size plan tied to the smallest effect you care about, the design, and the planned analysis — not a round number copied from another thesis.</p>
+
+          <div class="references">
+            <h2>Further reading</h2>
+            <ol>
+              <li>Cohen, J. (1992). A power primer. <em>Psychological Bulletin, 112</em>(1), 155–159. <a href="https://doi.org/10.1037/0033-2909.112.1.155">https://doi.org/10.1037/0033-2909.112.1.155</a></li>
+              <li>Button, K. S., Ioannidis, J. P. A., Mokrysz, C., Nosek, B. A., Flint, J., Robinson, E. S. J., &amp; Munafò, M. R. (2013). Power failure: Why small sample size undermines the reliability of neuroscience. <em>Nature Reviews Neuroscience, 14</em>(5), 365–376. <a href="https://doi.org/10.1038/nrn3475">https://doi.org/10.1038/nrn3475</a></li>
+            </ol>
+          </div>
+
+          <div class="help-box">
+            <h2>When to get help</h2>
+            <p>Get help for a power or precision calculation, for clustered or repeated-measures designs, or when a committee asks you to justify the sample size you used. Paid data analysis can run the agreed calculation and deliver the result files with a clear explanation of the method. It cannot create information that a small sample does not contain, and we do not write the work for you to submit as your own.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="page">Hire me on Upwork</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">Problem → why it happens → step-by-step fix → when to get help.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+          <p><a href="/articles/choosing-the-right-statistical-test">Related: choosing a test</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid data analysis when you need it. Thai brand: พี่ฝนทำวิจัย.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/articles">Problem fixes</a></li>
+        <li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/terms">Terms</a></li>
+        <li><a href="/th/articles/small-sample-size">ภาษาไทย</a></li>
+        <li><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="page">Upwork</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

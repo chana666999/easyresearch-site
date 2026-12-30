@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to write up non-significant results</title>
+  <meta name="description" content="How to report a non-significant result with the estimate, confidence interval, p-value, and sample size, without claiming that there is no effect.">
+  <meta property="og:title" content="How to write up non-significant results">
+  <meta property="og:description" content="How to report a non-significant result with the estimate, confidence interval, p-value, and sample size, without claiming that there is no effect.">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/nonsignificant-results">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to write up non-significant results">
+  <meta name="twitter:description" content="How to report a non-significant result with the estimate, confidence interval, p-value, and sample size, without claiming that there is no effect.">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/nonsignificant-results">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/nonsignificant-results">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/nonsignificant-results">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/nonsignificant-results">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to write up non-significant results","description":"How to report a non-significant result with the estimate, confidence interval, p-value, and sample size, without claiming that there is no effect.","inLanguage":"en","mainEntityOfPage":"https://easyresearch-site.vercel.app/articles/nonsignificant-results","image":"https://easyresearch-site.vercel.app/og.png","author":{"@type":"Organization","name":"Easy Research"},"publisher":{"@type":"Organization","name":"Easy Research","url":"https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav-menu">Get help on Upwork</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav">Get help on Upwork</a>
+        <div class="lang-toggle" role="group" aria-label="Language"><a href="/articles/nonsignificant-results" aria-current="true" hreflang="en" aria-label="EN English" lang="en">EN</a><a href="/th/articles/nonsignificant-results" hreflang="th" aria-label="TH Thai" lang="th">TH</a></div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Non-significant results</span></nav>
+          <h1>How to write up non-significant results</h1>
+          <p class="lead">A non-significant result is an uncertain result. Report what was estimated and how wide the uncertainty is.</p>
+          <p class="article-help"><a class="btn btn-primary" href="/#check">Get help / Free 3-point check</a></p>
+          <p class="meta">Category: Writing up results · About 6 minutes</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>The problem</h2>
+          <p>The test gives p = .18, and the draft says “there was no difference” or “the hypothesis was rejected, so the study failed.” Both sentences say more than the p-value can support, and both hide the estimate a reader needs.</p>
+          <h2>Why it happens</h2>
+          <p>A p-value above .05 means the data are not surprising enough, under the null model, to cross the chosen threshold. It does not mean the null is true, and it does not mean the study found proof of no effect. Absence of evidence is not evidence of absence. The same non-significant result can come from a precise estimate near zero or from a wide interval that still includes effects you would care about. Those two situations should not be written up the same way.</p>
+          <h2>Step-by-step fix</h2>
+          <ol>
+            <li><strong>Keep the result in the paper.</strong> Do not drop a planned comparison because it was non-significant. Selective reporting makes the remaining p-values hard to interpret.</li>
+            <li><strong>Report the estimate, not only the label.</strong> Give the mean difference, correlation, odds ratio, or other estimate, with a confidence interval, the exact p-value, and n.</li>
+            <li><strong>Read the interval.</strong> If the interval is narrow and close to zero, the data are compatible with effects that are small. If the interval is wide, the study cannot rule out meaningful effects. Say which situation you have.</li>
+            <li><strong>Do not switch tests to rescue significance.</strong> Changing the analysis after seeing p = .18 is a different study from the one you planned. If a second analysis is justified, label it as a follow-up or as exploratory.</li>
+            <li><strong>Match the words to the evidence.</strong> Write “the difference was not statistically significant” rather than “there was no difference” or “the groups were the same.”</li>
+            <li><strong>Discuss precision and design limits.</strong> Mention sample size, measurement error, and whether the study had a realistic chance of detecting the effect size that would matter.</li>
+            <li><strong>Use one reporting sentence.</strong> Hypothetical example: “The mean difference was 1.2 points (95% CI −0.8 to 3.2, p = .23, N = 60). The interval includes zero and also includes differences large enough to matter in practice.”</li>
+          </ol>
+          <h2>If you need to support “no meaningful effect”</h2>
+          <p>A non-significant result does not show that the effect is too small to matter. If that is the claim, use an equivalence test, such as the two one-sided tests (TOST) procedure. Set the equivalence margin before you look at the data: the smallest difference that would still matter for the research question. TOST then asks whether the data can reject effects as large as that margin, in both directions. A margin chosen after seeing the result is not a fair test. Report the margin, why it was chosen, and the equivalence result, together with the estimate and its confidence interval.</p>
+          <div class="references">
+            <h2>Further reading</h2>
+            <ol>
+              <li>Altman, D. G., &amp; Bland, J. M. (1995). Statistics notes: Absence of evidence is not evidence of absence. <em>BMJ, 311</em>(7003), 485. <a href="https://doi.org/10.1136/bmj.311.7003.485">https://doi.org/10.1136/bmj.311.7003.485</a></li>
+              <li>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. <em>The American Statistician, 70</em>(2), 129–133. <a href="https://doi.org/10.1080/00031305.2016.1154108">https://doi.org/10.1080/00031305.2016.1154108</a></li>
+              <li>Wasserstein, R. L., Schirm, A. L., &amp; Lazar, N. A. (2019). Moving to a world beyond “p &lt; 0.05”. <em>The American Statistician, 73</em>(sup1), 1–19. <a href="https://doi.org/10.1080/00031305.2019.1583913">https://doi.org/10.1080/00031305.2019.1583913</a></li>
+              <li>Schuirmann, D. J. (1987). A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. <em>Journal of Pharmacokinetics and Biopharmaceutics, 15</em>(6), 657–680. <a href="https://doi.org/10.1007/BF01068419">https://doi.org/10.1007/BF01068419</a></li>
+              <li>Lakens, D. (2017). Equivalence tests: A practical primer for t tests, correlations, and meta-analyses. <em>Social Psychological and Personality Science, 8</em>(4), 355–362. <a href="https://doi.org/10.1177/1948550617697177">https://doi.org/10.1177/1948550617697177</a></li>
+              <li>Lakens, D., Scheel, A. M., &amp; Isager, P. M. (2018). Equivalence testing for psychological research: A tutorial. <em>Advances in Methods and Practices in Psychological Science, 1</em>(2), 259–269. <a href="https://doi.org/10.1177/2515245918770963">https://doi.org/10.1177/2515245918770963</a></li>
+            </ol>
+          </div>
+          <div class="help-box">
+            <h2>When to get help</h2>
+            <p>Send the result sentence and the output if you want the free 3-point check. We can help you report the estimate and the interval accurately. We do not rewrite a non-significant result to look stronger.</p>
+            <div class="cta-row"><a class="btn btn-primary" href="/#check">Get help / Free 3-point check</a></div>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">Problem → why it happens → step-by-step fix → when to get help.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid data analysis when you need it. Thai brand: พี่ฝนทำวิจัย.</p>
+      </div>
+      <ul class="footer-links"><li><a href="/articles">Problem fixes</a></li><li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/terms">Terms</a></li><li><a href="/th/articles/nonsignificant-results">ภาษาไทย</a></li><li><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="page">Upwork</a></li></ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

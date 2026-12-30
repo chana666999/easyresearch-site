@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ช่วยเรื่องวิจัยและสถิติ: เลือกสถิติ ค่า p หรือกลุ่มตัวอย่างไม่ถูก?</title>
+  <meta name="description" content="วิธีแก้ปัญหาวิจัยและสถิติแบบอ่านฟรี พร้อมตรวจฟรี 3 จุด และบริการวิเคราะห์ข้อมูลเมื่อต้องการ">
+  <meta property="og:title" content="ช่วยเรื่องวิจัยและสถิติ: เลือกสถิติ ค่า p หรือกลุ่มตัวอย่างไม่ถูก?">
+  <meta property="og:description" content="วิธีแก้ปัญหาวิจัยและสถิติแบบอ่านฟรี พร้อมตรวจฟรี 3 จุด และบริการวิเคราะห์ข้อมูลเมื่อต้องการ">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ช่วยเรื่องวิจัยและสถิติ: เลือกสถิติ ค่า p หรือกลุ่มตัวอย่างไม่ถูก?">
+  <meta name="twitter:description" content="วิธีแก้ปัญหาวิจัยและสถิติแบบอ่านฟรี พร้อมตรวจฟรี 3 จุด และบริการวิเคราะห์ข้อมูลเมื่อต้องการ">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "name": "Easy Research", "alternateName": "พี่ฝนทำวิจัย", "url": "https://easyresearch-site.vercel.app/", "description": "วิธีแก้ปัญหาวิจัยและสถิติแบบอ่านฟรี พร้อมตรวจฟรี 3 จุด และบริการวิเคราะห์ข้อมูลเมื่อต้องการ", "availableLanguage": ["en", "th"]}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th" aria-current="true" hreflang="th" aria-label="TH ภาษาไทย" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">ปัญหา → วิธีแก้ อ่านฟรี</p>
+          <h1>ติดปัญหาวิจัยหรือสถิติอยู่ใช่ไหม เริ่มจากวิธีแก้ตรงนี้</h1>
+          <p class="lead">คำอธิบายภาษาคนสำหรับจุดที่ทำให้งานวิจัยสะดุด เช่น เลือกสถิติ อ่านค่า p หรือทำงานกับกลุ่มตัวอย่างขนาดเล็ก ถ้ายังต้องการให้วิเคราะห์ข้อมูล เราส่งไฟล์ผลพร้อมคำอธิบายวิธี</p>
+          <div class="cta-row">
+            <a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">ติดต่อทาง LINE</a>
+            <a class="btn btn-secondary" href="/th/articles">ดูปัญหาและวิธีแก้</a>
+          </div>
+          <ul class="trust-row">
+            <li>อ่านฟรี ไม่ต้องสมัครก่อน</li>
+            <li>บทความแก้ปัญหาวิจัยอ่านฟรี และบริการวิเคราะห์ข้อมูลเมื่อคุณต้องการ เราวิเคราะห์ข้อมูลและส่งไฟล์ผลพร้อมคำอธิบายวิธี ไม่รับเขียนวิทยานิพนธ์หรืองานส่งแทน</li>
+            <li>ลูกค้าต่างประเทศจ้างผ่าน Upwork ได้</li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-labelledby="common-problems">
+          <h2 id="common-problems">เริ่มจากปัญหาที่พบบ่อย</h2>
+          <ul class="problem-list">
+            <li>
+              <a href="/th/articles/choosing-the-right-statistical-test">
+                <strong>ควรใช้สถิติตัวไหน</strong>
+                <span>จับคู่คำถามวิจัย ตัวแปรผล และแบบแผนการศึกษา</span>
+              </a>
+            </li>
+            <li>
+              <a href="/th/articles/p-value-and-effect-size">
+                <strong>ค่า p นี้แปลว่าอะไร</strong>
+                <span>อ่านนัยสำคัญคู่กับขนาดอิทธิพล</span>
+              </a>
+            </li>
+            <li>
+              <a href="/th/articles/small-sample-size">
+                <strong>กลุ่มตัวอย่างเล็ก วิเคราะห์ได้ไหม</strong>
+                <span>แยกเรื่องอำนาจการทดสอบ ความแม่นยำ และข้อตกลงเบื้องต้น</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="help">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>ช่วยเรื่องอะไรได้บ้าง</h2>
+          <p>หกเรื่องที่งานวิจัยและสถิติมักสะดุด จะทยอยเพิ่มบทความวิธีแก้ในแต่ละหมวด</p>
+        </div>
+        <div class="card-grid">
+          <a class="card" href="/th/articles">
+            <div class="icon-badge" aria-hidden="true">01</div>
+            <h3>ออกแบบงานวิจัย</h3>
+            <p>คำถาม สมมติฐาน ตัวแปร และงานนี้ตอบคำถามที่ตั้งไว้ได้จริงหรือไม่</p>
+          </a>
+          <a class="card" href="/th/articles">
+            <div class="icon-badge" aria-hidden="true">02</div>
+            <h3>ทบทวนวรรณกรรม</h3>
+            <p>หาช่องว่าง จัดแหล่งอ้างอิง และเรียบเรียงให้เป็นเหตุเป็นผล</p>
+          </a>
+          <a class="card" href="/th/articles/small-sample-size">
+            <div class="icon-badge" aria-hidden="true">03</div>
+            <h3>การสุ่มตัวอย่างและแบบสอบถาม</h3>
+            <p>จะเก็บจากใคร กี่คน และเครื่องมือวัดได้ตรงกับสิ่งที่ต้องการหรือไม่</p>
+          </a>
+          <a class="card" href="/th/articles/choosing-the-right-statistical-test">
+            <div class="icon-badge" aria-hidden="true">04</div>
+            <h3>สถิติ / SPSS / R</h3>
+            <p>เลือกและรันการวิเคราะห์ให้ตรงกับแบบแผน ในโปรแกรมที่ใช้อยู่</p>
+          </a>
+          <a class="card" href="/th/articles/p-value-and-effect-size">
+            <div class="icon-badge" aria-hidden="true">05</div>
+            <h3>วิเคราะห์และแปลผล</h3>
+            <p>ข้อตกลงเบื้องต้น ค่า p ขนาดอิทธิพล ช่วงความเชื่อมั่น และข้อสรุปที่ตัวเลขรองรับ</p>
+          </a>
+          <a class="card" href="/th/articles/nonsignificant-results">
+            <div class="icon-badge" aria-hidden="true">06</div>
+            <h3>เขียนรายงานผล</h3>
+            <p>ตาราง รูป การรายงานแบบ APA และคำถามจากกรรมการหรือผู้ประเมิน</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>บทความปัญหาและวิธีแก้</h2>
+          <p>แต่ละเรื่องมีปัญหา สาเหตุ ขั้นตอนแก้ และจุดที่ควรขอความช่วยเหลือ</p>
+        </div>
+        <div class="article-grid">
+          <a class="article-card" href="/th/articles/choosing-the-right-statistical-test">
+            <h3>เลือกสถิติให้ถูกตัว</h3>
+            <p class="muted">แผนที่จากคำถามวิจัยไปสู่ t-test, ANOVA, ไคสแควร์ สหสัมพันธ์ หรือการถดถอย</p>
+            <span class="meta">สถิติ · อ่านประมาณ 7 นาที</span>
+          </a>
+          <a class="article-card" href="/th/articles/p-value-and-effect-size">
+            <h3>แปลค่า p และขนาดอิทธิพล</h3>
+            <p class="muted">p &lt; .05 บอกอะไร และไม่ได้บอกอะไร และทำไมขนาดของผลยังสำคัญ</p>
+            <span class="meta">การแปลผล · อ่านประมาณ 6 นาที</span>
+          </a>
+          <a class="article-card" href="/th/articles/small-sample-size">
+            <h3>เมื่อกลุ่มตัวอย่างมีขนาดเล็ก</h3>
+            <p class="muted">ยังสรุปอะไรได้ ควรรายงานอะไร และเมื่อไรที่ n น้อยตอบคำถามไม่ได้</p>
+            <span class="meta">การสุ่มตัวอย่าง · อ่านประมาณ 6 นาที</span>
+          </a>
+        </div>
+        <p class="see-all"><a class="btn btn-secondary" href="/th/articles">ดูปัญหาและวิธีแก้ทั้งหมด</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="check">
+      <div class="wrap">
+        <div class="check-panel">
+          <div class="section-head">
+            <h2>ตรวจฟรี 3 จุด</h2>
+            <p>ส่วนนี้เป็นทั้งเช็กลิสต์ให้ตรวจงานด้วยตัวเอง และบริการตรวจฟรี ใช้ 3 จุดนี้กับงานของตัวเองได้ หรือส่งงานมาให้เราตรวจ 3 จุดนี้ฟรี</p>
+          </div>
+          <ol class="check-steps">
+            <li><strong>คำถามวิจัยกับวิธีวิจัย</strong> คำถามวิจัยเข้ากับวิธีที่จะใช้หรือไม่</li>
+            <li><strong>สถิติที่ใช้</strong> สถิติที่เลือกเหมาะกับข้อมูลและแบบแผนนี้หรือไม่</li>
+            <li><strong>การรายงานผล</strong> รายงานผลถูกต้องหรือไม่ รวมถึงขนาดอิทธิพลและช่วงความเชื่อมั่น</li>
+          </ol>
+          <p class="check-service">ส่งงานมาที่ LINE @620wcmax แล้วเราจะตรวจ 3 จุดนี้ให้ฟรี การตรวจฟรีครอบคลุมเฉพาะ 3 จุดนี้ ไม่ใช่การวิเคราะห์ทั้งชุด และไม่รับเขียนงานแทน</p>
+          <div class="cta-row">
+            <a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">ส่งงานมาที่ LINE</a>
+            <a class="btn btn-secondary" href="/th/articles">อ่านวิธีแก้ฟรีก่อน</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter signup is hidden until the beehiiv form is ready. -->
+    <!-- BEEHIIV_EMBED -->
+    <!--
+    <section class="section newsletter" id="newsletter">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>จดหมายข่าว</h2>
+          <p>สรุปสั้นเป็นระยะ: ปัญหาเด่น 3 ข้อ ลิงก์อ่านต่อ และตรวจฟรี 3 จุด ซึ่งเป็นทั้งเช็กลิสต์ตรวจเองและบริการตรวจ 3 จุดเดียวกันฟรี แบบฟอร์มสมัครจะฝังจาก beehiiv</p>
+        </div>
+        <div class="beehiiv-slot" id="beehiiv-embed">
+          <div class="beehiiv-placeholder">
+            <strong>วางโค้ด beehiiv ตรงนี้</strong>
+            แทนที่กล่องนี้ด้วยโค้ด Subscribe Form ตามขั้นตอนใน README
+          </div>
+        </div>
+      </div>
+    </section>
+    -->
+    <!-- /BEEHIIV_EMBED -->
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact-band">
+          <h2>อ่านวิธีแก้แล้วยังติดอยู่</h2>
+          <p>บทความแก้ปัญหาวิจัยอ่านฟรี และบริการวิเคราะห์ข้อมูลเมื่อคุณต้องการ เราวิเคราะห์ข้อมูลและส่งไฟล์ผลพร้อมคำอธิบายวิธี ไม่รับเขียนวิทยานิพนธ์หรืองานส่งแทน</p>
+          <div class="cta-row">
+            <a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">ติดต่อทาง LINE</a>
+            <a class="btn btn-secondary" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="page">Hire me on Upwork</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li>
+        <li><a href="/">English</a></li>
+        <li><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

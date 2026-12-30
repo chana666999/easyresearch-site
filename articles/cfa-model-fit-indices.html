@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to report CFA model fit: CFI, TLI, RMSEA and SRMR cutoffs explained</title>
+  <meta name="description" content="What CFI, TLI, RMSEA, and SRMR mean in confirmatory factor analysis, the commonly cited Hu and Bentler cutoffs, why they are guidelines, and how to write the fit sentence in APA style.">
+  <meta property="og:title" content="How to report CFA model fit: CFI, TLI, RMSEA and SRMR cutoffs explained">
+  <meta property="og:description" content="What CFI, TLI, RMSEA, and SRMR mean in confirmatory factor analysis, the commonly cited Hu and Bentler cutoffs, why they are guidelines, and how to write the fit sentence in APA style.">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/cfa-model-fit-indices">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to report CFA model fit: CFI, TLI, RMSEA and SRMR cutoffs explained">
+  <meta name="twitter:description" content="What CFI, TLI, RMSEA, and SRMR mean in confirmatory factor analysis, the commonly cited Hu and Bentler cutoffs, why they are guidelines, and how to write the fit sentence in APA style.">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/cfa-model-fit-indices">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/cfa-model-fit-indices">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/cfa-model-fit-indices">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/cfa-model-fit-indices">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to report CFA model fit: CFI, TLI, RMSEA and SRMR cutoffs explained","description":"What CFI, TLI, RMSEA, and SRMR mean in confirmatory factor analysis, the commonly cited Hu and Bentler cutoffs, why they are guidelines, and how to write the fit sentence in APA style.","inLanguage":"en","mainEntityOfPage":"https://easyresearch-site.vercel.app/articles/cfa-model-fit-indices","image":"https://easyresearch-site.vercel.app/og.png","author":{"@type":"Person","name":"Chanayus Kumsom","description":"Nursing lecturer at a public university and PhD student in research and measurement"},"publisher":{"@type":"Organization","name":"Easy Research","url":"https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav-menu">Get help on Upwork</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav">Get help on Upwork</a>
+        <div class="lang-toggle" role="group" aria-label="Language"><a href="/articles/cfa-model-fit-indices" aria-current="true" hreflang="en" lang="en" aria-label="EN English">EN</a><a href="/th/articles/cfa-model-fit-indices" hreflang="th" lang="th" aria-label="TH Thai">TH</a></div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>CFA model fit</span></nav>
+          <h1>How to report CFA model fit: CFI, TLI, RMSEA and SRMR cutoffs explained</h1>
+          <p class="lead">Read the fit indices as a set, report the numbers, and treat the usual cutoffs as guidelines. A single pass-or-fail rule does not decide whether a confirmatory factor model is usable.</p>
+          <p class="article-help"><a class="btn btn-primary" href="/#check">Get help / Free 3-point check</a></p>
+          <p class="meta">Category: Statistics / SPSS / R · About 10 minutes</p>
+          <p class="meta">Author: Chanayus Kumsom · Nursing lecturer at a public university and PhD student in research and measurement</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>The problem</h2>
+          <p>The confirmatory factor analysis has finished, and the output is full of numbers: a chi-square test, CFI, TLI, RMSEA, and SRMR. A supervisor or reviewer then asks whether the model “fits.” Many drafts answer with one sentence: the indices met the Hu and Bentler cutoffs, so fit was good. That sentence hides three questions a reader still needs answered. What does each index measure? Which cutoff did you use, and why? What did you do if one index looked acceptable and another did not?</p>
+          <p>Jackson, Gillaspy, and Purc-Stephenson (2009) reviewed confirmatory factor analysis reports in APA journals and found that authors usually reported more than one fit measure, but only about half stated an explicit cutoff. Without the values, the cutoff, and the rest of the model results, a reader cannot check the claim.</p>
+
+          <h2>Why it happens</h2>
+          <p>Confirmatory factor analysis tests a model you specified in advance: which items load on which factors, and whether those factors are allowed to correlate. Fit indices describe how far the covariances implied by that model sit from the covariances in the data. They are summaries. They do not, by themselves, prove that the items measure the intended construct.</p>
+          <p>Hu and Bentler (1999) examined conventional rules of thumb and proposed more stringent values for several indices. For maximum likelihood estimation, they wrote that a cutoff value close to .95 for TLI and CFI, close to .06 for RMSEA, and close to .08 for SRMR is needed before concluding that there is a relatively good fit between the hypothesized model and the observed data. They also recommended a two-index presentation: SRMR together with a second index such as TLI, CFI, or RMSEA. Those values are the cutoffs most often cited in student papers.</p>
+          <p>The same paper is easy to over-read. Hu and Bentler noted that, with the proposed cutoffs, maximum-likelihood TLI and RMSEA tend to over-reject true models when the sample is small, so those indices are less preferable in that situation. Marsh, Hau, and Wen (2004) then warned against treating the new values as golden rules. They argued that a hypothesis-testing approach is a poor match for judging goodness of fit, that many of the misspecified models in the 1999 study still met even the stricter criteria, and that current practice had adopted the guidelines without enough attention to the limits Hu and Bentler themselves noted. Jackson et al. (2009) later described that critique as a compelling argument against using the Hu and Bentler recommendations as a golden rule.</p>
+          <p>Chi-square adds a separate problem. The test asks whether the model reproduces the observed covariances exactly. With a large sample, a small leftover discrepancy can still produce a significant <em>p</em> value. A significant chi-square is therefore common, and it is not, by itself, a reason to discard the model or to start adding paths until the test becomes non-significant. Kline (2016) treats this as a standard reporting issue in structural equation modeling: report the test, then interpret it with the other evidence.</p>
+
+          <h2>Step-by-step fix</h2>
+          <ol>
+            <li><strong>Say what each index is doing.</strong> CFI, the comparative fit index, and TLI, the Tucker–Lewis index, are incremental indices. They compare your model with a baseline model in which the observed variables are unrelated. Values closer to 1 indicate a larger improvement over that baseline. RMSEA, the root mean square error of approximation, estimates discrepancy per degree of freedom and includes a correction for model complexity. SRMR, the standardized root mean square residual, is the average leftover difference between the observed and model-implied correlations, on a standardized scale. Lower RMSEA and SRMR mean a smaller leftover discrepancy. Jackson et al. (2009) recommend reporting chi-square with degrees of freedom and the <em>p</em> value, an incremental index such as CFI or TLI, and a residual-based index such as RMSEA with its confidence interval, or SRMR.</li>
+            <li><strong>Find the numbers in the software you actually used.</strong> In jamovi, open Analyses, then Factor, then Confirmatory Factor Analysis. Under Model Fit, chi-square, CFI, TLI, and RMSEA are shown by default; tick SRMR as well. Then read Test for Exact Fit and Fit Measures. In R, fit the model with <code>lavaan::cfa()</code>, then use <code>summary(fit, fit.measures = TRUE, standardized = TRUE)</code> or <code>fitMeasures(fit)</code> for the same indices, including the RMSEA confidence interval. In AMOS, open View, then Text Output, then Model Fit. Record the software name and version. Jackson et al. (2009) treat that as part of a report a reader can check.</li>
+            <li><strong>Write the cutoff you used before you interpret the result.</strong> If you use the Hu and Bentler (1999) values, say so, and quote them as values close to .95 for CFI and TLI, close to .06 for RMSEA, and close to .08 for SRMR. If a committee or journal uses a different published guideline, name that source. Do not switch cutoffs after seeing the output so that the preferred model passes.</li>
+            <li><strong>Treat the cutoffs as guidelines.</strong> Marsh et al. (2004) argued that the same numerical value can mean different things depending on the model, the sample, and the field. A CFI of .93 is not automatically a failed model, and a CFI of .96 is not automatically a finished one. Compare competing models that you specified in advance when you have them. Marsh et al. found the fit indices more useful for that nested comparison than for judging one solution in isolation.</li>
+            <li><strong>Report chi-square, then keep going.</strong> Give <em>χ</em><sup>2</sup>, <em>df</em>, and <em>p</em>. If <em>N</em> is large, say that the test is sensitive to small discrepancies. Do not delete the test because it is significant, and do not treat a non-significant result as the only evidence of fit. Jackson et al. (2009) found near-universal reporting of the chi-square test, which is the right starting point.</li>
+            <li><strong>If fit is poor, inspect the model before you change it.</strong> Read the standardized loadings. A loading with the wrong sign, a near-zero loading, or a loading that is implausibly large is a measurement problem, not a cue to hunt for a better global index. Jackson et al. (2009) also recommend checking whether the signs and sizes of the parameter estimates make sense, and looking at residuals so that global fit is not the only check. Confirm that the factors, item assignments, and correlated factors match the theory you wrote down.</li>
+            <li><strong>Use modification indices only with a theoretical reason.</strong> A modification index estimates how much chi-square might drop if a constrained parameter were freed. Freeing the largest index, then the next, is a search through the current sample. Jackson et al. (2009) state that post hoc changes based on modification indices should be done sparingly and only when the change is theoretically and practically plausible. Label every change as post hoc. If you modified the model, say that the revised model needs checking on new data before it is treated as confirmed.</li>
+            <li><strong>Do not add error correlations just to raise CFI.</strong> Two items can share leftover covariance because of similar wording, a reverse-scored pair, or a method effect. That can justify a correlated residual if you can explain it. Adding several residual covariances only because the fit table looks weak changes the model into a description of this sample. Report any correlated errors, and do not present the revised fit as if it had been planned from the start.</li>
+            <li><strong>Write the fit sentence and a small table in APA style.</strong> Italicize statistical symbols such as <em>χ</em><sup>2</sup>, <em>df</em>, <em>p</em>, and <em>N</em>. Give the actual values, not only “fit was acceptable.” Include the estimator, the software, and the cutoff source. The table can list <em>χ</em><sup>2</sup>, <em>df</em>, CFI, TLI, RMSEA with its 90% confidence interval, and SRMR for each model you tested. Jackson et al. (2009) also ask for the loadings and, when factors correlate, the factor correlations.</li>
+          </ol>
+          <p class="note">Example with illustrative values, not results from a real study: “The hypothesized two-factor model was estimated with maximum likelihood in lavaan. Fit was <em>χ</em><sup>2</sup>(53) = 96.40, <em>p</em> &lt; .001, CFI = .94, TLI = .93, RMSEA = .058, 90% CI [.041, .074], SRMR = .051 (<em>N</em> = 312). The chi-square test was significant, which is common with this sample size. CFI and TLI were slightly below the values close to .95 discussed by Hu and Bentler (1999); RMSEA and SRMR were close to the .06 and .08 guidelines. Following Marsh, Hau, and Wen (2004), these cutoffs were treated as guidelines. Standardized loadings ranged from .52 to .81. No residual covariances were added.”</p>
+          <p>A one-factor model, a two-factor model, and a revised model should not share one fit sentence. Give each model its own row. If the preferred model is the revised one, show the original fit as well.</p>
+
+          <div class="references">
+            <h2>References</h2>
+            <ol>
+              <li>Hu, L., &amp; Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives. <em>Structural Equation Modeling, 6</em>(1), 1–55. <a href="https://doi.org/10.1080/10705519909540118">https://doi.org/10.1080/10705519909540118</a></li>
+              <li>Marsh, H. W., Hau, K.-T., &amp; Wen, Z. (2004). In search of golden rules: Comment on hypothesis-testing approaches to setting cutoff values for fit indexes and dangers in overgeneralizing Hu and Bentler’s (1999) findings. <em>Structural Equation Modeling, 11</em>(3), 320–341. <a href="https://doi.org/10.1207/s15328007sem1103_2">https://doi.org/10.1207/s15328007sem1103_2</a></li>
+              <li>Jackson, D. L., Gillaspy, J. A., &amp; Purc-Stephenson, R. (2009). Reporting practices in confirmatory factor analysis: An overview and some recommendations. <em>Psychological Methods, 14</em>(1), 6–23. <a href="https://doi.org/10.1037/a0014694">https://doi.org/10.1037/a0014694</a></li>
+              <li>Kline, R. B. (2016). <em>Principles and practice of structural equation modeling</em> (4th ed.). Guilford Press. <a href="https://psycnet.apa.org/record/2015-56948-000">https://psycnet.apa.org/record/2015-56948-000</a></li>
+            </ol>
+          </div>
+          <div class="help-box">
+            <h2>When to get help</h2>
+            <p>Send the model diagram, the fit table, and the loading table if you want the free 3-point check. Paid data analysis delivers the result files with a clear explanation of the method. We do not rewrite the thesis or paper for you to submit as your own.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/#check">Get help / Free 3-point check</a>
+              <a class="btn btn-secondary" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="page">Hire me on Upwork</a>
+            </div>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">Problem → why it happens → step-by-step fix → when to get help.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid data analysis when you need it. Thai brand: พี่ฝนทำวิจัย.</p>
+      </div>
+      <ul class="footer-links"><li><a href="/articles">Problem fixes</a></li><li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/terms">Terms</a></li><li><a href="/th/articles/cfa-model-fit-indices">ภาษาไทย</a></li><li><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="page">Upwork</a></li></ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

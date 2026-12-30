@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which statistical test should I use? A practical guide</title>
+  <meta name="description" content="How to choose a statistical test from the research question, outcome type, and study design, including ordinal data and repeated measures.">
+  <meta property="og:title" content="Which statistical test should I use? A practical guide">
+  <meta property="og:description" content="How to choose a statistical test from the research question, outcome type, and study design, including ordinal data and repeated measures.">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Which statistical test should I use? A practical guide">
+  <meta name="twitter:description" content="How to choose a statistical test from the research question, outcome type, and study design, including ordinal data and repeated measures.">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Choosing the right statistical test", "description": "How to choose a statistical test from the research question, outcome type, and study design, including ordinal data and repeated measures.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav-menu">Get help on Upwork</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="nav">Get help on Upwork</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="/articles/choosing-the-right-statistical-test" aria-current="true" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/choosing-the-right-statistical-test" hreflang="th" aria-label="TH Thai" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Choosing a test</span>
+          </nav>
+          <h1>Choosing the right statistical test</h1>
+          <p class="lead">The test follows the question, the outcome, and the design. Software menus come last.</p>
+          <p class="article-help"><a class="btn btn-primary" href="/#check">Get help / Free 3-point check</a></p>
+          <p class="meta">Category: Statistics / SPSS / R · About 7 minutes</p>
+        </div>
+      </header>
+
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>The problem</h2>
+          <p>You have a research question and a spreadsheet, but you are not sure whether to run a t-test, ANOVA, chi-square, correlation, or regression. Picking the wrong family of test can answer a different question from the one you asked, even if the software produces a p-value.</p>
+
+          <h2>Why it happens</h2>
+          <p>Many courses teach tests as a list of named procedures. In practice, the choice depends on three things that sit above the software: what you want to know, what kind of outcome you measured, and how the observations were collected. People also switch tests after seeing results, which changes the question after the data are in.</p>
+
+          <h2>Step-by-step fix</h2>
+          <ol>
+            <li><strong>Write the question in one sentence.</strong> Are you comparing groups, tracking change within the same people, or describing an association?</li>
+            <li><strong>Name the outcome.</strong> Is it continuous (score, time, concentration), binary (yes/no), ordinal (Likert item treated as ranks), a count, or time-to-event?</li>
+            <li><strong>Name the design.</strong> Independent groups, paired or repeated measures, or a purely observational association? Pairing matters: two measurements on the same person are not two independent samples.</li>
+            <li><strong>Count the predictors.</strong> One grouping variable is a different problem from several predictors, covariates, or an interaction.</li>
+            <li><strong>Choose a candidate family, then check assumptions.</strong> Assumptions are a check on a chosen model. They are not a substitute for matching the question.
+              <ul>
+                <li>Two independent groups, continuous outcome: Welch’s t-test is a safe default because it does not assume equal variances.</li>
+                <li>Two measurements on the same units: paired t-test.</li>
+                <li>Three or more measurements on the same units: repeated-measures ANOVA, or the Friedman test if the outcome is ordinal or the assumptions are not met.</li>
+                <li>Three or more independent groups: one-way ANOVA, with a planned contrast or a follow-up procedure that adjusts for multiple comparisons if you need pairwise detail.</li>
+                <li>Ordinal outcome, for example a single Likert item: Mann–Whitney U test for two independent groups, Wilcoxon signed-rank test for two paired measurements, Kruskal–Wallis test for three or more independent groups, or Spearman’s rank correlation for association. Ordinal logistic regression is an option when there are several predictors.</li>
+                <li>Two categorical variables: chi-square test, or Fisher’s exact test, including in tables larger than 2×2, when any expected count is below 5 (a common rule of thumb).</li>
+                <li>Two paired categorical measurements, for example yes/no before and after: McNemar’s test.</li>
+                <li>Two continuous variables: correlation or simple linear regression, depending on whether you only want association or a predictive equation.</li>
+                <li>One outcome and several predictors: regression. Use linear regression for a continuous outcome and logistic regression for a binary outcome.</li>
+              </ul>
+              <p>Independence of observations applies to almost every test. For t-tests and ANOVA, check the distribution of residuals within groups, for example with Q–Q plots, and whether group variances are similar. For chi-square, check expected cell counts. For linear regression, check linearity, residual spread, and influential points.</p>
+            </li>
+            <li><strong>If assumptions fail, stay with the same question.</strong> Consider a transformation, a robust or Welch-type procedure, or a nonparametric alternative that still matches the design. Do not switch tests just to obtain p &lt; .05.</li>
+            <li><strong>Write the analysis plan before you look at the p-values</strong> if the study is confirmatory. Exploratory work is allowed, but label it as exploratory.</li>
+          </ol>
+          <p class="note">A Likert <em>item</em> is ordinal. A multi-item scale score is often treated as approximately continuous, but that is a measurement decision you should be able to defend, not an automatic rule.</p>
+
+          <div class="references">
+            <h2>Further reading</h2>
+            <ol>
+              <li>NIST/SEMATECH. (n.d.). <em>e-Handbook of Statistical Methods</em>. National Institute of Standards and Technology. <a href="https://www.itl.nist.gov/div898/handbook/">https://www.itl.nist.gov/div898/handbook/</a></li>
+              <li>Delacre, M., Lakens, D., &amp; Leys, C. (2017). Why psychologists should by default use Welch’s t-test instead of Student’s t-test. <em>International Review of Social Psychology, 30</em>(1), 92–101. <a href="https://doi.org/10.5334/irsp.82">https://doi.org/10.5334/irsp.82</a></li>
+              <li>Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. <em>Biometrics, 10</em>(4), 417–451. <a href="https://doi.org/10.2307/3001616">https://doi.org/10.2307/3001616</a></li>
+              <li>Kroonenberg, P. M., &amp; Verbeek, A. (2018). The tale of Cochran’s rule: My contingency table has so many expected values smaller than 5, what am I to do? <em>The American Statistician, 72</em>(2), 175–183. <a href="https://doi.org/10.1080/00031305.2017.1286260">https://doi.org/10.1080/00031305.2017.1286260</a></li>
+            </ol>
+          </div>
+
+          <div class="help-box">
+            <h2>When to get help</h2>
+            <p>Ask for help if the design is nested or longitudinal, the outcome is a count or time-to-event, you need SEM, CFA, IRT, or meta-analysis, or a committee asked you to justify the test. Paid data analysis runs the agreed analysis and delivers the result files with a clear explanation of the method. We do not write the thesis for you to submit as your own.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="page">Hire me on Upwork</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">Problem → why it happens → step-by-step fix → when to get help.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+          <p><a href="/articles/p-value-and-effect-size">Next: p-values and effect size</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid data analysis when you need it. Thai brand: พี่ฝนทำวิจัย.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/articles">Problem fixes</a></li>
+        <li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/terms">Terms</a></li>
+        <li><a href="/th/articles/choosing-the-right-statistical-test">ภาษาไทย</a></li>
+        <li><a href="https://www.upwork.com/freelancers/~0128673c5bd2d91654" target="_blank" rel="noopener" data-cta="upwork" data-cta-place="page">Upwork</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
