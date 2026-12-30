@@ -3,7 +3,7 @@
    Thai LINE buttons are not affected. */
 var ER_EN_CONTACT = "fiverr";
 var ER_EN_CONTACT_URLS = {
-  fiverr: "https://www.fiverr.com/chanakumsom/analyze-healthcare-quality-improvement-and-organizational-survey-data",
+  fiverr: "/go/fiverr",
   upwork: "https://www.upwork.com/freelancers/~0128673c5bd2d91654",
   email: "mailto:chanayus.kumsom@gmail.com?subject=Free%203-point%20check"
 };

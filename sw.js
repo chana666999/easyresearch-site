@@ -2,7 +2,7 @@
    Precache CSS, JS, icons, and the offline fallback pages.
    HTML is network-first. Cross-origin requests, POST, and form submissions
    are never intercepted. */
-var CACHE_NAME = "easy-research-static-v2";
+var CACHE_NAME = "easy-research-static-v3";
 var PRECACHE_URLS = [
   "./css/styles.css",
   "./js/site.js",
@@ -54,6 +54,8 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf("/go/") === 0 || url.pathname.indexOf("/th/go/") === 0) return;
+  if (url.pathname.indexOf("/_vercel/") === 0) return;
 
   if (isHtmlRequest(request)) {
     event.respondWith(
