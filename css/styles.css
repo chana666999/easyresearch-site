@@ -928,6 +928,47 @@ html[lang="th"] .card .kicker {
   padding: 0.1em 0.35em;
 }
 
+.article-body pre {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1em 0 1.4em;
+  padding: 12px 14px;
+  background: var(--paper-2);
+  border-radius: 8px;
+}
+
+.article-body pre code {
+  background: none;
+  padding: 0;
+}
+
+.article-body .table-wrap {
+  overflow-x: auto;
+  margin: 1em 0 1.4em;
+}
+
+.article-body table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 0.95rem;
+}
+
+.article-body th,
+.article-body td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.article-body th {
+  background: var(--paper-2);
+}
+
 .note {
   background: var(--teal-soft);
   border-left: 4px solid var(--teal);
