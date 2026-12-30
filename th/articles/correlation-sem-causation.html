@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>correlation สูง SEM fit ดี สรุปว่าเป็นสาเหตุได้เลยหรือยัง</title>
+  <meta name="description" content="ทำไมค่าสหสัมพันธ์สูงหรือดัชนีความสอดคล้องของ SEM ที่ดีจึงยังไม่พอจะสรุปเหตุและผล วิธีเลือก Pearson, Spearman หรือ Kendall ความต่างระหว่างตัวแปรส่งผ่านกับตัวแปรกำกับ และวิธีเขียนผลให้ตรงกับแบบแผนวิจัย">
+  <meta property="og:title" content="correlation สูง SEM fit ดี สรุปว่าเป็นสาเหตุได้เลยหรือยัง">
+  <meta property="og:description" content="ทำไมค่าสหสัมพันธ์สูงหรือดัชนีความสอดคล้องของ SEM ที่ดีจึงยังไม่พอจะสรุปเหตุและผล วิธีเลือก Pearson, Spearman หรือ Kendall ความต่างระหว่างตัวแปรส่งผ่านกับตัวแปรกำกับ และวิธีเขียนผลให้ตรงกับแบบแผนวิจัย">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/correlation-sem-causation">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="correlation สูง SEM fit ดี สรุปว่าเป็นสาเหตุได้เลยหรือยัง">
+  <meta name="twitter:description" content="ทำไมค่าสหสัมพันธ์สูงหรือดัชนีความสอดคล้องของ SEM ที่ดีจึงยังไม่พอจะสรุปเหตุและผล วิธีเลือก Pearson, Spearman หรือ Kendall ความต่างระหว่างตัวแปรส่งผ่านกับตัวแปรกำกับ และวิธีเขียนผลให้ตรงกับแบบแผนวิจัย">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/correlation-sem-causation">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/correlation-sem-causation">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/correlation-sem-causation">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/correlation-sem-causation">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "correlation สูง SEM fit ดี สรุปว่าเป็นสาเหตุได้เลยหรือยัง", "description": "ทำไมค่าสหสัมพันธ์สูงหรือดัชนีความสอดคล้องของ SEM ที่ดีจึงยังไม่พอจะสรุปเหตุและผล วิธีเลือก Pearson, Spearman หรือ Kendall ความต่างระหว่างตัวแปรส่งผ่านกับตัวแปรกำกับ และวิธีเขียนผลให้ตรงกับแบบแผนวิจัย", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.vercel.app/th/articles/correlation-sem-causation", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/correlation-sem-causation" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/correlation-sem-causation" aria-current="true" hreflang="th" aria-label="TH ภาษาไทย" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>ความสัมพันธ์และเหตุและผล</span>
+          </nav>
+          <h1>correlation สูง SEM fit ดี สรุปว่าเป็นสาเหตุได้เลยหรือยัง</h1>
+          <p class="lead">ทำไมค่าสหสัมพันธ์สูงหรือดัชนีความสอดคล้องของ SEM ที่ดีจึงยังไม่พอจะสรุปเหตุและผล วิธีเลือก Pearson, Spearman หรือ Kendall ความต่างระหว่างตัวแปรส่งผ่านกับตัวแปรกำกับ และวิธีเขียนผลให้ตรงกับแบบแผนวิจัย</p>
+          <p class="meta">หมวด: ความสัมพันธ์และเหตุและผล · อ่านประมาณ 7 นาที</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/articles/correlation-sem-causation">อ่านภาษาอังกฤษ / Read in English</a></p>
+          <h2>ปัญหาที่พบบ่อย: ตัวเลขสวย แต่ข้อสรุปไปไกลกว่าข้อมูล</h2>
+          <p>นักศึกษาบัณฑิตศึกษาคนหนึ่งสำรวจพยาบาล 300 คน (ตัวเลขสมมติ) พบว่าการสนับสนุนจากหัวหน้าหอผู้ป่วยสัมพันธ์ทางลบกับภาวะหมดไฟในการทำงาน (burnout) อย่างมีนัยสำคัญ และโมเดลสมการโครงสร้าง (SEM) มีดัชนีความสอดคล้องอยู่ในเกณฑ์ดี จึงเขียนในบทที่ 5 ว่า "การสนับสนุนจากหัวหน้าหอผู้ป่วยช่วยลดภาวะหมดไฟ" ข้อมูลชุดนี้เก็บครั้งเดียวและไม่ได้จัดกระทำตัวแปรใด จึงยังไม่รองรับคำว่า "ช่วยลด" บทความนี้จะอธิบายว่าทำไม และควรเขียนอย่างไรแทน</p>
+          <h2>1. ความสัมพันธ์อาจเกิดจากตัวแปรที่สามหรือทิศทางย้อนกลับ</h2>
+          <p>เมื่อดูแผนภาพการกระจายของตัวแปรสองตัว โปรแกรมสถิติจะคำนวณเส้นถดถอยได้ไม่ว่าจะวางตัวแปรใดไว้แกนใด และมักแสดงค่าที่ดูเหมือนโมเดลเข้ากับข้อมูลได้ดี นอกจากนี้ ตัวแปรที่สามที่ไม่ได้วัดอาจเป็นสาเหตุที่ทำให้ตัวแปรทั้งสองเปลี่ยนไปพร้อมกัน (Wang, 2011) ในตัวอย่างข้างต้น ภาระงานที่หนักอาจทำให้หัวหน้ามีเวลาน้อยลงที่จะสนับสนุนลูกน้อง และทำให้พยาบาลหมดไฟมากขึ้นด้วย ความสัมพันธ์ที่พบจึงอาจไม่ได้เกิดจากการสนับสนุนของหัวหน้าโดยตรง</p>
+          <p>อีกความเป็นไปได้คือทิศทางย้อนกลับ พยาบาลที่หมดไฟมากอาจรับรู้ว่าหัวหน้าสนับสนุนน้อยลง หรือถอยห่างจากหัวหน้าเอง ข้อมูลภาคตัดขวางที่วัดทุกตัวแปรในเวลาเดียวกันบอกไม่ได้ว่าอะไรเกิดก่อน จึงควรเขียนผลเป็นความสัมพันธ์หรือการทำนาย และอธิบายข้อจำกัดนี้ (Wang, 2011)</p>
+          <h2>2. <em>R</em>² สูงหรือ SEM fit ดี ไม่ได้ยืนยันว่าโมเดลถูกต้อง</h2>
+          <p>สมการหลายแบบที่ต่างกันมากอาจเข้ากับข้อมูลชุดเดียวกันได้ดีพอ ๆ กัน ค่า <em>R</em>² ที่สูงหรือผลการตรวจสอบโมเดลที่ดีจึงไม่ใช่หลักฐานว่าโมเดลสะท้อนกลไกที่แท้จริง (Wang, 2011) ใน SEM ยังมีปัญหาโมเดลสมมูล (equivalent models) คือโมเดลที่ให้ค่าความสอดคล้องกับข้อมูลเท่ากันทุกประการ แต่มีทิศทางหรือโครงสร้างความสัมพันธ์ต่างกัน เช่น สลับทิศทางลูกศรระหว่างตัวแปรสองตัว ข้อมูลเพียงอย่างเดียวจึงเลือกไม่ได้ว่าโมเดลใดถูก และต้องอาศัยเหตุผลอื่น เช่น ทฤษฎี ลำดับเวลาก่อนหลัง หรือการทดลอง (MacCallum et al., 1993)</p>
+          <p>สิ่งที่ช่วยให้ข้อสรุปน่าเชื่อถือขึ้น ได้แก่</p>
+          <ul>
+          <li>กำหนดโมเดลจากทฤษฎีก่อนดูผล และอธิบายว่าทำไมลูกศรจึงชี้ไปทางนั้น</li>
+          <li>ตรวจรูปแบบความสัมพันธ์ด้วยกราฟและค่าส่วนเหลือ (residual)</li>
+          <li>หากปรับโมเดลตามค่าดัชนีปรับโมเดล (modification indices) ให้ระบุว่าเป็นการปรับหลังดูข้อมูล และถ้าเป็นไปได้ ให้ทดสอบโมเดลกับข้อมูลชุดใหม่</li>
+          <li>พิจารณาโมเดลทางเลือกที่สมเหตุสมผลและรายงานผลด้วย</li>
+          </ul>
+          <h2>3. เลือก Pearson, Spearman หรือ Kendall ให้ตรงกับข้อมูล</h2>
+          <p>ค่าสหสัมพันธ์ของ Pearson บอกว่าตัวแปรสองตัวเคลื่อนไปตามแนวเส้นตรงด้วยกันชัดเจนเพียงใด ค่านี้อาจเพี้ยนได้จากข้อมูลเพียงไม่กี่จุดที่สูงหรือต่ำผิดปกติ (outlier) จากความแปรปรวนที่เปลี่ยนไปตามช่วงของข้อมูล หรือจากข้อมูลที่ไม่ได้แจกแจงแบบปกติ และอาจตรวจไม่พบรูปแบบที่เป็นเส้นโค้ง ค่าสหสัมพันธ์ของ Spearman เปลี่ยนค่าที่วัดได้เป็นลำดับก่อน แล้วดูว่าเมื่อตัวแปรหนึ่งสูงขึ้น อีกตัวแปรหนึ่งมีแนวโน้มสูงขึ้นตามเสมอหรือลดลงเสมอหรือไม่ ส่วนค่าสหสัมพันธ์ของ Kendall เทียบข้อมูลทีละคู่ แล้วใช้ผลต่างระหว่างสัดส่วนของคู่ที่ตัวแปรทั้งสองเรียงลำดับไปทางเดียวกันกับสัดส่วนของคู่ที่เรียงสวนทางกัน (Modarres, 2011)</p>
+          <p>แนวทางปฏิบัติคือวาดแผนภาพการกระจายก่อนเสมอ หากความสัมพันธ์เป็นเส้นตรงพอสมควรและไม่มีค่าผิดปกติที่รุนแรง ใช้ Pearson ได้ หากข้อมูลเป็นอันดับ เช่น คะแนนจากมาตรประมาณค่า หรือความสัมพันธ์โค้งแต่เพิ่มขึ้นหรือลดลงไปในทิศทางเดียวกันตลอด อาจใช้ Spearman หรือ Kendall หากกราฟเป็นรูปตัวยู ค่าสหสัมพันธ์ที่ใกล้ศูนย์ไม่ได้แปลว่าตัวแปรทั้งสองไม่เกี่ยวข้องกัน</p>
+          <h2>4. ตัวแปรส่งผ่านกับตัวแปรกำกับตอบคำถามต่างกัน</h2>
+          <p>ตัวแปรกำกับ (moderator) คือตัวแปรที่ทำให้ความสัมพันธ์ระหว่างตัวแปรอีกสองตัวเปลี่ยนไป ซึ่งมักทดสอบด้วยเทอมปฏิสัมพันธ์ (interaction) ส่วนตัวแปรส่งผ่าน (mediator) คือตัวแปรที่อยู่ระหว่างทาง โดยตัวแปรต้นส่งผลต่อตัวแปรส่งผ่าน แล้วตัวแปรส่งผ่านจึงส่งผลต่อตัวแปรตาม (Milin &amp; Hadžić, 2011)</p>
+          <p>ตัวอย่างสมมติ: หากความสัมพันธ์ระหว่างภาระงานกับภาวะหมดไฟแรงในพยาบาลที่ทำงานกะดึก แต่อ่อนในพยาบาลที่ทำงานกะเช้า กะการทำงานทำหน้าที่เป็นตัวแปรกำกับ คำถามคือ "ความสัมพันธ์นี้ต่างกันตามกะหรือไม่" ส่วนหากตั้งสมมติฐานว่าภาระงานทำให้การนอนหลับแย่ลง แล้วการนอนหลับที่แย่ลงนำไปสู่ภาวะหมดไฟ การนอนหลับทำหน้าที่เป็นตัวแปรส่งผ่าน คำถามคือ "ภาระงานส่งผลผ่านกลไกใด"</p>
+          <p>การวิเคราะห์ตัวแปรส่งผ่านมักรายงานผลทางอ้อม (indirect effect) ซึ่งนิยมทดสอบด้วยวิธี bootstrap (Preacher &amp; Hayes, 2008) แต่ผลทางอ้อมที่มีนัยสำคัญในข้อมูลภาคตัดขวางก็ยังไม่พิสูจน์ว่ากลไกนั้นเป็นเหตุและผล เพราะลำดับเวลาของตัวแปรไม่ได้ถูกกำหนดด้วยการเก็บข้อมูล</p>
+          <h2>5. เขียนผลให้ตรงกับแบบแผนวิจัย</h2>
+          <p>หากแบบแผนยังไม่รองรับการสรุปเหตุและผล ให้ใช้คำว่า "สัมพันธ์กับ" "เกี่ยวข้องกับ" หรือ "ทำนาย" แทนคำว่า "ทำให้" "ส่งผลให้" หรือ "ลด" แนวทางรายงาน STROBE แนะนำให้งานวิจัยเชิงสังเกตอภิปรายข้อจำกัดโดยคำนึงถึงแหล่งอคติหรือความไม่แม่นยำ และให้ระวังการตีความที่ไปไกลกว่าข้อมูลและแบบแผน (von Elm et al., 2007) หากต้องการข้อสรุปเชิงเหตุและผลที่หนักแน่นขึ้น มักต้องอาศัยการทดลองแบบสุ่ม หรือแบบแผนและข้อตกลงเชิงเหตุและผลที่ระบุชัดเจน</p>
+          <h2>สรุป</h2>
+          <p>ค่าสหสัมพันธ์สูงและ SEM fit ดีบอกได้ว่าโมเดลอธิบายข้อมูลชุดนี้ได้ดี แต่ไม่ได้บอกว่าตัวแปรหนึ่งเป็นสาเหตุของอีกตัวแปรหนึ่ง ให้ตรวจกราฟ เลือกค่าสหสัมพันธ์ให้เหมาะ แยกคำถามเรื่องตัวแปรส่งผ่านกับตัวแปรกำกับ และเขียนข้อสรุปให้อยู่ในขอบเขตที่แบบแผนวิจัยรองรับ</p>
+          <h2>เมื่อต้องการความช่วยเหลือ</h2>
+          <p>หากกำลังวิเคราะห์ความสัมพันธ์ การถดถอย ตัวแปรส่งผ่าน ตัวแปรกำกับ หรือ SEM และไม่แน่ใจว่าควรเขียนข้อสรุปอย่างไร <a href="/th#check">ส่งโจทย์ให้ตรวจฟรีและประเมินราคา</a> เราจะบอกว่าควรแก้จุดไหนก่อน และแจ้งราคาหากต้องการให้เราวิเคราะห์ต่อ หากต้องการฝึกเลือกสถิติให้ตรงกับคำถามและชนิดข้อมูล ดู <a href="/th/go/etsy-worksheet">Statistical Test Selection Worksheet บน Etsy</a></p>
+          <p><strong>รับวิเคราะห์ข้อมูลและส่งไฟล์ผลพร้อมคำอธิบายวิธี ไม่รับเขียนวิทยานิพนธ์หรืองานส่งแทน</strong></p>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>MacCallum, R. C., Wegener, D. T., Uchino, B. N., &amp; Fabrigar, L. R. (1993). The problem of equivalent models in applications of covariance structure analysis. <em>Psychological Bulletin, 114</em>(1), 185–199. <a href="https://doi.org/10.1037/0033-2909.114.1.185">https://doi.org/10.1037/0033-2909.114.1.185</a></li>
+            <li>Milin, P., &amp; Hadžić, O. (2011). Moderating and mediating variables in psychological research. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 849–852). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_631">https://doi.org/10.1007/978-3-642-04898-2_631</a></li>
+            <li>Modarres, R. (2011). Measures of dependence. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 804–805). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_359">https://doi.org/10.1007/978-3-642-04898-2_359</a></li>
+            <li>Preacher, K. J., &amp; Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. <em>Behavior Research Methods, 40</em>(3), 879–891. <a href="https://doi.org/10.3758/BRM.40.3.879">https://doi.org/10.3758/BRM.40.3.879</a></li>
+            <li>von Elm, E., Altman, D. G., Egger, M., Pocock, S. J., Gøtzsche, P. C., &amp; Vandenbroucke, J. P. (2007). The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: Guidelines for reporting observational studies. <em>The Lancet, 370</em>(9596), 1453–1457. <a href="https://doi.org/10.1016/S0140-6736(07)61602-X">https://doi.org/10.1016/S0140-6736(07)61602-X</a></li>
+            <li>Wang, C. (2011). Misuse of statistics. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 821–824). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_366">https://doi.org/10.1007/978-3-642-04898-2_366</a></li>
+            </ol>
+            </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">คู่มือ แล้วจึงเมื่อต้องการความช่วยเหลือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/articles/correlation-sem-causation">English</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li>
+        <li><a href="/articles/correlation-sem-causation">English</a></li>
+        <li><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

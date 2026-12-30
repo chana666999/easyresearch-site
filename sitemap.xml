@@ -158,6 +158,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/how-to-do-a-literature-review"/>
   </url>
   <url>
+    <loc>https://easyresearch-site.vercel.app/articles/p-value-effect-size</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/p-value-effect-size"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/p-value-effect-size"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/p-value-effect-size"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/p-value-effect-size</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/p-value-effect-size"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/p-value-effect-size"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/p-value-effect-size"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles/correlation-sem-causation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/correlation-sem-causation"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/correlation-sem-causation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/correlation-sem-causation"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/correlation-sem-causation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/correlation-sem-causation"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/correlation-sem-causation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/correlation-sem-causation"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/articles/plan-before-data-collection</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/plan-before-data-collection"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/plan-before-data-collection"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/plan-before-data-collection"/>
+  </url>
+  <url>
+    <loc>https://easyresearch-site.vercel.app/th/articles/plan-before-data-collection</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/plan-before-data-collection"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/plan-before-data-collection"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/plan-before-data-collection"/>
+  </url>
+  <url>
     <loc>https://easyresearch-site.vercel.app/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/privacy"/>
     <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/privacy"/>

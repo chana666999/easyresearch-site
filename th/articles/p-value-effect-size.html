@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>p &lt; .05 แล้วสำคัญจริงไหม: อ่านผลวิจัยให้ครบด้วยขนาดอิทธิพล</title>
+  <meta name="description" content="ทำไม p &lt; .05 ไม่ได้แปลว่าผลสำคัญ อ่าน p-value ร่วมกับขนาดอิทธิพลและช่วงความเชื่อมั่น ผลที่ไม่มีนัยสำคัญ การทดสอบหลายครั้ง และการรายงานผลครบทุกตัว พร้อมตัวอย่างด้านพยาบาล">
+  <meta property="og:title" content="p &lt; .05 แล้วสำคัญจริงไหม: อ่านผลวิจัยให้ครบด้วยขนาดอิทธิพล">
+  <meta property="og:description" content="ทำไม p &lt; .05 ไม่ได้แปลว่าผลสำคัญ อ่าน p-value ร่วมกับขนาดอิทธิพลและช่วงความเชื่อมั่น ผลที่ไม่มีนัยสำคัญ การทดสอบหลายครั้ง และการรายงานผลครบทุกตัว พร้อมตัวอย่างด้านพยาบาล">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/p-value-effect-size">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="p &lt; .05 แล้วสำคัญจริงไหม: อ่านผลวิจัยให้ครบด้วยขนาดอิทธิพล">
+  <meta name="twitter:description" content="ทำไม p &lt; .05 ไม่ได้แปลว่าผลสำคัญ อ่าน p-value ร่วมกับขนาดอิทธิพลและช่วงความเชื่อมั่น ผลที่ไม่มีนัยสำคัญ การทดสอบหลายครั้ง และการรายงานผลครบทุกตัว พร้อมตัวอย่างด้านพยาบาล">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/p-value-effect-size">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/p-value-effect-size">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/p-value-effect-size">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/p-value-effect-size">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "p < .05 แล้วสำคัญจริงไหม: อ่านผลวิจัยให้ครบด้วยขนาดอิทธิพล", "description": "ทำไม p < .05 ไม่ได้แปลว่าผลสำคัญ อ่าน p-value ร่วมกับขนาดอิทธิพลและช่วงความเชื่อมั่น ผลที่ไม่มีนัยสำคัญ การทดสอบหลายครั้ง และการรายงานผลครบทุกตัว พร้อมตัวอย่างด้านพยาบาล", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.vercel.app/th/articles/p-value-effect-size", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/p-value-effect-size" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/p-value-effect-size" aria-current="true" hreflang="th" aria-label="TH ภาษาไทย" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>การแปลผลสถิติ</span>
+          </nav>
+          <h1><i>p</i> &lt; .05 แล้วสำคัญจริงไหม: อ่านผลวิจัยให้ครบด้วยขนาดอิทธิพล</h1>
+          <p class="lead">ทำไม p &lt; .05 ไม่ได้แปลว่าผลสำคัญ อ่าน p-value ร่วมกับขนาดอิทธิพลและช่วงความเชื่อมั่น ผลที่ไม่มีนัยสำคัญ การทดสอบหลายครั้ง และการรายงานผลครบทุกตัว พร้อมตัวอย่างด้านพยาบาล</p>
+          <p class="meta">หมวด: การแปลผลสถิติ · อ่านประมาณ 7 นาที</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/articles/p-value-effect-size">อ่านภาษาอังกฤษ / Read in English</a></p>
+          <h2>ปัญหาที่พบบ่อย: เห็นดาวแล้วสรุปว่าได้ผล</h2>
+          <p>สมมติว่าพยาบาลคนหนึ่งทำวิจัยจากงานประจำ (Routine to Research: R2R) เรื่องโปรแกรมให้ความรู้ก่อนจำหน่ายผู้ป่วย และพบว่าคะแนนความรู้หลังโปรแกรมสูงกว่าก่อนโปรแกรมอย่างมีนัยสำคัญทางสถิติ (<em>p</em> &lt; .05) คำถามต่อมาคือ ผู้ป่วยรู้เรื่องขึ้นมากพอที่จะดูแลตัวเองได้ดีขึ้นจริงหรือไม่ ค่า <em>p</em> ตอบคำถามนี้ไม่ได้ เพราะค่า <em>p</em> บอกเพียงว่า ภายใต้แบบจำลองทางสถิติที่กำหนด ซึ่งรวมสมมติฐานหลักและข้อตกลงเบื้องต้น จะมีความน่าจะเป็นเท่าใดที่ค่าสรุปทางสถิติซึ่งคำนวณจากข้อมูลจะเท่ากับหรือสุดโต่งกว่าค่าที่สังเกตได้ (Wasserstein &amp; Lazar, 2016) การจะบอกว่าผลนั้นสำคัญหรือไม่ ต้องดูขนาดอิทธิพล ความไม่แน่นอนของค่าประมาณ และความหมายของผลนั้นต่อการดูแลผู้ป่วยประกอบกัน</p>
+          <h2>1. กลุ่มตัวอย่างใหญ่มาก ผลต่างเล็กน้อยก็มีนัยสำคัญได้</h2>
+          <p>เมื่อกลุ่มตัวอย่างใหญ่ขึ้น กำลังการทดสอบ (power) จะสูงขึ้นตามไปด้วย ผลต่างที่เล็กมากจึงอาจได้ค่า <em>p</em> ที่เล็กมาก (Wang, 2011) ตัวอย่างสมมติ: โรงพยาบาลแห่งหนึ่งสำรวจความพึงพอใจของผู้ป่วยนอก 2,000 คน ได้คะแนนเฉลี่ย 4.12 จาก 5 ในปีนี้ และ 4.05 ในปีก่อน ผลต่าง 0.07 คะแนนอาจมีนัยสำคัญทางสถิติ แต่แทบไม่เปลี่ยนสิ่งที่ผู้บริหารควรทำ ในทางกลับกัน งานที่มีกลุ่มตัวอย่างเล็กอาจได้ผลต่างที่มากในทางคลินิกแต่ไม่มีนัยสำคัญ ขนาดของค่า <em>p</em> จึงไม่ได้บอกขนาดของผล</p>
+          <h2>2. อ่าน <em>p</em>-value ร่วมกับขนาดอิทธิพลและช่วงความเชื่อมั่น</h2>
+          <p>ขนาดอิทธิพล (effect size) บอกว่าผลต่างหรือความสัมพันธ์นั้นมากน้อยเพียงใด มีทั้งแบบที่ใช้หน่วยเดิมของเครื่องมือ เช่น ผลต่างของค่าเฉลี่ยคะแนนปวดเป็นมิลลิเมตร และแบบมาตรฐาน เช่น Cohen's <em>d</em> หรือค่าสหสัมพันธ์ ควรระบุชนิดของขนาดอิทธิพลและรายงานช่วงความเชื่อมั่นควบคู่ไปด้วย (Sullivan &amp; Feinn, 2012) ช่วงความเชื่อมั่นช่วยให้เห็นว่าขนาดอิทธิพลค่าใดบ้างที่สอดคล้องกับข้อมูล</p>
+          <p>ข้อควรระวังมี 3 ข้อ</p>
+          <ul>
+          <li>เกณฑ์อย่าง <em>d</em> = 0.2, 0.5 และ 0.8 ที่ใช้เรียกว่าเล็ก กลาง และใหญ่ เป็นเพียงแนวทางคร่าว ๆ (Cohen, 1992) ความหมายจริงขึ้นกับบริบท เช่น ผลเล็ก ๆ อาจสำคัญมากหากผลลัพธ์คือการเสียชีวิต</li>
+          <li>ช่วงความเชื่อมั่น 95% ไม่ได้แปลว่ามีความน่าจะเป็น 95% ที่ค่าจริงจะอยู่ในช่วงที่คำนวณได้จากข้อมูลชุดนี้ ในแนวคิดแบบความถี่ (frequentist) ระดับ 95% หมายถึงสัดส่วนของช่วงที่จะครอบคลุมค่าจริง หากทำการศึกษาซ้ำด้วยวิธีเดิมหลายครั้ง (Tanur, 2011)</li>
+          <li>ขนาดอิทธิพลที่คำนวณจากกลุ่มตัวอย่างเล็กมักไม่แม่นยำ จึงควรดูความกว้างของช่วงความเชื่อมั่นเสมอ</li>
+          </ul>
+          <h2>3. ผลที่ไม่มีนัยสำคัญไม่ได้พิสูจน์ว่าไม่มีผล</h2>
+          <p>การทดสอบสมมติฐานอาจผิดได้ 2 แบบ คือ ปฏิเสธสมมติฐานหลักทั้งที่สมมติฐานหลักเป็นจริง (ความผิดพลาดประเภทที่ 1) และไม่ปฏิเสธสมมติฐานหลักทั้งที่สมมติฐานหลักไม่เป็นจริง (ความผิดพลาดประเภทที่ 2) เมื่อขนาดตัวอย่างคงที่ การลดโอกาสผิดแบบหนึ่งมักเพิ่มโอกาสผิดอีกแบบหนึ่ง และควรพิจารณาผลเสียของความผิดพลาดทั้งสองแบบ (Stępniak, 2011) หากงานมี power ต่ำ เช่น มีผู้เข้าร่วมน้อย ผลที่ไม่มีนัยสำคัญอาจเกิดจากการที่งานนั้นตรวจไม่พบผลที่มีอยู่จริง</p>
+          <p>ตัวอย่างสมมติ: หอผู้ป่วยทดลองใช้แนวทางป้องกันการหกล้มกับผู้ป่วย 30 คน พบว่าอัตราการหกล้มลดลง แต่ <em>p</em> = .21 ช่วงความเชื่อมั่นของผลต่างอาจครอบคลุมทั้งค่าที่แทบไม่มีการเปลี่ยนแปลงและค่าที่ลดลงมากพอจะมีความหมายทางคลินิก กรณีนี้ควรเขียนว่า "ยังไม่พบหลักฐานเพียงพอที่จะสรุปว่าแนวทางใหม่ลดการหกล้มได้" ไม่ใช่ "แนวทางใหม่ไม่มีผล" และควรรายงานขนาดอิทธิพลพร้อมช่วงความเชื่อมั่น</p>
+          <h2>4. ทดสอบหลายครั้ง โอกาสพบผลนัยสำคัญโดยบังเอิญเพิ่มขึ้น</h2>
+          <p>หากทดสอบสมมติฐานหลายข้อพร้อมกันที่ระดับนัยสำคัญ .05 โอกาสที่จะพบผลนัยสำคัญอย่างน้อยหนึ่งข้อทั้งที่ไม่มีผลจริง (familywise error rate) อาจสูงเกิน .05 ได้ ปัญหานี้เกิดได้เมื่อเปรียบเทียบหลายกลุ่ม วัดผลลัพธ์หลายตัว วัดหลายช่วงเวลา วิเคราะห์หลายกลุ่มย่อย หรือดูผลระหว่างเก็บข้อมูลหลายครั้ง (Morikawa &amp; Yamanaka, 2011) ระดับนัยสำคัญควรกำหนดไว้ก่อนทดสอบ</p>
+          <p>วิธีปรับค่าขึ้นกับคำถาม เช่น วิธี Bonferroni ใช้ได้ทั่วไปแต่ค่อนข้างอนุรักษ์นิยม วิธี Tukey ใช้เมื่อเปรียบเทียบทุกคู่ และวิธี Dunnett ใช้เมื่อเปรียบเทียบแต่ละกลุ่มกับกลุ่มควบคุม (Morikawa &amp; Yamanaka, 2011) ผลจากการวิเคราะห์กลุ่มย่อยที่ไม่ได้วางแผนไว้ควรรายงานเป็นผลเชิงสำรวจที่ต้องตรวจสอบซ้ำ</p>
+          <h2>5. รายงานผลทั้งหมด ไม่เลือกเฉพาะผลที่มีนัยสำคัญ</h2>
+          <p>หากผู้วิจัยทดสอบหลายอย่างแล้วเลือกนำเสนอเฉพาะผลที่ผ่านเกณฑ์ .05 ข้อสรุปของงานนั้นและของวรรณกรรมโดยรวมจะเอนเอียงไปทางผลที่ดูเด่นเกินจริง (Wang, 2011) แนวทางที่ควรทำคือกำหนดผลลัพธ์หลักและแผนวิเคราะห์ไว้ก่อนดูผล บันทึกการวิเคราะห์ที่ทำทั้งหมด และรายงานทั้งผลที่มีและไม่มีนัยสำคัญ พร้อมขนาดอิทธิพลและช่วงความเชื่อมั่น (Wasserstein &amp; Lazar, 2016) หากมีการเปลี่ยนแผนระหว่างทาง ให้เขียนบอกตรง ๆ</p>
+          <h2>สรุป: คำถาม 5 ข้อเมื่ออ่านผลวิจัย</h2>
+          <ol>
+          <li>ขนาดของผลเท่าไร และวัดด้วยขนาดอิทธิพลชนิดใด</li>
+          <li>ช่วงความเชื่อมั่นกว้างแค่ไหน และครอบคลุมค่าที่มีความหมายทางคลินิกหรือไม่</li>
+          <li>หากผลไม่มีนัยสำคัญ งานนี้มี power พอจะตรวจพบผลที่สำคัญหรือไม่</li>
+          <li>มีการทดสอบกี่ครั้ง และปรับค่าสำหรับการทดสอบหลายครั้งหรือไม่</li>
+          <li>ผู้เขียนรายงานผลลัพธ์ทุกตัวที่วางแผนไว้หรือไม่</li>
+          </ol>
+          <h2>เมื่อต้องการความช่วยเหลือ</h2>
+          <p>หากมีผลวิเคราะห์แล้วแต่ไม่แน่ใจว่าควรอ่านค่า <em>p</em> ขนาดอิทธิพล และช่วงความเชื่อมั่นอย่างไร <a href="/th#check">ส่งโจทย์ให้ตรวจฟรีและประเมินราคา</a> เราจะบอกว่าควรแก้จุดไหนก่อน และแจ้งราคาหากต้องการให้เราวิเคราะห์ต่อ หากต้องการฝึกเลือกสถิติให้ตรงกับคำถามและชนิดข้อมูล ดู <a href="/th/go/etsy-worksheet">Statistical Test Selection Worksheet บน Etsy</a></p>
+          <p><strong>รับวิเคราะห์ข้อมูลและส่งไฟล์ผลพร้อมคำอธิบายวิธี ไม่รับเขียนวิทยานิพนธ์หรืองานส่งแทน</strong></p>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Cohen, J. (1992). A power primer. <em>Psychological Bulletin, 112</em>(1), 155–159. <a href="https://doi.org/10.1037/0033-2909.112.1.155">https://doi.org/10.1037/0033-2909.112.1.155</a></li>
+            <li>Morikawa, T., &amp; Yamanaka, T. (2011). Multiple comparison. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 888–890). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_390">https://doi.org/10.1007/978-3-642-04898-2_390</a></li>
+            <li>Stępniak, C. (2011). Most powerful test. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 864–866). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_379">https://doi.org/10.1007/978-3-642-04898-2_379</a></li>
+            <li>Sullivan, G. M., &amp; Feinn, R. (2012). Using effect size—or why the P value is not enough. <em>Journal of Graduate Medical Education, 4</em>(3), 279–282. <a href="https://doi.org/10.4300/jgme-d-12-00156.1">https://doi.org/10.4300/jgme-d-12-00156.1</a></li>
+            <li>Tanur, J. M. (2011). Margin of error. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (p. 765). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_34">https://doi.org/10.1007/978-3-642-04898-2_34</a></li>
+            <li>Wang, C. (2011). Misuse of statistics. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 821–824). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_366">https://doi.org/10.1007/978-3-642-04898-2_366</a></li>
+            <li>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on <em>p</em>-values: Context, process, and purpose. <em>The American Statistician, 70</em>(2), 129–133. <a href="https://doi.org/10.1080/00031305.2016.1154108">https://doi.org/10.1080/00031305.2016.1154108</a></li>
+            </ol>
+            </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">คู่มือ แล้วจึงเมื่อต้องการความช่วยเหลือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/articles/p-value-effect-size">English</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li>
+        <li><a href="/articles/p-value-effect-size">English</a></li>
+        <li><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
