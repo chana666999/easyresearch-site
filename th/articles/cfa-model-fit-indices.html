@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>วิธีรายงานความสอดคล้องของโมเดล CFA: อธิบายเกณฑ์ CFI, TLI, RMSEA และ SRMR</title>
+  <meta name="description" content="ค่า CFI, TLI, RMSEA และ SRMR ในการวิเคราะห์องค์ประกอบเชิงยืนยันหมายถึงอะไร เกณฑ์ของ Hu และ Bentler ที่ถูกอ้างบ่อย เหตุผลที่เป็นแนวทางไม่ใช่กฎตายตัว และวิธีเขียนประโยครายงานแบบ APA">
+  <meta property="og:title" content="วิธีรายงานความสอดคล้องของโมเดล CFA: อธิบายเกณฑ์ CFI, TLI, RMSEA และ SRMR">
+  <meta property="og:description" content="ค่า CFI, TLI, RMSEA และ SRMR ในการวิเคราะห์องค์ประกอบเชิงยืนยันหมายถึงอะไร เกณฑ์ของ Hu และ Bentler ที่ถูกอ้างบ่อย เหตุผลที่เป็นแนวทางไม่ใช่กฎตายตัว และวิธีเขียนประโยครายงานแบบ APA">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/cfa-model-fit-indices">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="วิธีรายงานความสอดคล้องของโมเดล CFA: อธิบายเกณฑ์ CFI, TLI, RMSEA และ SRMR">
+  <meta name="twitter:description" content="ค่า CFI, TLI, RMSEA และ SRMR ในการวิเคราะห์องค์ประกอบเชิงยืนยันหมายถึงอะไร เกณฑ์ของ Hu และ Bentler ที่ถูกอ้างบ่อย เหตุผลที่เป็นแนวทางไม่ใช่กฎตายตัว และวิธีเขียนประโยครายงานแบบ APA">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/cfa-model-fit-indices">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/cfa-model-fit-indices">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/cfa-model-fit-indices">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/cfa-model-fit-indices">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"วิธีรายงานความสอดคล้องของโมเดล CFA: อธิบายเกณฑ์ CFI, TLI, RMSEA และ SRMR","description":"ค่า CFI, TLI, RMSEA และ SRMR ในการวิเคราะห์องค์ประกอบเชิงยืนยันหมายถึงอะไร เกณฑ์ของ Hu และ Bentler ที่ถูกอ้างบ่อย เหตุผลที่เป็นแนวทางไม่ใช่กฎตายตัว และวิธีเขียนประโยครายงานแบบ APA","inLanguage":"th","mainEntityOfPage":"https://easyresearch-site.vercel.app/th/articles/cfa-model-fit-indices","image":"https://easyresearch-site.vercel.app/og.png","author":{"@type":"Person","name":"Chanayus Kumsom","description":"อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"},"publisher":{"@type":"Organization","name":"Easy Research","url":"https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา"><a href="/articles/cfa-model-fit-indices" hreflang="en" lang="en" aria-label="EN English">EN</a><a href="/th/articles/cfa-model-fit-indices" aria-current="true" hreflang="th" lang="th" aria-label="TH ภาษาไทย">TH</a></div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า"><a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>ความสอดคล้องของโมเดล CFA</span></nav>
+          <span class="draft-pill">ฉบับร่าง — เปลี่ยนก่อนเปิดเว็บ</span>
+          <h1>วิธีรายงานความสอดคล้องของโมเดล CFA: อธิบายเกณฑ์ CFI, TLI, RMSEA และ SRMR</h1>
+          <p class="lead">อ่านค่าความสอดคล้องเป็นชุด รายงานตัวเลขจริง และใช้เกณฑ์ที่พบบ่อยเป็นแนวทาง การตัดสินว่าโมเดลใช้ได้หรือไม่ไม่ได้จบที่ผ่านหรือไม่ผ่านเกณฑ์ข้อเดียว</p>
+          <p class="article-help"><a class="btn btn-line" href="/th#check">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></p>
+          <p class="meta">หมวด: สถิติ / SPSS / R · อ่านประมาณ 10 นาที</p>
+          <p class="meta">ผู้เขียน: Chanayus Kumsom · อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <h2>ปัญหา</h2>
+          <p>วิเคราะห์องค์ประกอบเชิงยืนยันเสร็จแล้ว หน้าผลเต็มไปด้วยตัวเลข ทั้งไคสแควร์ CFI TLI RMSEA และ SRMR อาจารย์ที่ปรึกษาหรือผู้ประเมินถามต่อว่าโมเดล “สอดคล้อง” หรือยัง ร่างจำนวนมากตอบด้วยประโยคเดียวว่าค่าต่าง ๆ ผ่านเกณฑ์ของ Hu และ Bentler จึงสรุปว่าโมเดลกลมกลืนดี ประโยคนั้นยังไม่ตอบสามข้อที่ผู้อ่านต้องรู้ คือ แต่ละค่าวัดอะไร ใช้เกณฑ์ใดและเพราะอะไร และถ้าค่าหนึ่งดูผ่านแต่อีกค่าไม่ผ่าน จะทำอย่างไร</p>
+          <p>Jackson, Gillaspy และ Purc-Stephenson (2009) ทบทวนรายงานการวิเคราะห์องค์ประกอบเชิงยืนยันในวารสารของ APA แล้วพบว่าผู้เขียนมักรายงานค่าความสอดคล้องมากกว่าหนึ่งตัว แต่มีเพียงประมาณครึ่งหนึ่งที่ระบุเกณฑ์ตัดไว้อย่างชัดเจน ถ้าไม่มีค่าจริง เกณฑ์ที่ใช้ และผลส่วนอื่นของโมเดล ผู้อ่านตรวจข้อสรุปไม่ได้</p>
+
+          <h2>ทำไมถึงเกิด</h2>
+          <p>การวิเคราะห์องค์ประกอบเชิงยืนยันทดสอบโมเดลที่กำหนดไว้ก่อนแล้ว ว่าข้อใดอยู่กับองค์ประกอบใด และองค์ประกอบได้รับอนุญาตให้สัมพันธ์กันหรือไม่ ค่าความสอดคล้องบอกว่าความแปรปรวนร่วมที่โมเดลทำนายห่างจากความแปรปรวนร่วมในข้อมูลมากน้อยเพียงใด ค่าเหล่านี้เป็นค่าสรุป ไม่ได้พิสูจน์ด้วยตัวเองว่าข้อคำถามวัดสิ่งที่ตั้งใจวัด</p>
+          <p>Hu และ Bentler (1999) ตรวจเกณฑ์แบบกฎหัวแม่มือที่ใช้กันอยู่ แล้วเสนอค่าที่เข้มขึ้นของดัชนีหลายตัว สำหรับการประมาณค่าแบบความควรจะเป็นสูงสุด ทั้งสองท่านเขียนว่า ต้องได้ค่าใกล้ .95 สำหรับ TLI และ CFI ค่าใกล้ .06 สำหรับ RMSEA และค่าใกล้ .08 สำหรับ SRMR ก่อนจะสรุปว่าโมเดลที่ตั้งไว้กับข้อมูลมีความสอดคล้องค่อนข้างดี ทั้งสองท่านยังแนะนำให้รายงานเป็นคู่ คือ SRMR คู่กับดัชนีอีกตัว เช่น TLI CFI หรือ RMSEA ค่าชุดนี้คือเกณฑ์ที่งานนักศึกษาอ้างบ่อยที่สุด</p>
+          <p>งานชิ้นเดียวกันถูกอ่านเกินกว่าที่ผู้เขียนตั้งใจได้ง่าย Hu และ Bentler ระบุว่า เมื่อใช้เกณฑ์ที่เสนอ TLI และ RMSEA จากการประมาณค่าแบบความควรจะเป็นสูงสุดมีแนวโน้มปฏิเสธโมเดลที่ถูกเมื่อกลุ่มตัวอย่างเล็ก จึงไม่ใช่ตัวเลือกแรกในสถานการณ์นั้น ต่อมา Marsh, Hau และ Wen (2004) เตือนไม่ให้ถือค่าใหม่เป็นกฎตายตัว ทั้งสามท่านเห็นว่าแนวทดสอบสมมติฐานไม่เหมาะกับการตัดสินความสอดคล้อง โมเดลที่กำหนดผิดหลายแบบในงานปี 1999 ยังผ่านแม้เกณฑ์ที่เข้มขึ้น และการปฏิบัติในเวลาต่อมารับเกณฑ์ไปใช้โดยไม่ใส่ใจข้อจำกัดที่ Hu และ Bentler เขียนไว้เอง Jackson และคณะ (2009) สรุปคำวิจารณ์นั้นว่าเป็นเหตุผลที่หนักแน่น ไม่ให้ใช้ข้อเสนอของ Hu และ Bentler เป็นกฎตายตัว</p>
+          <p>ไคสแควร์มีปัญหาอีกแบบ การทดสอบถามว่าโมเดลสร้างความแปรปรวนร่วมที่สังเกตได้กลับมาได้ครบหรือไม่ เมื่อกลุ่มตัวอย่างใหญ่ ความคลาดเคลื่อนเล็กน้อยยังทำให้ค่า <em>p</em> มีนัยสำคัญได้ ผลไคสแควร์ที่มีนัยสำคัญจึงพบบ่อย และไม่ใช่เหตุผลพอที่จะทิ้งโมเดล หรือไล่เพิ่มเส้นทางจนกว่าการทดสอบจะไม่มีนัยสำคัญ Kline (2016) ถือเรื่องนี้เป็นประเด็นรายงานมาตรฐานของโมเดลสมการโครงสร้าง คือรายงานผลการทดสอบ แล้วแปลร่วมกับหลักฐานอื่น</p>
+
+          <h2>ขั้นตอนแก้</h2>
+          <ol>
+            <li><strong>บอกว่าแต่ละค่ากำลังทำอะไร</strong> CFI หรือดัชนีวัดความสอดคล้องเชิงเปรียบเทียบ และ TLI หรือดัชนีของ Tucker–Lewis เป็นดัชนีเชิงเพิ่ม ใช้เทียบโมเดลของท่านกับโมเดลฐานที่ตัวแปรสังเกตไม่สัมพันธ์กัน ค่าที่เข้าใกล้ 1 หมายถึงดีขึ้นจากโมเดลฐานมากขึ้น RMSEA หรือรากที่สองของค่าเฉลี่ยความคลาดเคลื่อนของการประมาณ ประมาณความคลาดเคลื่อนต่อองศาอิสระ และปรับตามความซับซ้อนของโมเดล SRMR หรือรากที่สองของค่าเฉลี่ยส่วนเหลือมาตรฐาน คือค่าเฉลี่ยของส่วนต่างที่เหลือระหว่างสหสัมพันธ์ที่สังเกตกับสหสัมพันธ์ที่โมเดลทำนาย ในมาตรมาตรฐาน RMSEA และ SRMR ที่ต่ำหมายถึงส่วนที่เหลือเล็กกว่า Jackson และคณะ (2009) แนะนำให้รายงานไคสแควร์พร้อมองศาอิสระและค่า <em>p</em> ดัชนีเชิงเพิ่มอย่าง CFI หรือ TLI และดัชนีจากส่วนเหลืออย่าง RMSEA พร้อมช่วงความเชื่อมั่น หรือ SRMR</li>
+            <li><strong>หาตัวเลขจากโปรแกรมที่ใช้จริง</strong> ใน jamovi ไปที่ Analyses แล้ว Factor แล้ว Confirmatory Factor Analysis ในส่วน Model Fit ค่าไคสแควร์ CFI TLI และ RMSEA แสดงเป็นค่าเริ่มต้น ให้ติ๊ก SRMR เพิ่มด้วย จากนั้นอ่านตาราง Test for Exact Fit และ Fit Measures ใน R ประมาณโมเดลด้วย <code>lavaan::cfa()</code> แล้วใช้ <code>summary(fit, fit.measures = TRUE, standardized = TRUE)</code> หรือ <code>fitMeasures(fit)</code> เพื่อดูดัชนีชุดเดียวกัน รวมช่วงความเชื่อมั่นของ RMSEA ใน AMOS ไปที่ View แล้ว Text Output แล้ว Model Fit บันทึกชื่อโปรแกรมและรุ่น Jackson และคณะ (2009) ถือว่าข้อมูลนี้เป็นส่วนของรายงานที่ผู้อ่านตรวจได้</li>
+            <li><strong>เขียนเกณฑ์ที่ใช้ก่อนแปลผล</strong> ถ้าใช้ค่าของ Hu และ Bentler (1999) ให้บอกไว้ และระบุว่าเป็นค่าใกล้ .95 สำหรับ CFI และ TLI ค่าใกล้ .06 สำหรับ RMSEA และค่าใกล้ .08 สำหรับ SRMR ถ้ากรรมการหรือวารสารใช้แนวทางที่ตีพิมพ์แหล่งอื่น ให้ระบุแหล่งนั้น อย่าเปลี่ยนเกณฑ์หลังเห็นผลเพื่อให้โมเดลที่ชอบผ่าน</li>
+            <li><strong>ใช้เกณฑ์เป็นแนวทาง</strong> Marsh และคณะ (2004) ชี้ว่าค่าตัวเลขเดียวกันอาจหมายความต่างกันตามโมเดล กลุ่มตัวอย่าง และสาขาวิชา CFI เท่ากับ .93 ไม่ได้แปลว่าโมเดลตกโดยอัตโนมัติ และ CFI เท่ากับ .96 ก็ไม่ได้แปลว่างานเสร็จแล้ว ถ้ามีโมเดลคู่แข่งที่กำหนดไว้ล่วงหน้า ให้เทียบกัน ทั้งสามท่านพบว่าดัชนีความสอดคล้องใช้เทียบโมเดลที่ซ้อนกันได้ดีกว่าการตัดสินผลชุดเดียวโดยลำพัง</li>
+            <li><strong>รายงานไคสแควร์ แล้วอ่านต่อ</strong> ให้ค่า <em>χ</em><sup>2</sup> ค่า <em>df</em> และค่า <em>p</em> ถ้า <em>N</em> ใหญ่ ให้บอกว่าการทดสอบไวต่อความคลาดเคลื่อนเล็กน้อย อย่าตัดการทดสอบทิ้งเพราะมีนัยสำคัญ และอย่าถือผลที่ไม่มีนัยสำคัญเป็นหลักฐานเดียวของความสอดคล้อง Jackson และคณะ (2009) พบว่าเกือบทุกงานรายงานการทดสอบไคสแควร์ ซึ่งเป็นจุดเริ่มที่ถูก</li>
+            <li><strong>ถ้าความสอดคล้องยังไม่ดี ให้ตรวจโมเดลก่อนแก้</strong> อ่านค่าน้ำหนักองค์ประกอบมาตรฐาน ค่าที่เครื่องหมายผิด ค่าที่ใกล้ศูนย์ หรือค่าที่สูงเกินเหตุ เป็นปัญหาของการวัด ไม่ใช่สัญญาณให้ไล่หาดัชนีรวมที่ดูดีขึ้น Jackson และคณะ (2009) ยังแนะนำให้ดูว่าเครื่องหมายและขนาดของค่าประมาณพารามิเตอร์สมเหตุสมผลหรือไม่ และให้ดูส่วนเหลือ เพื่อไม่ให้ความสอดคล้องรวมเป็นจุดตรวจจุดเดียว ตรวจด้วยว่าองค์ประกอบ การจัดข้อ และความสัมพันธ์ระหว่างองค์ประกอบ ตรงกับทฤษฎีที่เขียนไว้</li>
+            <li><strong>ใช้ดัชนีดัดแปลงเมื่อมีเหตุผลทางทฤษฎีเท่านั้น</strong> ดัชนีดัดแปลงประมาณว่าไคสแควร์อาจลดลงเท่าใดถ้าปล่อยพารามิเตอร์ที่ถูกกำหนดไว้ การปล่อยค่าที่ใหญ่ที่สุดแล้วไล่ค่าถัดไป คือการค้นในกลุ่มตัวอย่างชุดนี้ Jackson และคณะ (2009) ระบุว่าการแก้ภายหลังโดยอาศัยดัชนีดัดแปลงควรทำอย่างจำกัด และทำเมื่อการเปลี่ยนนั้นสมเหตุสมผลทั้งทางทฤษฎีและทางปฏิบัติ ติดป้ายทุกการเปลี่ยนแปลงว่าเป็นการแก้ภายหลัง ถ้าปรับโมเดลแล้ว ให้บอกว่าโมเดลที่แก้ต้องตรวจกับข้อมูลชุดใหม่ก่อนจะถือว่าได้รับการยืนยัน</li>
+            <li><strong>อย่าใส่ความสัมพันธ์ของความคลาดเคลื่อนเพียงเพื่อดัน CFI</strong> ข้อสองข้ออาจมีส่วนเหลือร่วมกันเพราะถ้อยคำคล้ายกัน เป็นคู่กลับคะแนน หรือมีผลจากวิธีวัด เหตุนี้รองรับการให้ความคลาดเคลื่อนสัมพันธ์กันได้ ถ้าอธิบายได้ การใส่ความแปรปรวนร่วมของส่วนเหลือหลายคู่เพียงเพราะตารางความสอดคล้องดูอ่อน ทำให้โมเดลกลายเป็นคำบรรยายของกลุ่มตัวอย่างชุดนี้ รายงานความคลาดเคลื่อนที่ให้สัมพันธ์กันทุกคู่ และอย่านำเสนอความสอดคล้องหลังแก้ราวกับวางแผนไว้ตั้งแต่ต้น</li>
+            <li><strong>เขียนประโยคความสอดคล้องและตารางสั้นแบบ APA</strong> ใช้ตัวเอนกับสัญลักษณ์สถิติ เช่น <em>χ</em><sup>2</sup> <em>df</em> <em>p</em> และ <em>N</em> ให้ค่าจริง ไม่ใช่แค่ “ความสอดคล้องอยู่ในเกณฑ์ที่ยอมรับได้” ระบุวิธีประมาณค่า โปรแกรม และแหล่งของเกณฑ์ ตารางใส่ <em>χ</em><sup>2</sup> <em>df</em> CFI TLI RMSEA พร้อมช่วงความเชื่อมั่น 90% และ SRMR ของแต่ละโมเดลที่ทดสอบได้ Jackson และคณะ (2009) ยังขอค่าน้ำหนักองค์ประกอบ และเมื่อองค์ประกอบสัมพันธ์กัน ให้รายงานสหสัมพันธ์ระหว่างองค์ประกอบด้วย</li>
+          </ol>
+          <p class="note">ตัวอย่างที่ใช้ค่าสมมติ ไม่ใช่ผลจากงานวิจัยจริง: “ประมาณโมเดลสององค์ประกอบตามสมมติฐานด้วยความควรจะเป็นสูงสุดใน lavaan ได้ค่า <em>χ</em><sup>2</sup>(53) = 96.40, <em>p</em> &lt; .001, CFI = .94, TLI = .93, RMSEA = .058, 90% CI [.041, .074], SRMR = .051 (<em>N</em> = 312) การทดสอบไคสแควร์มีนัยสำคัญ ซึ่งพบบ่อยเมื่อกลุ่มตัวอย่างขนาดนี้ CFI และ TLI ต่ำกว่าค่าใกล้ .95 ที่ Hu และ Bentler (1999) กล่าวถึงเล็กน้อย ส่วน RMSEA และ SRMR ใกล้แนวทาง .06 และ .08 ตาม Marsh, Hau และ Wen (2004) จึงใช้เกณฑ์เหล่านี้เป็นแนวทาง ค่าน้ำหนักมาตรฐานอยู่ระหว่าง .52 ถึง .81 และไม่ได้เพิ่มความแปรปรวนร่วมของส่วนเหลือ”</p>
+          <p>โมเดลองค์ประกอบเดียว โมเดลสององค์ประกอบ และโมเดลที่แก้แล้ว ไม่ควรใช้ประโยคความสอดคล้องประโยคเดียว ให้แต่ละโมเดลมีแถวของตัวเอง ถ้าโมเดลที่เลือกคือโมเดลหลังแก้ ให้แสดงค่าของโมเดลเดิมด้วย</p>
+
+          <div class="references">
+            <h2>เอกสารอ้างอิง</h2>
+            <ol>
+              <li>Hu, L., &amp; Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives. <em>Structural Equation Modeling, 6</em>(1), 1–55. <a href="https://doi.org/10.1080/10705519909540118">https://doi.org/10.1080/10705519909540118</a></li>
+              <li>Marsh, H. W., Hau, K.-T., &amp; Wen, Z. (2004). In search of golden rules: Comment on hypothesis-testing approaches to setting cutoff values for fit indexes and dangers in overgeneralizing Hu and Bentler’s (1999) findings. <em>Structural Equation Modeling, 11</em>(3), 320–341. <a href="https://doi.org/10.1207/s15328007sem1103_2">https://doi.org/10.1207/s15328007sem1103_2</a></li>
+              <li>Jackson, D. L., Gillaspy, J. A., &amp; Purc-Stephenson, R. (2009). Reporting practices in confirmatory factor analysis: An overview and some recommendations. <em>Psychological Methods, 14</em>(1), 6–23. <a href="https://doi.org/10.1037/a0014694">https://doi.org/10.1037/a0014694</a></li>
+              <li>Kline, R. B. (2016). <em>Principles and practice of structural equation modeling</em> (4th ed.). Guilford Press. <a href="https://psycnet.apa.org/record/2015-56948-000">https://psycnet.apa.org/record/2015-56948-000</a></li>
+            </ol>
+          </div>
+          <div class="help-box">
+            <h2>เมื่อไรควรขอความช่วยเหลือ</h2>
+            <p>ส่งแผนภาพโมเดล ตารางความสอดคล้อง และตารางค่าน้ำหนักมาได้ หากต้องการให้ช่วยไล่ดูผลทีละส่วน เป้าหมายคือให้ท่านอธิบายดัชนี เกณฑ์ และการแก้โมเดลได้เอง ไม่รับเขียนวิทยานิพนธ์หรืองานส่งแทน</p>
+            <div class="cta-row"><a class="btn btn-line" href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">ติดต่อทาง LINE</a></div>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">ปัญหา → สาเหตุ → ขั้นตอนแก้ → เมื่อไรควรขอความช่วยเหลือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links"><li><a href="/th/articles">ปัญหาและวิธีแก้</a></li><li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li><li><a href="/articles/cfa-model-fit-indices">English</a></li><li><a href="https://line.me/R/ti/p/@620wcmax" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li></ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
