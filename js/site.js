@@ -47,6 +47,16 @@ var ER_EN_CONTACT_URLS = {
 })();
 
 (function () {
+  if (!("serviceWorker" in navigator)) return;
+  var parts = location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+  var depth = 0;
+  if (parts[0] === "th") depth += 1;
+  if (parts.indexOf("articles") !== -1) depth += 1;
+  var prefix = depth === 0 ? "./" : depth === 1 ? "../" : "../../";
+  navigator.serviceWorker.register(prefix + "sw.js");
+})();
+
+(function () {
   document.addEventListener("click", function (event) {
     var target = event.target.closest("[data-cta]");
     if (!target) return;
