@@ -2,9 +2,9 @@
 
 Static bilingual site for Easy Research, owned by Chana Kums. English is the default language at `/`. Thai is at `/th`.
 
-The site is a free help resource for research and statistics problems, plus paid data analysis when needed. This repository is the v1 landing page, a problem→solution article index, draft articles, and the PDPA privacy policy.
+The site is a free help resource for research and statistics problems, plus paid data analysis when needed. This repository is the v1 landing page, a problem→solution article index, the articles, and the PDPA privacy policy.
 
-**This site is not public yet.** Every page has `<meta name="robots" content="noindex, nofollow">`, `robots.txt` disallows all crawlers, and `vercel.json` sends `X-Robots-Tag: noindex, nofollow`.
+**Launch commit applied.** Indexing is allowed, draft labels are removed, the newsletter stays hidden, and the English contact destination stays on Upwork.
 
 ## Hosting
 
@@ -37,9 +37,9 @@ Then open `http://127.0.0.1:4173/` (English) and `http://127.0.0.1:4173/th/` (Th
 
 Article pages follow one structure: problem statement, why it happens, step-by-step fix, when to get help, and a contact CTA.
 
-## Draft articles (swap later)
+## Articles
 
-These English articles, and their Thai counterparts, are **drafts**. They are accurate starter copy so the template can be reviewed. Replace the body text before launch if newer articles are ready. Each draft page shows a “Draft” label.
+These English articles and their Thai counterparts are the published problem-fix guides. The launch commit removes the Draft / ฉบับร่าง labels and leaves the article text unchanged.
 
 1. `articles/choosing-the-right-statistical-test.html` — choosing a statistical test
 2. `articles/p-value-and-effect-size.html` — interpreting a p-value and effect size
@@ -114,18 +114,10 @@ Search the repo for `BEEHIIV_EMBED` to find both blocks.
 
 ## Launch-day checklist
 
-Keep these controls **on** until launch day, even after Search Console verification:
+This launch commit does exactly this:
 
-- `<meta name="robots" content="noindex, nofollow">` on every HTML page
-- `robots.txt` with `Disallow: /`
-- `X-Robots-Tag: noindex, nofollow` in `vercel.json`
-
-`sitemap.xml` is already prepared. Do not point `robots.txt` at it until launch day.
-
-On launch day, after the owner approves going public, make one launch commit that does exactly this:
-
-1. Delete `<meta name="robots" content="noindex, nofollow">` from every HTML page. Leave the Google Search Console tag in `index.html`.
-2. Replace `robots.txt` with:
+1. Removes the robots meta tag that blocked indexing from every HTML page and template. The Google Search Console tag in `index.html` stays.
+2. Replaces `robots.txt` with:
 
 ```
 User-agent: *
@@ -133,11 +125,23 @@ Allow: /
 Sitemap: https://easyresearch-site.vercel.app/sitemap.xml
 ```
 
-3. Remove the `X-Robots-Tag` header block from `vercel.json`.
-4. Remove the Draft / ฉบับร่าง labels from article pages, the article indexes, and the homepage article cards.
-5. Leave the newsletter block commented out unless the real beehiiv form is ready. The privacy pages at `/privacy` and `/th/privacy` already contain the published policy.
+3. Removes the robots response header from `vercel.json` and leaves every other `vercel.json` setting unchanged.
+4. Removes the Draft / ฉบับร่าง labels from article pages, the article indexes, the homepage article cards, and the article templates, and removes the CSS used only by those labels.
+5. Leaves the newsletter block commented out unless the real beehiiv form is ready.
+6. Leaves `ER_EN_CONTACT` in `js/site.js` set to `"upwork"`.
 
-Until that commit, the site stays blocked from indexing.
+The articles routine keeps pushing to `cursor/easyresearch-landing-8b65`. On launch day, regenerate this commit from the latest landing branch:
+
+```bash
+git fetch origin cursor/easyresearch-landing-8b65 cursor/easyresearch-launch
+git checkout -B cursor/easyresearch-launch origin/cursor/easyresearch-landing-8b65
+git checkout origin/cursor/easyresearch-launch -- scripts/prepare-launch.sh
+bash scripts/prepare-launch.sh
+git add -A
+git commit -m "Launch: allow indexing and remove draft labels"
+```
+
+`scripts/prepare-launch.sh` is idempotent. Running it again on an already prepared tree makes no further edits.
 
 ## What this repo does not include
 
