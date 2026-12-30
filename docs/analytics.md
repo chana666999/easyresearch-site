@@ -7,11 +7,11 @@ Sales buttons do not send a custom click event. Each Fiverr, LINE, or Etsy butto
 1. Enable Web Analytics once in the Vercel project dashboard. This is available on the free Hobby plan. Open the project, go to **Analytics**, and click **Enable**.
 2. After the next production deploy, open **Analytics** and then **Pages**.
 3. Filter or look for these paths:
-   - English: `/go/fiverr`, `/go/line`, `/go/etsy`
-   - Thai: `/th/go/fiverr`, `/th/go/line`, `/th/go/etsy`
+   - English: `/go/fiverr`, `/go/line`, `/go/etsy`, `/go/etsy-worksheet`
+   - Thai: `/th/go/fiverr`, `/th/go/line`, `/th/go/etsy`, `/th/go/etsy-worksheet`
 4. The page-view count for each path is the click count for that button and language.
 
-`/go/etsy` and `/th/go/etsy` exist for later use. The site does not currently show an Etsy button.
+`/go/etsy` and `/th/go/etsy` still point at the PrintByChanayus shop and are unused on the site. The literature-review pages link to the worksheet listing through `/go/etsy-worksheet` and `/th/go/etsy-worksheet`.
 
 Custom events (`track()` / `va('event')`) are not used. Those events need a Pro plan.
 
