@@ -892,6 +892,33 @@ html[lang="th"] .card .kicker {
   margin-top: 0.55em;
 }
 
+.article-body .table-wrap {
+  overflow-x: auto;
+  margin: 1em 0 1.4em;
+}
+
+.article-body table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 0.95rem;
+}
+
+.article-body th,
+.article-body td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.article-body th {
+  background: var(--paper-2);
+}
+
 .article-body code,
 .policy code {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
