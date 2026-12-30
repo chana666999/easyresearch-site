@@ -4,7 +4,7 @@ Static bilingual site for Easy Research, owned by Chana Kums. English is the def
 
 The site is a free help resource for research and statistics problems, plus paid data analysis when needed. This repository is the v1 landing page, a problem→solution article index, the articles, and the PDPA privacy policy.
 
-**Launch commit applied.** Indexing is allowed, draft labels are removed, the newsletter stays hidden, and the English contact destination stays on Upwork.
+**Launch commit applied.** Indexing is allowed, draft labels are removed, the newsletter stays hidden, and the English contact destination is Fiverr.
 
 ## Hosting
 
@@ -77,24 +77,28 @@ The homepage section is both a self-check list and a free service. Readers can u
 2. Right statistical test for the data and design
 3. Results reported correctly, including effect size and confidence interval
 
-English CTA: message the Upwork profile. Thai CTA: send the work on LINE `@620wcmax`.
+English CTA: order on Fiverr. Thai CTA: send the work on LINE `@620wcmax`.
 
 ## Contact buttons
 
-- English primary CTA: **Hire me on Upwork** → `https://www.upwork.com/freelancers/~0128673c5bd2d91654`
+- English primary CTA: **Order on Fiverr** → `https://www.fiverr.com/chanakumsom/analyze-healthcare-quality-improvement-and-organizational-survey-data`
 - Thai primary CTA: **ติดต่อทาง LINE** → `https://line.me/R/ti/p/@620wcmax`
 
 Both open in a new tab with `rel="noopener"`. LINE is shown mainly on the Thai pages.
 
-### English contact fallback, not turned on
+### English contact destination
 
-If the Upwork profile is not published by launch day, switch the English-side destination in one line in `js/site.js`:
+Switch the English-side destination in one line in `js/site.js`:
 
 ```js
-var ER_EN_CONTACT = "upwork";
+var ER_EN_CONTACT = "fiverr";
 ```
 
-Change `"upwork"` to `"email"`. That sends every English `data-cta="upwork"` link to `mailto:chanayus.kumsom@gmail.com?subject=Free%203-point%20check` and changes those button labels to **Email me**. Change the same line back to `"upwork"` to restore the Upwork profile. Thai LINE buttons are not affected. Leave the value as `"upwork"` until the owner asks to switch.
+- `"fiverr"` sends every English contact CTA to the Fiverr gig above and uses the label **Order on Fiverr**.
+- `"upwork"` restores `https://www.upwork.com/freelancers/~0128673c5bd2d91654` and the previous Upwork labels.
+- `"email"` sends those links to `mailto:chanayus.kumsom@gmail.com?subject=Free%203-point%20check` and changes the labels to **Email me**.
+
+Thai LINE buttons are not affected. The English HTML is written for Fiverr so the site still works with JavaScript off.
 
 ## beehiiv newsletter embed
 
@@ -128,7 +132,7 @@ Sitemap: https://easyresearch-site.vercel.app/sitemap.xml
 3. Removes the robots response header from `vercel.json` and leaves every other `vercel.json` setting unchanged.
 4. Removes the Draft / ฉบับร่าง labels from article pages, the article indexes, the homepage article cards, and the article templates, and removes the CSS used only by those labels.
 5. Leaves the newsletter block commented out unless the real beehiiv form is ready.
-6. Leaves `ER_EN_CONTACT` in `js/site.js` set to `"upwork"`.
+6. Left `ER_EN_CONTACT` in `js/site.js` set to `"upwork"` at launch. The current value is `"fiverr"`.
 
 The articles routine keeps pushing to `cursor/easyresearch-landing-8b65`. On launch day, regenerate this commit from the latest landing branch:
 

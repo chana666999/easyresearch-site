@@ -1,22 +1,40 @@
-/* English contact destination. Change "upwork" to "email" to use the mailto fallback.
-   Change it back to "upwork" to restore the Upwork profile. Thai LINE buttons are not affected. */
-var ER_EN_CONTACT = "upwork";
+/* English contact destination. Set ER_EN_CONTACT to "fiverr", "upwork", or "email".
+   HTML is written for the active "fiverr" destination so the site still works with JavaScript off.
+   Thai LINE buttons are not affected. */
+var ER_EN_CONTACT = "fiverr";
 var ER_EN_CONTACT_URLS = {
+  fiverr: "https://www.fiverr.com/chanakumsom/analyze-healthcare-quality-improvement-and-organizational-survey-data",
   upwork: "https://www.upwork.com/freelancers/~0128673c5bd2d91654",
   email: "mailto:chanayus.kumsom@gmail.com?subject=Free%203-point%20check"
 };
+var ER_EN_CONTACT_LABELS = {
+  fiverr: "Order on Fiverr",
+  email: "Email me"
+};
 
 (function () {
-  if (ER_EN_CONTACT !== "email") return;
-  var emailHref = ER_EN_CONTACT_URLS.email;
-  document.querySelectorAll('a[data-cta="upwork"]').forEach(function (link) {
-    link.setAttribute("href", emailHref);
-    link.removeAttribute("target");
-    link.removeAttribute("rel");
-    link.setAttribute("data-cta", "email");
-    var label = (link.textContent || "").trim();
-    if (label === "Upwork" || /upwork/i.test(label)) {
-      link.textContent = "Email me";
+  if (document.documentElement.lang !== "en") return;
+  var mode = ER_EN_CONTACT;
+  if (mode !== "fiverr" && mode !== "upwork" && mode !== "email") return;
+  var href = ER_EN_CONTACT_URLS[mode];
+  document.querySelectorAll('a[data-cta="upwork"], a[data-cta="fiverr"], a[data-cta="email"]').forEach(function (link) {
+    if (!link.hasAttribute("data-cta-upwork-label")) {
+      link.setAttribute("data-cta-upwork-label", (link.textContent || "").trim());
+    }
+    link.setAttribute("href", href);
+    link.setAttribute("data-cta", mode);
+    if (mode === "email") {
+      link.removeAttribute("target");
+      link.removeAttribute("rel");
+      link.textContent = ER_EN_CONTACT_LABELS.email;
+      return;
+    }
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener");
+    if (mode === "fiverr") {
+      link.textContent = ER_EN_CONTACT_LABELS.fiverr;
+    } else {
+      link.textContent = link.getAttribute("data-cta-upwork-label") || "Hire me on Upwork";
     }
   });
 })();

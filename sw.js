@@ -2,7 +2,7 @@
    Precache CSS, JS, icons, and the offline fallback pages.
    HTML is network-first. Cross-origin requests, POST, and form submissions
    are never intercepted. */
-var CACHE_NAME = "easy-research-static-v1";
+var CACHE_NAME = "easy-research-static-v2";
 var PRECACHE_URLS = [
   "./css/styles.css",
   "./js/site.js",
