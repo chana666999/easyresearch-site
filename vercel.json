@@ -1,5 +1,37 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/articles/p-value-and-effect-size",
+      "destination": "/articles/p-value-effect-size",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/p-value-and-effect-size/",
+      "destination": "/articles/p-value-effect-size",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/p-value-and-effect-size.html",
+      "destination": "/articles/p-value-effect-size",
+      "statusCode": 301
+    },
+    {
+      "source": "/th/articles/p-value-and-effect-size",
+      "destination": "/th/articles/p-value-effect-size",
+      "statusCode": 301
+    },
+    {
+      "source": "/th/articles/p-value-and-effect-size/",
+      "destination": "/th/articles/p-value-effect-size",
+      "statusCode": 301
+    },
+    {
+      "source": "/th/articles/p-value-and-effect-size.html",
+      "destination": "/th/articles/p-value-effect-size",
+      "statusCode": 301
+    }
+  ]
 }
