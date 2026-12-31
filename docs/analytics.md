@@ -26,4 +26,4 @@ The same `/go/` pages will work with Cloudflare Web Analytics after the planned 
 - No personal data collected by the site itself
 - No Google Analytics or other third-party trackers
 
-The privacy pages describe this visit counting in version 3.3. Speed Insights is not enabled. The `/go/` pages carry no query strings.
+The privacy pages describe this visit counting in version 3.4. Speed Insights is not enabled. The `/go/` pages carry no query strings.
