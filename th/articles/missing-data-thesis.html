@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ข้อมูลขาดหายในชุดข้อมูลวิทยานิพนธ์: ตรวจอะไรก่อนเริ่มวิเคราะห์</title>
+  <meta name="description" content="วิธีตรวจว่าข้อมูลวิทยานิพนธ์ขาดหายไปเท่าไรและขาดแบบใด อธิบาย MCAR MAR และ MNAR ด้วยภาษาที่เข้าใจง่าย เหตุผลที่การตัดรายทั้งแถวและการแทนค่าเฉลี่ยทำให้ผลคลาดเคลื่อน เมื่อไรควรใช้ multiple imputation หรือ FIML และควรรายงานอะไรตามแนว APA และ STROBE">
+  <meta property="og:title" content="ข้อมูลขาดหายในชุดข้อมูลวิทยานิพนธ์: ตรวจอะไรก่อนเริ่มวิเคราะห์">
+  <meta property="og:description" content="วิธีตรวจว่าข้อมูลวิทยานิพนธ์ขาดหายไปเท่าไรและขาดแบบใด อธิบาย MCAR MAR และ MNAR ด้วยภาษาที่เข้าใจง่าย เหตุผลที่การตัดรายทั้งแถวและการแทนค่าเฉลี่ยทำให้ผลคลาดเคลื่อน เมื่อไรควรใช้ multiple imputation หรือ FIML และควรรายงานอะไรตามแนว APA และ STROBE">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/missing-data-thesis">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ข้อมูลขาดหายในชุดข้อมูลวิทยานิพนธ์: ตรวจอะไรก่อนเริ่มวิเคราะห์">
+  <meta name="twitter:description" content="วิธีตรวจว่าข้อมูลวิทยานิพนธ์ขาดหายไปเท่าไรและขาดแบบใด อธิบาย MCAR MAR และ MNAR ด้วยภาษาที่เข้าใจง่าย เหตุผลที่การตัดรายทั้งแถวและการแทนค่าเฉลี่ยทำให้ผลคลาดเคลื่อน เมื่อไรควรใช้ multiple imputation หรือ FIML และควรรายงานอะไรตามแนว APA และ STROBE">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/missing-data-thesis">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/missing-data-thesis">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/missing-data-thesis">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/missing-data-thesis">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ข้อมูลขาดหายในชุดข้อมูลวิทยานิพนธ์: ตรวจอะไรก่อนเริ่มวิเคราะห์", "description": "วิธีตรวจว่าข้อมูลวิทยานิพนธ์ขาดหายไปเท่าไรและขาดแบบใด อธิบาย MCAR MAR และ MNAR ด้วยภาษาที่เข้าใจง่าย เหตุผลที่การตัดรายทั้งแถวและการแทนค่าเฉลี่ยทำให้ผลคลาดเคลื่อน เมื่อไรควรใช้ multiple imputation หรือ FIML และควรรายงานอะไรตามแนว APA และ STROBE", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.vercel.app/th/articles/missing-data-thesis", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/missing-data-thesis" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/missing-data-thesis" aria-current="true" hreflang="th" aria-label="TH ภาษาไทย" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>ข้อมูลขาดหาย</span>
+          </nav>
+          <h1>ข้อมูลขาดหายในชุดข้อมูลวิทยานิพนธ์: ตรวจอะไรก่อนเริ่มวิเคราะห์</h1>
+          <p class="lead">ตรวจว่าข้อมูลขาดหายไปเท่าไรและขาดแบบใด แล้วเลือกวิธีที่รายงานได้</p>
+          <p class="article-help"><a class="btn btn-line" href="/th#check">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></p>
+          <p class="meta">หมวด: สถิติ / SPSS / R · อ่านประมาณ 9 นาที</p>
+          <p class="meta">ผู้เขียน: Chanayus Kumsom · อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/articles/missing-data-thesis">อ่านภาษาอังกฤษ / Read in English</a></p>
+          <h2>ปัญหาที่พบบ่อย: มีช่องว่างในไฟล์ แล้วโปรแกรมตัดคนออกโดยที่เราไม่ทันสังเกต</h2>
+          <p>เก็บแบบสอบถามแล้ว อาจารย์ที่ปรึกษาถามว่าจัดการค่าที่ขาดหายอย่างไร ไฟล์วิทยานิพนธ์จำนวนมากมีข้อที่ผู้ตอบข้ามหรือผู้ที่ไม่ได้มาติดตามผล โปรแกรมหลายตัวตัดทั้งรายที่มีช่องว่าง หรือที่เรียกว่า listwise deletion อีกทางลัดคือแทนช่องว่างด้วยค่าเฉลี่ย ทั้งสองวิธีทำให้ผลเปลี่ยนได้ และยังไม่ใช่แผนในบทที่ 4 หากยังไม่ได้ตรวจว่าขาดหายไปเท่าไรและขาดแบบใด (Sterne et al., 2009; Schafer &amp; Graham, 2002) ตัวอย่างด้านล่างใช้แบบสำรวจสมมติเรื่องภาวะหมดไฟของพยาบาล ไม่ใช่ผลจากงานวิจัยจริง</p>
+          <h2>1. แยกช่องที่ “ไม่เข้าข่าย” ออกจากค่าที่ขาดหายจริง</h2>
+          <p>ก่อนนับช่องว่าง ให้ดูก่อนว่ามีค่าจริงหรือไม่ ข้อที่ข้ามเพราะไม่ได้ขึ้นเวรดึก ต่างจากพยาบาลที่ควรตอบแต่ไม่ได้ตอบ Schafer และ Graham (2002) เตือนว่าข้อที่ถูกข้ามอาจถูกนับเป็นค่าขาดหาย ทั้งที่คำตอบก่อนหน้าบ่งชี้ค่าไว้แล้ว ให้รหัสช่องที่ไม่เข้าข่ายแยกจากช่องที่ไม่ได้ตอบ และอย่าแทนค่าให้ข้อที่ไม่ได้ตั้งใจให้คนนั้นตอบ</p>
+          <h2>2. นับว่าขาดหายเท่าไร ทีละตัวแปร</h2>
+          <p>รายงานจำนวนและร้อยละที่ขาดหายของทุกตัวแปรในการวิเคราะห์ STROBE ให้ระบุจำนวนที่ขาดหายในแต่ละตัวแปร และวิธีจัดการ (von Elm et al., 2007) APA ให้รายงานความถี่หรือร้อยละ และวิธีที่ใช้จริง (Appelbaum et al., 2018) ใน SPSS ใช้ Frequencies หรือ Missing Value Analysis ใน R และ jamovi ให้ดูค่าขาดหายก่อนวิเคราะห์หลัก และนับรายที่ข้อมูลครบ เพราะ listwise deletion ตัดทั้งแถวเมื่อตัวทำนายว่างแม้ช่องเดียว (Sterne et al., 2009)</p>
+          <h2>3. ดูรูปแบบการขาดหาย ไม่ใช่ดูแค่ร้อยละ</h2>
+          <p>ไฟล์สองชุดอาจขาดหายร้อยละ 12 เท่ากัน แต่ต้องจัดการต่างกัน ทำตารางว่าตัวแปรใดขาดพร้อมกัน แล้วเทียบผู้ที่ข้อมูลครบกับผู้ที่ข้อมูลไม่ครบ (Sterne et al., 2009) Little’s MCAR test ไม่ได้พิสูจน์ว่าข้อมูลขาดหายแบบสุ่มสมบูรณ์ (Jakobsen et al., 2017)</p>
+          <h2>4. MCAR MAR และ MNAR แบบภาษาที่ใช้ได้จริง</h2>
+          <p>ชื่อเรียกชุดนี้มาจากการจำแนกของ Rubin (Little &amp; Rubin, 2019; Sterne et al., 2009; Schafer &amp; Graham, 2002)</p>
+          <ul>
+          <li><strong>MCAR:</strong> การขาดหายไม่สัมพันธ์กับข้อมูลที่สังเกตได้และค่าที่หายไป Sterne และคณะ (2009) ยกตัวอย่างค่าความดันที่หายเพราะเครื่องวัดเสีย รายที่มีข้อมูลครบไม่ได้ต่างจากกลุ่มเดิมอย่างเป็นระบบ</li>
+          <li><strong>MAR:</strong> เมื่อใช้ข้อมูลที่สังเกตได้แล้ว การขาดหายไม่ขึ้นกับค่าที่มองไม่เห็น พยาบาลอายุน้อยอาจข้ามข้ออัตรากำลังบ่อยกว่า แต่ในกลุ่มอายุเดียวกัน การข้ามไม่ได้ผูกกับคำตอบที่ไม่ได้บันทึก ยืนยัน MAR จากไฟล์ที่มีอยู่เพียงอย่างเดียวไม่ได้ (Sterne et al., 2009; Schafer &amp; Graham, 2002)</li>
+          <li><strong>MNAR:</strong> แม้ใช้ข้อมูลที่สังเกตได้แล้ว การขาดหายยังขึ้นกับค่าที่หายไป พยาบาลที่หมดไฟสูงอาจเว้นแบบวัดนั้นว่าง ข้อมูลที่สังเกตได้แยก MAR จาก MNAR ไม่ได้ จึงต้องใช้การวิเคราะห์ความไว (Sterne et al., 2009; Jakobsen et al., 2017)</li>
+          </ul>
+          <h2>5. ทำไมการตัดรายทั้งแถวและการแทนค่าเฉลี่ยจึงทำให้ผลคลาดเคลื่อนได้</h2>
+          <p>การตัดรายที่ข้อมูลไม่ครบใช้ได้เมื่อเป็น MCAR แต่ภายใต้ MAR หรือ MNAR รายที่ข้อมูลครบอาจไม่เป็นตัวแทน (Schafer &amp; Graham, 2002; Sterne et al., 2009) Jakobsen และคณะ (2017) ระบุว่าวิธีนี้อาจสมเหตุสมผลเมื่อขาดหายน้อย ประมาณร้อยละ 5 ในงานทดลอง ตัวเลขนี้ไม่ใช่กฎของทุกวิทยานิพนธ์</p>
+          <p>การแทนค่าเฉลี่ยทำให้ค่าเฉลี่ยยังอยู่ แต่ความแปรปรวนเปลี่ยน และความสัมพันธ์กับตัวแปรอื่นบิดเบือน (Schafer &amp; Graham, 2002) การแทนค่าครั้งเดียวทำให้ความคลาดเคลื่อนมาตรฐานมักเล็กเกินจริง (Sterne et al., 2009) การเฉลี่ยเฉพาะข้อที่ตอบทำให้ลำเอียงได้แม้เป็น MCAR (Schafer &amp; Graham, 2002) การใช้ค่าครั้งล่าสุดต่อก็ถือว่าค่าที่ไม่ได้สังเกตรู้แล้ว (Sterne et al., 2009; van Buuren, 2018)</p>
+          <h2>6. เมื่อไรจึงควรใช้ multiple imputation</h2>
+          <p>Multiple imputation สร้างชุดข้อมูลที่เติมค่าแล้วหลายชุด จากนั้นรันการวิเคราะห์ในแต่ละชุด แล้วรวมค่าประมาณด้วยกฎของ Rubin (Sterne et al., 2009; van Buuren, 2018) Schafer และ Graham (2002) แนะนำวิธีความควรจะเป็นสูงสุดและ multiple imputation มากกว่าการตัดรายและการแทนค่าครั้งเดียว ใช้เมื่อ MAR พอรับได้ และใส่ตัวทำนายของค่าที่ขาดหายได้ ใส่ทุกตัวแปรในการวิเคราะห์ รวมทั้งตัวแปรผล และตัวแปรที่ทำนายการขาดหาย (Sterne et al., 2009)</p>
+          <p>Sterne และคณะ (2009) ระบุว่าเคยมีการเสนอ 5 ชุด และอย่างน้อย 20 ชุดอาจเหมาะกว่า Jakobsen และคณะ (2017) อธิบายว่า 5 ชุดเป็นข้อเสนอแบบดั้งเดิม และ 50 ชุดขึ้นไปเหมาะกว่า van Buuren (2018) ระบุว่า 5 ถึง 20 ชุดอาจพอเมื่อขาดหายไม่มากและสนใจค่าประมาณเป็นหลัก ตั้งค่า seed รายงานจำนวนที่ใช้ และอย่านำชุดที่แทนค่าแล้วมาเฉลี่ยเป็นไฟล์เดียว (van Buuren, 2018)</p>
+          <ul>
+          <li><strong>SPSS:</strong> ไปที่ Analyze แล้ว Multiple Imputation แล้ว Impute Missing Data Values จากนั้นรันการวิเคราะห์บนชุดที่แทนค่าแล้ว และใช้ผลที่รวมแล้ว</li>
+          <li><strong>R:</strong> แพ็กเกจ <code>mice</code> ใช้ chained equations ลำดับที่ใช้บ่อยคือ <code>mice()</code> แล้ว <code>with()</code> แล้ว <code>pool()</code> (van Buuren, 2018)</li>
+          <li><strong>jamovi:</strong> เมนูหลักยังไม่มี multiple imputation ทั้งชุด บางโมดูลมี MICE หากใช้ ให้ระบุชื่อและรุ่น หรือส่งออกไป R แล้วใช้ <code>mice</code></li>
+          </ul>
+          <p>อย่าใช้ multiple imputation หาก MAR ไม่น่าเป็นไปได้ ตัวแปรสำคัญขาดหายมาก หรือโมเดลการแทนค่าไม่มีปฏิสัมพันธ์ที่การวิเคราะห์ใช้ (Sterne et al., 2009; Jakobsen et al., 2017) หากตัวแปรสำคัญขาดหายมากกว่าร้อยละ 40 ในงานทดลอง ผลอาจใช้ได้เพียงเพื่อสร้างสมมติฐาน (Jakobsen et al., 2017)</p>
+          <h2>7. เมื่อไรจึงควรใช้ FIML</h2>
+          <p>FIML ประมาณโมเดลจากค่าที่สังเกตได้ โดยไม่ต้องเติมไฟล์ก่อน ใช้มากในโมเดลสมการโครงสร้าง และตั้งอยู่บนสมมติฐาน MAR เช่นเดียวกับ multiple imputation (Schafer &amp; Graham, 2002; Jakobsen et al., 2017) เหมาะกับ CFA หรือ SEM หากเป็นการถดถอยหรือ ANOVA ที่ต้องการไฟล์ครบ multiple imputation มักใช้ได้จริงกว่า ตรวจว่าโปรแกรมประมาณค่าอะไร ก่อนเขียนชื่อ FIML (Jakobsen et al., 2017)</p>
+          <h2>8. ควรรายงานอะไร</h2>
+          <p>ย่อหน้าในบทที่ 4 ใช้จุดรายงานของ STROBE และ APA ได้ (von Elm et al., 2007; Appelbaum et al., 2018; Sterne et al., 2009)</p>
+          <ol>
+          <li>แต่ละตัวแปรขาดหายกี่ค่า และตัดออกกี่คน</li>
+          <li>ผู้ที่ข้อมูลครบกับผู้ที่ข้อมูลไม่ครบต่างกันหรือไม่</li>
+          <li>วิธีที่ใช้ และสมมติฐาน ซึ่งมักเป็น MAR</li>
+          <li>หากใช้ multiple imputation ให้ระบุโปรแกรม จำนวนชุด และตัวแปรในโมเดลการแทนค่า</li>
+          <li>ผลจากรายที่ข้อมูลครบคู่กับผลหลังแทนค่า หากเปรียบเทียบได้</li>
+          <li>MAR น่าเป็นไปได้หรือไม่ และการวิเคราะห์ความไวหากกังวลเรื่อง MNAR</li>
+          </ol>
+          <p class="note">ประโยครายงานสมมติ ไม่ใช่ผลจากงานวิจัยจริง: “จากแบบสอบถาม 240 ฉบับ มี 18 ฉบับ (ร้อยละ 7.5) ที่ขาดข้อในแบบวัดหมดไฟ ข้อที่ขาดจัดการด้วย <em>mice</em> ใน R จำนวน 20 ชุด โดยใส่อายุ หอผู้ป่วย เวร และคะแนนอัตรากำลัง”</p>
+          <h2>เมื่อต้องการความช่วยเหลือ</h2>
+          <p>หากยังไม่แน่ใจว่าควรใช้การวิเคราะห์เฉพาะรายที่ข้อมูลครบ multiple imputation หรือ FIML <a href="/th#check">ส่งโจทย์ให้ตรวจฟรีและประเมินราคา</a></p>
+          <p><strong>รับวิเคราะห์ข้อมูลและส่งไฟล์ผลพร้อมคำอธิบายวิธี ไม่รับเขียนวิทยานิพนธ์หรืองานส่งแทน</strong></p>
+          <div class="help-box">
+            <h2>ต้องการให้วิเคราะห์ข้อมูลที่ขาดหาย</h2>
+            <p>ส่งจำนวนค่าที่ขาดหายและโมเดลที่วางแผนไว้ได้ หากต้องการตรวจฟรี 3 จุด บริการวิเคราะห์ข้อมูลส่งไฟล์ผลพร้อมคำอธิบายวิธี ไม่รับเขียนวิทยานิพนธ์หรืองานส่งแทน</p>
+            <div class="cta-row">
+              <a class="btn btn-line" href="/th#check">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a>
+              <a class="btn btn-secondary" href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">ติดต่อทาง LINE</a>
+            </div>
+          </div>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Appelbaum, M., Cooper, H., Kline, R. B., Mayo-Wilson, E., Nezu, A. M., &amp; Rao, S. M. (2018). Journal article reporting standards for quantitative research in psychology: The APA Publications and Communications Board task force report. <em>American Psychologist, 73</em>(1), 3–25. <a href="https://doi.org/10.1037/amp0000191">https://doi.org/10.1037/amp0000191</a></li>
+            <li>Jakobsen, J. C., Gluud, C., Wetterslev, J., &amp; Winkel, P. (2017). When and how should multiple imputation be used for handling missing data in randomised clinical trials – a practical guide with flowcharts. <em>BMC Medical Research Methodology, 17</em>, Article 162. <a href="https://doi.org/10.1186/s12874-017-0442-1">https://doi.org/10.1186/s12874-017-0442-1</a></li>
+            <li>Little, R. J. A., &amp; Rubin, D. B. (2019). <em>Statistical analysis with missing data</em> (3rd ed.). Wiley. <a href="https://doi.org/10.1002/9781119482260">https://doi.org/10.1002/9781119482260</a></li>
+            <li>Schafer, J. L., &amp; Graham, J. W. (2002). Missing data: Our view of the state of the art. <em>Psychological Methods, 7</em>(2), 147–177. <a href="https://doi.org/10.1037/1082-989X.7.2.147">https://doi.org/10.1037/1082-989X.7.2.147</a></li>
+            <li>Sterne, J. A. C., White, I. R., Carlin, J. B., Spratt, M., Royston, P., Kenward, M. G., Wood, A. M., &amp; Carpenter, J. R. (2009). Multiple imputation for missing data in epidemiological and clinical research: Potential and pitfalls. <em>BMJ, 338</em>, b2393. <a href="https://doi.org/10.1136/bmj.b2393">https://doi.org/10.1136/bmj.b2393</a></li>
+            <li>van Buuren, S. (2018). <em>Flexible imputation of missing data</em> (2nd ed.). CRC Press. <a href="https://stefvanbuuren.name/fimd/">https://stefvanbuuren.name/fimd/</a></li>
+            <li>von Elm, E., Altman, D. G., Egger, M., Pocock, S. J., Gøtzsche, P. C., &amp; Vandenbroucke, J. P. (2007). The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: Guidelines for reporting observational studies. <em>PLoS Medicine, 4</em>(10), e296. <a href="https://doi.org/10.1371/journal.pmed.0040296">https://doi.org/10.1371/journal.pmed.0040296</a></li>
+            </ol>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">คู่มือ แล้วจึงเมื่อต้องการความช่วยเหลือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/articles/missing-data-thesis">English</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li>
+        <li><a href="/articles/missing-data-thesis">English</a></li>
+        <li><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
