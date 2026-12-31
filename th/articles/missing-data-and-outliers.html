@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แบบสอบถามตอบไม่ครบและมีค่าผิดปกติ: ควรทำอย่างไรก่อนเริ่มวิเคราะห์</title>
+  <meta name="description" content="เมื่อได้ไฟล์ข้อมูลแบบสอบถามหรือเวชระเบียนมาแล้ว ควรตรวจอะไรก่อนวิเคราะห์ ตั้งแต่ค่าที่ผิดช่วง ข้อมูลขาดหายแบบ MCAR, MAR และ MNAR ข้อจำกัดของการตัดรายที่ไม่ครบ การแทนค่าครั้งเดียวกับ multiple imputation และวิธีตรวจค่าผิดปกติทั้งทีละตัวแปรและหลายตัวแปร พร้อมตัวอย่างด้านพยาบาล">
+  <meta property="og:title" content="แบบสอบถามตอบไม่ครบและมีค่าผิดปกติ: ควรทำอย่างไรก่อนเริ่มวิเคราะห์">
+  <meta property="og:description" content="เมื่อได้ไฟล์ข้อมูลแบบสอบถามหรือเวชระเบียนมาแล้ว ควรตรวจอะไรก่อนวิเคราะห์ ตั้งแต่ค่าที่ผิดช่วง ข้อมูลขาดหายแบบ MCAR, MAR และ MNAR ข้อจำกัดของการตัดรายที่ไม่ครบ การแทนค่าครั้งเดียวกับ multiple imputation และวิธีตรวจค่าผิดปกติทั้งทีละตัวแปรและหลายตัวแปร พร้อมตัวอย่างด้านพยาบาล">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/missing-data-and-outliers">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="แบบสอบถามตอบไม่ครบและมีค่าผิดปกติ: ควรทำอย่างไรก่อนเริ่มวิเคราะห์">
+  <meta name="twitter:description" content="เมื่อได้ไฟล์ข้อมูลแบบสอบถามหรือเวชระเบียนมาแล้ว ควรตรวจอะไรก่อนวิเคราะห์ ตั้งแต่ค่าที่ผิดช่วง ข้อมูลขาดหายแบบ MCAR, MAR และ MNAR ข้อจำกัดของการตัดรายที่ไม่ครบ การแทนค่าครั้งเดียวกับ multiple imputation และวิธีตรวจค่าผิดปกติทั้งทีละตัวแปรและหลายตัวแปร พร้อมตัวอย่างด้านพยาบาล">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/missing-data-and-outliers">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/missing-data-and-outliers">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "แบบสอบถามตอบไม่ครบและมีค่าผิดปกติ: ควรทำอย่างไรก่อนเริ่มวิเคราะห์", "description": "เมื่อได้ไฟล์ข้อมูลแบบสอบถามหรือเวชระเบียนมาแล้ว ควรตรวจอะไรก่อนวิเคราะห์ ตั้งแต่ค่าที่ผิดช่วง ข้อมูลขาดหายแบบ MCAR, MAR และ MNAR ข้อจำกัดของการตัดรายที่ไม่ครบ การแทนค่าครั้งเดียวกับ multiple imputation และวิธีตรวจค่าผิดปกติทั้งทีละตัวแปรและหลายตัวแปร พร้อมตัวอย่างด้านพยาบาล", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.vercel.app/th/articles/missing-data-and-outliers", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/missing-data-and-outliers" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/missing-data-and-outliers" aria-current="true" hreflang="th" aria-label="TH ภาษาไทย" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>การเตรียมข้อมูล</span>
+          </nav>
+          <h1>แบบสอบถามตอบไม่ครบและมีค่าผิดปกติ: ควรทำอย่างไรก่อนเริ่มวิเคราะห์</h1>
+          <p class="lead">เมื่อได้ไฟล์ข้อมูลแบบสอบถามหรือเวชระเบียนมาแล้ว ควรตรวจอะไรก่อนวิเคราะห์ ตั้งแต่ค่าที่ผิดช่วง ข้อมูลขาดหายแบบ MCAR, MAR และ MNAR ข้อจำกัดของการตัดรายที่ไม่ครบ การแทนค่าครั้งเดียวกับ multiple imputation และวิธีตรวจค่าผิดปกติทั้งทีละตัวแปรและหลายตัวแปร พร้อมตัวอย่างด้านพยาบาล</p>
+          <p class="meta">หมวด: การเตรียมข้อมูล · อ่านประมาณ 16 นาที</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/articles/missing-data-and-outliers">อ่านภาษาอังกฤษ / Read in English</a></p>
+          <h2>ปัญหาที่พบบ่อย: รีบลบหรือเติมค่า แล้ววิเคราะห์ทันที</h2>
+          <p>ตัวอย่างสมมติ: นักศึกษาพยาบาลคนหนึ่งลงรหัสแบบสอบถามจากพยาบาล 200 คนเสร็จแล้ว พบว่ามีผู้ตอบ 28 คนที่เว้นบางข้อไว้ และมีพยาบาล 2 คนที่บันทึกชั่วโมงการทำงานต่อสัปดาห์เป็น 120 และ 130 ชั่วโมง นักศึกษาจึงลบผู้ตอบที่ตอบไม่ครบทั้ง 28 คน และลบพยาบาล 2 คนนั้นออก เพราะคิดว่าค่าสูงผิดปกติ แล้วเริ่มวิเคราะห์ทันที</p>
+          <p>การจัดการแบบนี้อาจทำให้ผลคลาดเคลื่อนได้ เพราะผู้ตอบที่ตอบไม่ครบอาจต่างจากผู้ตอบครบ และค่าที่ดูแปลกอาจเป็นข้อมูลจริงที่สำคัญ บทความนี้เริ่มจากจุดที่ได้ไฟล์ข้อมูลมาแล้ว และอธิบายว่าควรตรวจอะไรก่อนวิเคราะห์ ส่วนการวางแผนก่อนแจกแบบสอบถามและการจัดการผู้ที่ไม่ตอบทั้งฉบับ อ่านได้ใน <a href="https://easyresearch-site.vercel.app/th/articles/plan-before-data-collection">บทความเรื่องการวางแผนก่อนเก็บข้อมูล</a></p>
+          <h2>1. ตรวจคุณภาพข้อมูลก่อนเลือกวิธีวิเคราะห์</h2>
+          <p>โครงการทางสถิติที่สมบูรณ์ประกอบด้วยการเก็บข้อมูล การเตรียมข้อมูลก่อนวิเคราะห์ การสำรวจข้อมูล การวิเคราะห์และสร้างแบบจำลอง และการสรุปรายงาน โดยขั้นตอนเหล่านี้ย้อนกลับไปกลับมาได้ และงานส่วนใหญ่ของโครงการควรอยู่ที่การดูแลคุณภาพข้อมูล (Wang, 2011) ข้อมูลที่เก็บนอกการทดลองที่มีการควบคุมอาจเสียหาย ผิดเพี้ยน นิยามไม่ชัด หรือมีค่าหายจำนวนมาก และแบบจำลองที่ซับซ้อนไม่ช่วยแก้ปัญหาข้อมูลที่ไม่มีคุณภาพ (Wang, 2011)</p>
+          <p>ก่อนเริ่มวิเคราะห์ ควรตรวจอย่างน้อยเรื่องต่อไปนี้</p>
+          <ul>
+          <li><strong>ค่าที่อยู่นอกช่วงที่เป็นไปได้:</strong> เช่น อายุ 250 ปี หรือข้อคำถามแบบลิเคิร์ต 5 ระดับที่มีค่า 7</li>
+          <li><strong>รหัสที่ไม่ได้นิยามไว้:</strong> เช่น รหัส 9 ที่บางคนใช้แทน "ไม่ตอบ" แต่บางคนใช้เป็นคำตอบจริง</li>
+          <li><strong>หน่วยที่ไม่ตรงกัน:</strong> เช่น น้ำหนักที่บางคนบันทึกเป็นกิโลกรัม บางคนเป็นปอนด์</li>
+          <li><strong>ข้อมูลซ้ำ:</strong> เช่น ผู้ตอบคนเดียวกันส่งแบบสอบถามออนไลน์สองครั้ง</li>
+          <li><strong>ความสอดคล้องภายใน:</strong> เช่น อายุงานมากกว่าอายุ หรือวันที่จำหน่ายอยู่ก่อนวันที่รับไว้รักษา</li>
+          </ul>
+          <p>ข้อแนะนำเชิงปฏิบัติคือเก็บไฟล์ต้นฉบับไว้โดยไม่แก้ไข แล้วทำสำเนาสำหรับล้างข้อมูล พร้อมบันทึกทุกการเปลี่ยนแปลง เช่น แก้ค่าใด จากเท่าไรเป็นเท่าไร และเพราะเหตุใด บันทึกนี้ใช้เขียนส่วนวิธีดำเนินการวิจัยได้ และช่วยให้ผู้อื่นตรวจสอบได้</p>
+          <h2>2. ข้อมูลขาดหาย: ต้องรู้ก่อนว่าหายแบบใด</h2>
+          <p>วิธีจัดการข้อมูลขาดหายที่เหมาะสมขึ้นกับว่าเหตุใดข้อมูลจึงหาย แนวคิดเรื่องกลไกการขาดหายของข้อมูลมีรากฐานจากงานของ Rubin (1976) ซึ่งนิยามคำว่าขาดหายแบบสุ่ม (missing at random) และเงื่อนไข observed at random ส่วนการแบ่งเป็น 3 แบบที่ใช้กันทั่วไปในปัจจุบันมีดังนี้</p>
+          <ul>
+          <li><strong>ขาดหายแบบสุ่มสมบูรณ์ (missing completely at random: MCAR):</strong> การที่ค่าหนึ่งจะหายหรือไม่ ไม่เกี่ยวกับทั้งค่าที่สังเกตได้และค่าที่หายไป เช่น ผู้ตอบข้ามข้อเพราะเผลอพลิกหน้ากระดาษ</li>
+          <li><strong>ขาดหายแบบสุ่ม (missing at random: MAR):</strong> เมื่อพิจารณาจากข้อมูลที่สังเกตได้แล้ว การที่ค่าหนึ่งจะหายหรือไม่ ไม่เกี่ยวกับค่าที่หายไปนั้น เช่น พยาบาลที่มีภาระงานสูงมักไม่ตอบข้อเรื่องชั่วโมงการนอนมากกว่า แต่ถ้าทราบภาระงานแล้ว โอกาสไม่ตอบไม่ได้ขึ้นกับชั่วโมงการนอนจริงของคนนั้น</li>
+          <li><strong>ขาดหายแบบไม่สุ่ม (missing not at random: MNAR):</strong> การที่ค่าหนึ่งจะหายหรือไม่ ขึ้นกับค่าที่หายไปนั้นเอง แม้จะพิจารณาข้อมูลที่สังเกตได้แล้ว เช่น พยาบาลที่หมดไฟมากที่สุดมักไม่ตอบข้อเรื่องภาวะหมดไฟ</li>
+          </ul>
+          <p>ในทางปฏิบัติ เราไม่สามารถพิสูจน์จากข้อมูลที่มีอยู่ว่าข้อมูลหายแบบ MNAR หรือไม่ จึงควรพิจารณาจากลักษณะของตัวแปรและกระบวนการเก็บข้อมูล แล้ววิเคราะห์ความไว (sensitivity analysis) โดยลองใช้ข้อสมมติอื่นดูว่าข้อสรุปเปลี่ยนไปหรือไม่</p>
+          <h2>3. การตัดรายที่ไม่ครบและการแทนค่าครั้งเดียว</h2>
+          <p><strong>การวิเคราะห์เฉพาะรายที่มีข้อมูลครบ (complete-case หรือ listwise deletion)</strong> เป็นค่าเริ่มต้นของโปรแกรมสถิติหลายโปรแกรม วิธีนี้ใช้ง่าย แต่ถ้าข้อมูลไม่ได้หายแบบ MCAR ผลอาจเอนเอียง และถ้ามีหลายตัวแปรที่มีค่าหาย แม้แต่ละตัวจะหายไม่มาก จำนวนรายที่เหลืออาจลดลงมากจนความแม่นยำลดลง</p>
+          <p><strong>การแทนค่าครั้งเดียว (single imputation)</strong> เช่น เติมค่าเฉลี่ยของข้อนั้นลงในช่องว่าง หรือแทนด้วยค่าที่ทำนายจากสมการถดถอย ทำให้วิเคราะห์ต่อได้เหมือนข้อมูลครบ แต่การแทนค่าครั้งเดียวแล้ววิเคราะห์เสมือนว่าข้อมูลครบตั้งแต่แรกไม่ได้สะท้อนความไม่แน่นอนของค่าที่เติมเข้าไป ความแปรปรวนจึงมักถูกประเมินต่ำเกินไป และค่า <em>p</em> อาจเล็กเกินจริง (Heumann, 2011)</p>
+          <h2>4. multiple imputation: เติมหลายชุดเพื่อสะท้อนความไม่แน่นอน</h2>
+          <p>multiple imputation (การแทนค่าหลายชุด) สร้างชุดข้อมูลที่เติมค่าแล้วหลายชุด โดยเติมค่าที่เป็นไปได้ต่างกันในแต่ละชุด วิเคราะห์แต่ละชุดแยกกัน แล้วนำผลมารวมเป็นค่าประมาณเดียว (Heumann, 2011) ความแปรปรวนของค่าประมาณรวมมีส่วนที่มาจากความแตกต่างของผลระหว่างชุดข้อมูลที่เติมค่า ซึ่งสะท้อนความไม่แน่นอนจากการเติมค่า (Heumann, 2011)</p>
+          <p>วิธีนี้ตามที่ Heumann (2011) อธิบาย ตั้งอยู่บนข้อสมมติว่ากระบวนการขาดหายของข้อมูลเป็นแบบที่ละได้ (ignorable) ซึ่งโดยหลักคือกลไก MAR ร่วมกับข้อสมมติว่าพารามิเตอร์ของแบบจำลองข้อมูลกับพารามิเตอร์ของกระบวนการขาดหายแยกจากกัน นอกจากนี้ หากแบบจำลองที่ใช้เติมค่าไม่เหมาะกับข้อมูล เช่น ข้อมูลมีความสัมพันธ์กันตามเวลาหรือสถานที่ แต่แบบจำลองถือว่าแต่ละหน่วยเป็นอิสระต่อกัน ผลจาก multiple imputation ก็อาจผิดพลาดได้ (Heumann, 2011)</p>
+          <p>Sterne et al. (2009) อธิบายว่า multiple imputation มีประโยชน์ในงานวิจัยทางคลินิกและระบาดวิทยา แต่อาจใช้ไม่เหมาะสมได้ และให้แนวทางว่าควรใช้เมื่อใดและรายงานอย่างไร ข้อแนะนำเชิงปฏิบัติคือใส่ตัวแปรที่อาจเกี่ยวข้องกับการขาดหายลงในแบบจำลองที่ใช้เติมค่า รวมตัวแปรผลลัพธ์ด้วย และรายงานจำนวนชุดข้อมูลที่สร้าง ตัวแปรที่ใช้ และข้อสมมติเรื่องกลไกการขาดหาย</p>
+          <h2>5. ค่าผิดปกติ: ตรวจต้นเหตุก่อนตัดสินใจ</h2>
+          <p>ค่าผิดปกติ (outliers) คือค่าที่ดูไม่สอดคล้องกับข้อมูลส่วนที่เหลือ แต่ยังไม่มีนิยามที่เป็นที่ยอมรับทั่วไป (Rodrigues &amp; Boente, 2011) Wang (2011) เตือนว่าค่าผิดปกติมักเป็นค่าที่น่าสนใจที่สุด และอาจเผยลักษณะที่ไม่คาดคิดของสิ่งที่ศึกษา การใช้วิธีที่ทนต่อค่าผิดปกติโดยไม่พิจารณาที่มาของข้อมูลจึงอาจให้ผลที่ทำให้เข้าใจผิด</p>
+          <p>เมื่อพบค่าผิดปกติ ให้ย้อนตรวจก่อนว่าเป็นข้อผิดพลาดหรือไม่ เช่น ลงรหัสผิด หน่วยผิด หรือคัดลอกผิด หากยืนยันได้ว่าเป็นข้อผิดพลาด ให้แก้ตามต้นฉบับ หรือกำหนดให้เป็นค่าหายถ้าแก้ไม่ได้ และบันทึกไว้ หากเป็นค่าจริง ไม่ควรตัดทิ้งเพียงเพราะต่างจากคนอื่น Aguinis et al. (2013) แสดงให้เห็นว่าวิธีนิยาม ระบุ และจัดการค่าผิดปกติที่ต่างกันอาจทำให้ข้อสรุปของงานวิจัยเปลี่ยนไป และเสนอแนวทางเพื่อให้การตัดสินใจเรื่องนี้สอดคล้องกันและโปร่งใสมากขึ้น</p>
+          <h2>6. ค่าผิดปกติเมื่อดูหลายตัวแปรพร้อมกัน</h2>
+          <p>บางค่าไม่สุดโต่งเมื่อดูทีละตัวแปร แต่เมื่อดูหลายตัวแปรพร้อมกันกลับไม่เข้ากับรูปแบบความสัมพันธ์ของข้อมูลส่วนใหญ่ (Rodrigues &amp; Boente, 2011) ตัวอย่างสมมติ: พยาบาลคนหนึ่งมีอายุ 30 ปี และมีอายุงาน 15 ปี แต่ละค่าอยู่ในช่วงปกติ แต่เมื่อดูพร้อมกันจะเห็นว่าเป็นไปไม่ได้ เพราะเริ่มทำงานตั้งแต่อายุ 15 ปี</p>
+          <p>วิธีหนึ่งที่ใช้ค้นหาค่าผิดปกติหลายตัวแปรคือระยะห่าง Mahalanobis (Mahalanobis distance) ซึ่งวัดว่าจุดหนึ่งอยู่ไกลจากจุดศูนย์กลางของกลุ่มข้อมูลเท่าใด โดยคำนึงถึงความแปรปรวนและความสัมพันธ์ระหว่างตัวแปรด้วย (Rodrigues &amp; Boente, 2011) แต่ระยะห่างนี้คำนวณจากค่าเฉลี่ยและเมทริกซ์ความแปรปรวนร่วมแบบปกติ ซึ่งค่าผิดปกติเองอาจทำให้บิดเบือนได้ โดยเฉพาะเมื่อมีค่าผิดปกติหลายค่าอยู่รวมกัน จึงมีระยะห่าง Mahalanobis แบบ robust ที่ใช้ค่าประมาณตำแหน่งและการกระจายซึ่งทนต่อค่าผิดปกติแทน (Rodrigues &amp; Boente, 2011) ตัวประมาณแบบ minimum covariance determinant (MCD) เป็นตัวประมาณแบบ robust ที่ใช้บ่อย และมีในโปรแกรมหลายโปรแกรม (Rodrigues &amp; Boente, 2011)</p>
+          <p>ค่าที่ถูกระบุว่าเป็นค่าผิดปกติหลายตัวแปรก็ต้องย้อนตรวจต้นเหตุเช่นเดียวกับค่าผิดปกติทีละตัวแปร และไม่ควรถูกลบโดยอัตโนมัติ</p>
+          <h2>เช็กลิสต์ก่อนเริ่มวิเคราะห์</h2>
+          <ol>
+          <li>เก็บไฟล์ต้นฉบับไว้ และล้างข้อมูลในไฟล์สำเนา</li>
+          <li>ตรวจค่าที่ผิดช่วง รหัสที่ไม่ได้นิยาม หน่วยที่ไม่ตรงกัน ข้อมูลซ้ำ และความสอดคล้องภายใน</li>
+          <li>นับจำนวนและสัดส่วนของค่าหายในแต่ละตัวแปร และจำนวนรายที่มีข้อมูลครบ</li>
+          <li>พิจารณาว่าข้อมูลน่าจะหายแบบ MCAR, MAR หรือ MNAR และระบุเหตุผล</li>
+          <li>ถ้าใช้การวิเคราะห์เฉพาะรายที่มีข้อมูลครบ ให้รายงานจำนวนรายที่ถูกตัดและเปรียบเทียบกับรายที่เหลือเท่าที่ทำได้</li>
+          <li>ถ้าข้อมูลขาดหายมากหรือไม่ได้หายแบบ MCAR ให้พิจารณา multiple imputation และรายงานรายละเอียด</li>
+          <li>ย้อนตรวจค่าผิดปกติทุกค่า รวมถึงค่าผิดปกติเมื่อดูหลายตัวแปร และไม่ลบค่าจริงเพียงเพราะต่างจากคนอื่น</li>
+          <li>บันทึกทุกการเปลี่ยนแปลง และรายงานวิธีจัดการข้อมูลขาดหายและค่าผิดปกติในบทความ</li>
+          </ol>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Aguinis, H., Gottfredson, R. K., &amp; Joo, H. (2013). Best-practice recommendations for defining, identifying, and handling outliers. <em>Organizational Research Methods, 16</em>(2), 270–301. <a href="https://doi.org/10.1177/1094428112470848">https://doi.org/10.1177/1094428112470848</a></li>
+            <li>Heumann, C. (2011). Multiple imputation. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 892–895). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_402">https://doi.org/10.1007/978-3-642-04898-2_402</a></li>
+            <li>Rodrigues, I. M., &amp; Boente, G. (2011). Multivariate outliers. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 910–912). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_396">https://doi.org/10.1007/978-3-642-04898-2_396</a></li>
+            <li>Rubin, D. B. (1976). Inference and missing data. <em>Biometrika, 63</em>(3), 581–592. <a href="https://doi.org/10.1093/biomet/63.3.581">https://doi.org/10.1093/biomet/63.3.581</a></li>
+            <li>Sterne, J. A. C., White, I. R., Carlin, J. B., Spratt, M., Royston, P., Kenward, M. G., Wood, A. M., &amp; Carpenter, J. R. (2009). Multiple imputation for missing data in epidemiological and clinical research: Potential and pitfalls. <em>BMJ, 338</em>, b2393. <a href="https://doi.org/10.1136/bmj.b2393">https://doi.org/10.1136/bmj.b2393</a></li>
+            <li>Wang, C. (2011). Misuse of statistics. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 821–824). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_366">https://doi.org/10.1007/978-3-642-04898-2_366</a></li>
+            </ol>
+            </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">คู่มือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/articles/missing-data-and-outliers">English</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li>
+        <li><a href="/articles/missing-data-and-outliers">English</a></li>
+        <li><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

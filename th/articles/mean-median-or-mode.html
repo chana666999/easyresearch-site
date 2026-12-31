@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ทุกตัวแปรต้องรายงานค่าเฉลี่ยหรือไม่: เลือกค่ากลางและกราฟให้ตรงกับข้อมูล</title>
+  <meta name="description" content="ค่าเฉลี่ยไม่เหมาะกับข้อมูลทุกชนิด เลือกค่าเฉลี่ย มัธยฐาน หรือฐานนิยมตามระดับการวัด ความเบ้ และค่าผิดปกติ รายงานคู่กับส่วนเบี่ยงเบนมาตรฐานหรือพิสัยควอร์ไทล์ และเลือกฮิสโทแกรม แผนภาพกล่อง หรือกราฟแท่งที่สเกลไม่ทำให้เข้าใจผิด พร้อมตัวอย่างด้านพยาบาล">
+  <meta property="og:title" content="ทุกตัวแปรต้องรายงานค่าเฉลี่ยหรือไม่: เลือกค่ากลางและกราฟให้ตรงกับข้อมูล">
+  <meta property="og:description" content="ค่าเฉลี่ยไม่เหมาะกับข้อมูลทุกชนิด เลือกค่าเฉลี่ย มัธยฐาน หรือฐานนิยมตามระดับการวัด ความเบ้ และค่าผิดปกติ รายงานคู่กับส่วนเบี่ยงเบนมาตรฐานหรือพิสัยควอร์ไทล์ และเลือกฮิสโทแกรม แผนภาพกล่อง หรือกราฟแท่งที่สเกลไม่ทำให้เข้าใจผิด พร้อมตัวอย่างด้านพยาบาล">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/mean-median-or-mode">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ทุกตัวแปรต้องรายงานค่าเฉลี่ยหรือไม่: เลือกค่ากลางและกราฟให้ตรงกับข้อมูล">
+  <meta name="twitter:description" content="ค่าเฉลี่ยไม่เหมาะกับข้อมูลทุกชนิด เลือกค่าเฉลี่ย มัธยฐาน หรือฐานนิยมตามระดับการวัด ความเบ้ และค่าผิดปกติ รายงานคู่กับส่วนเบี่ยงเบนมาตรฐานหรือพิสัยควอร์ไทล์ และเลือกฮิสโทแกรม แผนภาพกล่อง หรือกราฟแท่งที่สเกลไม่ทำให้เข้าใจผิด พร้อมตัวอย่างด้านพยาบาล">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/mean-median-or-mode">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/mean-median-or-mode">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/mean-median-or-mode">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/mean-median-or-mode">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ทุกตัวแปรต้องรายงานค่าเฉลี่ยหรือไม่: เลือกค่ากลางและกราฟให้ตรงกับข้อมูล", "description": "ค่าเฉลี่ยไม่เหมาะกับข้อมูลทุกชนิด เลือกค่าเฉลี่ย มัธยฐาน หรือฐานนิยมตามระดับการวัด ความเบ้ และค่าผิดปกติ รายงานคู่กับส่วนเบี่ยงเบนมาตรฐานหรือพิสัยควอร์ไทล์ และเลือกฮิสโทแกรม แผนภาพกล่อง หรือกราฟแท่งที่สเกลไม่ทำให้เข้าใจผิด พร้อมตัวอย่างด้านพยาบาล", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.vercel.app/th/articles/mean-median-or-mode", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/mean-median-or-mode" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/mean-median-or-mode" aria-current="true" hreflang="th" aria-label="TH ภาษาไทย" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>สถิติเชิงพรรณนา</span>
+          </nav>
+          <h1>ทุกตัวแปรต้องรายงานค่าเฉลี่ยหรือไม่: เลือกค่ากลางและกราฟให้ตรงกับข้อมูล</h1>
+          <p class="lead">ค่าเฉลี่ยไม่เหมาะกับข้อมูลทุกชนิด เลือกค่าเฉลี่ย มัธยฐาน หรือฐานนิยมตามระดับการวัด ความเบ้ และค่าผิดปกติ รายงานคู่กับส่วนเบี่ยงเบนมาตรฐานหรือพิสัยควอร์ไทล์ และเลือกฮิสโทแกรม แผนภาพกล่อง หรือกราฟแท่งที่สเกลไม่ทำให้เข้าใจผิด พร้อมตัวอย่างด้านพยาบาล</p>
+          <p class="meta">หมวด: สถิติเชิงพรรณนา · อ่านประมาณ 13 นาที</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/articles/mean-median-or-mode">อ่านภาษาอังกฤษ / Read in English</a></p>
+          <h2>ปัญหาที่พบบ่อย: รายงานค่าเฉลี่ยกับทุกตัวแปร</h2>
+          <p>ตัวอย่างสมมติ: พยาบาลที่ทำวิจัยจากงานประจำ (Routine to Research: R2R) รายงานลักษณะของผู้ป่วยในตารางเดียว โดยใช้ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานกับทุกตัวแปร ทั้งอายุ แผนกที่รับไว้รักษา ระดับความปวดแบบมาตรลิเคิร์ต และจำนวนวันนอนโรงพยาบาล ต่อมามีผู้ทบทวนถามว่า ค่าเฉลี่ยของแผนกแปลว่าอะไร และเหตุใดจำนวนวันนอนซึ่งมีผู้ป่วยบางรายนอนนานกว่าคนอื่นมากจึงใช้ค่าเฉลี่ย</p>
+          <p>ค่าเฉลี่ยเป็นค่ากลางที่ใช้บ่อยที่สุด แต่ไม่ใช่ตัวเลือกที่ดีที่สุดสำหรับข้อมูลทุกชนิด (Gupta, 2011) บทความนี้อธิบายว่าค่าเฉลี่ย มัธยฐาน และฐานนิยมต่างกันอย่างไร เลือกใช้อย่างไรให้ตรงกับข้อมูล และจะนำเสนอด้วยกราฟอย่างไรไม่ให้ผู้อ่านเข้าใจผิด</p>
+          <h2>1. ค่าเฉลี่ย มัธยฐาน และฐานนิยม ต่างกันอย่างไร</h2>
+          <p>ค่าเฉลี่ย มัธยฐาน และฐานนิยม เป็นค่าที่ใช้สรุปข้อมูลเป็นค่าเดียว และเรียกรวมกันว่าค่ากลางหรือการวัดแนวโน้มเข้าสู่ส่วนกลาง (measures of central tendency) เพราะมักอยู่ใกล้จุดกลางของข้อมูล (Gupta, 2011)</p>
+          <ul>
+          <li><strong>ค่าเฉลี่ย (mean):</strong> ผลรวมของค่าทั้งหมดหารด้วยจำนวนค่า (Gupta, 2011) ใช้ข้อมูลทุกค่าในการคำนวณ จึงได้รับผลกระทบจากค่าที่สูงหรือต่ำผิดปกติมาก</li>
+          <li><strong>มัธยฐาน (median):</strong> ค่าที่อยู่ตรงกลางเมื่อเรียงข้อมูลจากน้อยไปมาก ถ้าจำนวนค่าเป็นเลขคี่ มัธยฐานคือค่าตรงกลาง ถ้าเป็นเลขคู่ มัธยฐานคือค่าเฉลี่ยของสองค่าตรงกลาง (Gupta, 2011) เพราะใช้ลำดับ ไม่ได้ใช้ขนาดของทุกค่า ค่าสุดโต่งจึงมีผลต่อมัธยฐานน้อย</li>
+          <li><strong>ฐานนิยม (mode):</strong> ค่าที่มีความถี่สูงที่สุด (Gupta, 2011) ข้อมูลชุดหนึ่งอาจมีฐานนิยมมากกว่าหนึ่งค่า หรือไม่มีเลย และฐานนิยมอาจไม่ได้อยู่ตรงกลางของข้อมูล (Gupta, 2011)</li>
+          </ul>
+          <h2>2. ระดับการวัดช่วยกำหนดค่ากลางที่ใช้ได้</h2>
+          <p>ระดับการวัด (scales of measurement) แบ่งได้เป็นนามบัญญัติ (nominal) เรียงอันดับ (ordinal) อันตรภาค (interval) และอัตราส่วน (ratio) (Stevens, 1946) ระดับการวัดบอกได้ว่าการคำนวณแบบใดมีความหมาย</p>
+          <ul>
+          <li><strong>ข้อมูลนามบัญญัติ</strong> เช่น แผนกที่รับไว้รักษา กรุ๊ปเลือด หรือเพศ เป็นเพียงการแบ่งกลุ่ม ไม่มีลำดับ จึงใช้ได้เฉพาะฐานนิยม ข้อดีของฐานนิยมคือใช้ได้กับทั้งข้อมูลเชิงคุณภาพและเชิงปริมาณ ขณะที่ค่าเฉลี่ยและมัธยฐานใช้ได้กับข้อมูลเชิงปริมาณเท่านั้น (Gupta, 2011) ในตารางควรแสดงฐานนิยมพร้อมจำนวนและร้อยละของแต่ละกลุ่ม</li>
+          <li><strong>ข้อมูลเรียงอันดับ</strong> เช่น ข้อคำถามแบบลิเคิร์ต มีลำดับ แต่ระยะห่างระหว่างระดับไม่จำเป็นต้องเท่ากัน จึงมักรายงานมัธยฐาน หรือรายงานจำนวนและร้อยละของแต่ละระดับ ส่วนคะแนนรวมจากหลายข้อมักถูกนำไปใช้เหมือนข้อมูลต่อเนื่อง ซึ่งเป็นประเด็นที่มีการถกเถียงกัน อ่านรายละเอียดได้ใน <a href="https://easyresearch-site.vercel.app/th/articles/likert-scale-statistical-test">บทความเรื่องสถิติสำหรับข้อมูลมาตรลิเคิร์ต</a></li>
+          <li><strong>ข้อมูลอันตรภาคและอัตราส่วน</strong> เช่น อายุ น้ำหนัก หรือจำนวนวันนอน ใช้ได้ทั้งค่าเฉลี่ยและมัธยฐาน จึงต้องดูการกระจายของข้อมูลประกอบ</li>
+          </ul>
+          <h2>3. เมื่อข้อมูลเบ้หรือมีค่าผิดปกติ มัธยฐานมักเหมาะกว่า</h2>
+          <p>มัธยฐานเหมาะกว่าค่าเฉลี่ยเมื่อข้อมูลมีค่าผิดปกติ หรือเมื่อข้อมูลมีช่วงปลายเปิด เช่น กลุ่มอายุสุดท้ายที่เขียนว่า "80 ปีขึ้นไป" (Gupta, 2011) เพราะค่าเฉลี่ยต้องใช้ค่าจริงของทุกคน แต่ช่วงปลายเปิดไม่มีค่าจริงให้ใช้</p>
+          <p>ตัวอย่างสมมติ: ผู้ป่วย 9 คนนอนโรงพยาบาล 2, 3, 3, 4, 4, 5, 5, 6 และ 40 วัน ผู้ป่วยรายสุดท้ายมีภาวะแทรกซ้อนจึงนอนนานกว่าคนอื่นมาก ค่าเฉลี่ยเท่ากับ 8 วัน ซึ่งสูงกว่าจำนวนวันนอนของผู้ป่วย 8 ใน 9 คน ส่วนมัธยฐานเท่ากับ 4 วัน ซึ่งใกล้เคียงกับผู้ป่วยส่วนใหญ่ ในกรณีนี้ การรายงานมัธยฐานคู่กับพิสัยหรือพิสัยควอร์ไทล์จะสื่อภาพได้ตรงกว่า</p>
+          <p>การเปรียบเทียบค่าเฉลี่ยกับมัธยฐานช่วยดูแนวโน้มความเบ้ได้ ถ้าการกระจายสมมาตร ค่าเฉลี่ย มัธยฐาน และฐานนิยมจะเท่ากัน ถ้าเบ้ขวา ค่าเฉลี่ยมักมากกว่ามัธยฐาน และถ้าเบ้ซ้าย ค่าเฉลี่ยมักน้อยกว่ามัธยฐาน แต่กฎนี้มีข้อยกเว้น (Gupta, 2011) จึงควรดูฮิสโทแกรมประกอบเสมอ</p>
+          <p>ไม่มีค่ากลางชนิดใดดีที่สุดในทุกสถานการณ์ แต่ละชนิดเหมาะกับสถานการณ์ต่างกัน (Gupta, 2011) ถ้าเป้าหมายคือการหาค่าที่พบบ่อยที่สุด เช่น ขนาดรองเท้าที่ขายดี ฐานนิยมก็เหมาะที่สุด (Gupta, 2011)</p>
+          <h2>4. รายงานค่ากลางคู่กับค่าการกระจาย</h2>
+          <p>ค่ากลางบอกลักษณะของข้อมูลได้เพียงด้านเดียว จึงควรรายงานคู่กับค่าที่บอกว่าข้อมูลกระจายมากน้อยเพียงใด</p>
+          <ul>
+          <li>ถ้าใช้ค่าเฉลี่ย มักรายงานคู่กับส่วนเบี่ยงเบนมาตรฐาน (<em>SD</em>)</li>
+          <li>ถ้าใช้มัธยฐาน มักรายงานคู่กับพิสัยควอร์ไทล์ (interquartile range: IQR) หรือควอร์ไทล์ที่ 1 และ 3 เพราะค่าเหล่านี้ใช้ลำดับเช่นเดียวกับมัธยฐาน จึงทนต่อค่าสุดโต่ง</li>
+          </ul>
+          <p>เหตุผลหนึ่งที่ควรระวังคือค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานเองก็ได้รับผลจากค่าผิดปกติ Leys et al. (2013) ชี้ว่าการใช้ระยะห่างจากค่าเฉลี่ยเป็นจำนวนเท่าของส่วนเบี่ยงเบนมาตรฐานเพื่อตรวจหาค่าผิดปกติมีปัญหา เพราะค่าผิดปกติทำให้ทั้งค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานเปลี่ยนไป และเสนอให้ใช้ค่าที่อิงมัธยฐานแทน</p>
+          <h2>5. เลือกกราฟให้ตรงกับชนิดข้อมูล</h2>
+          <ul>
+          <li><strong>ฮิสโทแกรม (histogram):</strong> ใช้กับข้อมูลต่อเนื่อง แสดงรูปร่างการกระจาย ความเบ้ และค่าที่แยกออกไป ควรระบุว่าใช้ความกว้างของแท่งเท่าใด เพราะความกว้างต่างกันอาจทำให้รูปร่างดูต่างกัน</li>
+          <li><strong>แผนภาพกล่อง (boxplot):</strong> แสดงมัธยฐาน ควอร์ไทล์ และค่าที่อยู่นอกขอบ เหมาะกับการเปรียบเทียบการกระจายระหว่างกลุ่ม และใช้พื้นที่น้อย</li>
+          <li><strong>กราฟแท่ง (bar chart):</strong> ใช้กับข้อมูลเชิงกลุ่ม แสดงจำนวนหรือร้อยละของแต่ละกลุ่ม แท่งควรเริ่มที่ศูนย์</li>
+          <li><strong>แผนภูมิวงกลม (pie chart):</strong> ใช้ได้เมื่อมีกลุ่มน้อยและต้องการแสดงสัดส่วนของทั้งหมด แต่เปรียบเทียบขนาดระหว่างกลุ่มได้ยากกว่ากราฟแท่ง</li>
+          </ul>
+          <h2>6. ตรวจสเกลของกราฟก่อนนำเสนอ</h2>
+          <p>กราฟที่เรียบง่ายและชัดเจนช่วยให้เห็นประเด็นสำคัญของการศึกษา แต่ก็เปิดช่องให้เกิดความเข้าใจผิดได้ โดยเฉพาะเมื่อไม่ได้ใส่ใจสเกลของกราฟ (Dorvlo, 2011) Dorvlo (2011) ยกตัวอย่างกราฟสองภาพที่สร้างจากข้อมูลเดียวกัน แต่ให้ความรู้สึกเรื่องความแตกต่างระหว่างสองกลุ่มไม่เท่ากัน</p>
+          <p>ข้อแนะนำเชิงปฏิบัติ</p>
+          <ol>
+          <li>กราฟแท่งควรเริ่มแกนที่ศูนย์ เพราะความยาวของแท่งแทนขนาด ถ้าเริ่มแกนที่ค่าอื่น ความต่างเล็กน้อยอาจดูเหมือนต่างกันมาก</li>
+          <li>ถ้าจำเป็นต้องไม่เริ่มแกนที่ศูนย์ เช่น กราฟเส้นที่ติดตามค่าในช่วงแคบ ให้ระบุให้ชัด</li>
+          <li>ใส่ชื่อแกน หน่วย และจำนวนตัวอย่าง (<em>n</em>) ของแต่ละกลุ่ม</li>
+          <li>ใช้สเกลเดียวกันเมื่อวางกราฟหลายภาพไว้เปรียบเทียบกัน</li>
+          <li>ถ้าข้อมูลเบ้ อย่าแสดงเฉพาะค่าเฉลี่ย ให้แสดงการกระจายด้วย เช่น ใช้แผนภาพกล่อง หรือแสดงจุดข้อมูลทั้งหมด</li>
+          </ol>
+          <h2>เช็กลิสต์ก่อนรายงานค่ากลางและสร้างกราฟ</h2>
+          <ol>
+          <li>ระบุระดับการวัดของแต่ละตัวแปร</li>
+          <li>ข้อมูลนามบัญญัติรายงานฐานนิยมหรือจำนวนและร้อยละ ไม่รายงานค่าเฉลี่ย</li>
+          <li>ดูฮิสโทแกรมหรือแผนภาพกล่องก่อนเลือกระหว่างค่าเฉลี่ยกับมัธยฐาน</li>
+          <li>ถ้าข้อมูลเบ้ มีค่าผิดปกติ หรือมีช่วงปลายเปิด ให้พิจารณามัธยฐาน</li>
+          <li>รายงานค่าเฉลี่ยคู่กับ <em>SD</em> และรายงานมัธยฐานคู่กับ IQR หรือควอร์ไทล์</li>
+          <li>เลือกกราฟให้ตรงกับชนิดข้อมูล และใช้กราฟแท่งที่เริ่มแกนที่ศูนย์</li>
+          <li>ใส่ชื่อแกน หน่วย และ <em>n</em> และใช้สเกลเดียวกันเมื่อเปรียบเทียบหลายภาพ</li>
+          </ol>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Dorvlo, A. S. S. (2011). Misuse and misunderstandings of statistics. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 819–820). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_46">https://doi.org/10.1007/978-3-642-04898-2_46</a></li>
+            <li>Gupta, S. N. (2011). Mean, median, mode: An introduction. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 788–791). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_353">https://doi.org/10.1007/978-3-642-04898-2_353</a></li>
+            <li>Leys, C., Ley, C., Klein, O., Bernard, P., &amp; Licata, L. (2013). Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. <em>Journal of Experimental Social Psychology, 49</em>(4), 764–766. <a href="https://doi.org/10.1016/j.jesp.2013.03.013">https://doi.org/10.1016/j.jesp.2013.03.013</a></li>
+            <li>Stevens, S. S. (1946). On the theory of scales of measurement. <em>Science, 103</em>(2684), 677–680. <a href="https://doi.org/10.1126/science.103.2684.677">https://doi.org/10.1126/science.103.2684.677</a></li>
+            </ol>
+            </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">คู่มือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/articles/mean-median-or-mode">English</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li>
+        <li><a href="/articles/mean-median-or-mode">English</a></li>
+        <li><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

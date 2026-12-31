@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ตัวแปรพยากรณ์สัมพันธ์กันเอง: ก่อนตัดตัวแปรออกจาก regression ต้องตรวจอะไร</title>
+  <meta name="description" content="เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล">
+  <meta property="og:title" content="ตัวแปรพยากรณ์สัมพันธ์กันเอง: ก่อนตัดตัวแปรออกจาก regression ต้องตรวจอะไร">
+  <meta property="og:description" content="เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ตัวแปรพยากรณ์สัมพันธ์กันเอง: ก่อนตัดตัวแปรออกจาก regression ต้องตรวจอะไร">
+  <meta name="twitter:description" content="เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ตัวแปรพยากรณ์สัมพันธ์กันเอง: ก่อนตัดตัวแปรออกจาก regression ต้องตรวจอะไร", "description": "เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <!-- <li><a href="/th#newsletter">จดหมายข่าว</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/overlapping-predictors-vif" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/overlapping-predictors-vif" aria-current="true" hreflang="th" aria-label="TH ภาษาไทย" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>การวิเคราะห์การถดถอย</span>
+          </nav>
+          <h1>ตัวแปรพยากรณ์สัมพันธ์กันเอง: ก่อนตัดตัวแปรออกจาก regression ต้องตรวจอะไร</h1>
+          <p class="lead">เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล</p>
+          <p class="meta">หมวด: การวิเคราะห์การถดถอย · อ่านประมาณ 17 นาที</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/articles/overlapping-predictors-vif">อ่านภาษาอังกฤษ / Read in English</a></p>
+          <h2>ปัญหาที่พบบ่อย: ตัวแปรไม่มีนัยสำคัญ จึงตัดออกทันที</h2>
+          <p>ตัวอย่างสมมติ: พยาบาลคนหนึ่งศึกษาปัจจัยที่สัมพันธ์กับภาวะหมดไฟในการทำงานของพยาบาล โดยใช้การถดถอยพหุคูณ (multiple regression) มีตัวแปรพยากรณ์ 5 ตัว ได้แก่ ภาระงาน การสนับสนุนจากหัวหน้า การสนับสนุนจากเพื่อนร่วมงาน อายุงาน และชั่วโมงการนอน เมื่อวิเคราะห์ทีละตัว ภาระงานสัมพันธ์กับคะแนนหมดไฟอย่างชัดเจน แต่เมื่อใส่ทั้ง 5 ตัวในโมเดลเดียวกัน ภาระงานกลับไม่มีนัยสำคัญ ผู้วิเคราะห์จึงตัดภาระงานออก แล้วสรุปว่าภาระงานไม่เกี่ยวข้องกับภาวะหมดไฟ</p>
+          <p>ข้อสรุปแบบนี้อาจผิดได้ เพราะสาเหตุที่ภาระงานไม่มีนัยสำคัญอาจไม่ใช่เพราะภาระงานไม่สัมพันธ์กับผลลัพธ์ แต่อาจเป็นเพราะภาระงานสัมพันธ์กับตัวแปรพยากรณ์ตัวอื่นในโมเดลสูง จนแยกผลของแต่ละตัวออกจากกันได้ยาก บทความนี้อธิบายว่าปัญหานี้คืออะไร ตรวจอย่างไร และควรพิจารณาอะไรก่อนตัดสินใจตัดตัวแปร</p>
+          <h2>1. multicollinearity คืออะไร</h2>
+          <p>แบบจำลองการถดถอยมาตรฐานมีข้อตกลงเบื้องต้นข้อหนึ่งว่า ตัวแปรอธิบายต้องไม่มีความสัมพันธ์เชิงเส้นแบบสมบูรณ์ต่อกัน หรือกล่าวอีกแบบว่าเมทริกซ์ของตัวแปรอธิบายต้องมี rank เต็ม ปัญหา multicollinearity (ภาวะร่วมเส้นตรงพหุ หรือภาวะที่ตัวแปรพยากรณ์สัมพันธ์กันเอง) เกิดขึ้นเมื่อตัวแปรอธิบายตั้งแต่สองตัวขึ้นไปสัมพันธ์กันเชิงเส้นแบบสมบูรณ์ หรือเกือบสมบูรณ์ (Bahovec, 2011)</p>
+          <p>ปัญหานี้แบ่งได้เป็น 2 แบบ</p>
+          <ul>
+          <li><strong>แบบสมบูรณ์ (perfect multicollinearity):</strong> ตัวแปรอธิบายอย่างน้อยสองตัวสัมพันธ์กันเชิงเส้นแบบสมบูรณ์ กรณีนี้พบไม่บ่อย แต่อาจเกิดเมื่อใช้ตัวแปรหุ่น (dummy variable) แทนตัวแปรเชิงกลุ่ม ถ้าโมเดลมีค่าคงที่ (intercept) และใส่ตัวแปรหุ่นของตัวแปรกลุ่มหนึ่งครบทุกกลุ่ม จะเกิดปัญหานี้ขึ้น วิธีป้องกันคือใช้ตัวแปรหุ่นน้อยกว่าจำนวนกลุ่มหนึ่งตัว (Bahovec, 2011) เช่น ถ้าแบ่งแผนกเป็น 3 กลุ่ม ให้ใส่ตัวแปรหุ่น 2 ตัว และใช้กลุ่มที่เหลือเป็นกลุ่มอ้างอิง</li>
+          <li><strong>แบบเกือบสมบูรณ์ (near multicollinearity):</strong> ตัวแปรอธิบายอย่างน้อยสองตัวสัมพันธ์กันสูง กรณีนี้ตรวจพบยากกว่าแบบสมบูรณ์ (Bahovec, 2011)</li>
+          </ul>
+          <h2>2. ผลที่ตามมา: สัมประสิทธิ์ไม่แม่นยำ และอาจไม่มีนัยสำคัญ</h2>
+          <p>เมื่อตัวแปรพยากรณ์สัมพันธ์กันสูง ความแปรปรวนของสัมประสิทธิ์ที่ประมาณได้จะสูงขึ้น ความคลาดเคลื่อนมาตรฐาน (standard error) ของสัมประสิทธิ์จึงใหญ่ตามไปด้วย ค่า <em>t</em> ซึ่งคำนวณจากสัมประสิทธิ์หารด้วยความคลาดเคลื่อนมาตรฐานจึงอาจไม่มีนัยสำคัญ และอาจทำให้สรุปผิดว่าต้องตัดตัวแปรนั้นออกจากโมเดล นอกจากนี้ ความคลาดเคลื่อนมาตรฐานที่ใหญ่ยังทำให้ช่วงประมาณค่าของสัมประสิทธิ์กว้างและขาดความแม่นยำ (Bahovec, 2011)</p>
+          <p>อีกอาการหนึ่งคือสัมประสิทธิ์ไม่เสถียร เช่น เปลี่ยนขนาดหรือเปลี่ยนเครื่องหมายเมื่อเพิ่มหรือตัดตัวแปรอื่น หรือเมื่อข้อมูลเปลี่ยนไปเล็กน้อย (O'Brien, 2007) ดังนั้น ถ้าเห็นว่าสัมประสิทธิ์ของตัวแปรหนึ่งมีเครื่องหมายตรงข้ามกับที่คาดจากทฤษฎี หรือตรงข้ามกับความสัมพันธ์เมื่อดูทีละตัว ควรตรวจเรื่องนี้ก่อนแปลผล แต่เครื่องหมายที่กลับทิศก็อาจเกิดจากผลของการกดทับ (suppression) ซึ่งต้องแปลตามกรอบแนวคิด</p>
+          <p>สิ่งสำคัญคือ multicollinearity ไม่ได้ทำให้การทำนายผลลัพธ์จากโมเดลโดยรวมแย่ลงเสมอไป ปัญหาหลักอยู่ที่การแปลความหมายของสัมประสิทธิ์รายตัว Bahovec (2011) ระบุว่า หากเป้าหมายคือการพยากรณ์ค่าของตัวแปรตาม นักเศรษฐมิติอาจไม่ให้ความสำคัญกับปัญหานี้ แต่ถ้าเป็นเป้าหมายอื่น จะต้องพิจารณาอย่างเข้มงวดกว่า</p>
+          <h2>3. ตรวจด้วย VIF และ tolerance</h2>
+          <p>วิธีตรวจที่ง่ายที่สุดวิธีหนึ่งคือดูว่าตัวแปรพยากรณ์แต่ละตัวถูกอธิบายด้วยตัวแปรพยากรณ์ตัวอื่นได้มากเพียงใด โดยถดถอยตัวแปรพยากรณ์ตัวนั้นบนตัวแปรพยากรณ์ที่เหลือ แล้วดูค่าสัมประสิทธิ์การทำนาย (<em>R</em>²) ของสมการนั้น โปรแกรมสถิติทั่วไปรายงานค่านี้ในรูป variance inflation factor (VIF) และ tolerance ซึ่งเป็นส่วนกลับของกัน (Bahovec, 2011)</p>
+          <ul>
+          <li>VIF ของตัวแปรพยากรณ์ตัวที่ <em>j</em> เท่ากับ 1 / (1 − <em>R</em>²ⱼ) ถ้าตัวแปรนั้นไม่สัมพันธ์กับตัวแปรพยากรณ์อื่นเลย VIF จะเท่ากับ 1 และยิ่งสัมพันธ์มาก VIF ก็ยิ่งสูง</li>
+          <li>tolerance เท่ากับ 1 / VIF หรือเท่ากับ 1 − <em>R</em>²ⱼ</li>
+          </ul>
+          <p>Bahovec (2011) ให้แนวทางว่า ถ้า <em>R</em>²ⱼ > .80 ซึ่งตรงกับ VIF > 5 หรือ tolerance < .20 ถือว่าปัญหา multicollinearity รุนแรง ตำราบางเล่มใช้เกณฑ์ VIF > 10 แทน หากใช้เกณฑ์ใด ควรระบุที่มาของเกณฑ์นั้นในรายงาน</p>
+          <p>อย่างไรก็ตาม เกณฑ์เหล่านี้เป็นเพียงแนวทาง ไม่ใช่เส้นแบ่งที่ตายตัว O'Brien (2007) เตือนว่าไม่ควรยึดเกณฑ์ VIF แบบกฎง่าย ๆ เพราะ VIF เป็นเพียงปัจจัยหนึ่งที่กำหนดว่าสัมประสิทธิ์จะประมาณได้แม่นยำเพียงใด VIF ที่สูงจึงไม่ได้บอกในตัวเองว่าสัมประสิทธิ์นั้นประมาณได้ไม่แม่นยำจนใช้ไม่ได้ ดังนั้น ควรดูช่วงความเชื่อมั่นของสัมประสิทธิ์ประกอบกับค่า VIF เสมอ</p>
+          <p>นอกจาก VIF แล้ว ยังมีดัชนีที่ดูภาพรวมของโมเดล เช่น condition number และ condition index ซึ่งคำนวณจากค่า eigenvalue ของเมทริกซ์ตัวแปรอธิบาย และบอกว่าค่าประมาณของสัมประสิทธิ์ไวต่อการเปลี่ยนแปลงเล็กน้อยของข้อมูลเพียงใด (Bahovec, 2011)</p>
+          <h2>4. ก่อนตัดตัวแปร ลองพิจารณาทางเลือกอื่นก่อน</h2>
+          <p>Bahovec (2011) รวบรวมแนวทางที่ผู้วิเคราะห์ใช้จัดการปัญหานี้ไว้หลายวิธี ได้แก่ เพิ่มขนาดตัวอย่าง ตัดตัวแปรที่สงสัยว่าเป็นต้นเหตุ แปลงข้อมูล เช่น ใช้ผลต่างหรืออัตราส่วนในข้อมูลอนุกรมเวลา ใช้ ridge regression และใช้ principal component regression แต่ละวิธีมีข้อดีและข้อจำกัด และเหมาะกับเป้าหมายที่ต่างกัน สำหรับงานวิจัยด้านสุขภาพ ควรพิจารณาตามลำดับต่อไปนี้</p>
+          <ol>
+          <li><strong>ตรวจว่าเป็นความผิดพลาดของการลงรหัสหรือไม่:</strong> ตัวแปรหุ่นที่ใส่ครบทุกกลุ่ม หรือตัวแปรที่คำนวณจากตัวแปรอื่นโดยตรง เช่น คะแนนรวมกับคะแนนรายด้านที่นำมารวมกัน ทำให้เกิด multicollinearity แบบสมบูรณ์หรือเกือบสมบูรณ์ได้ กรณีนี้แก้ได้ด้วยการจัดตัวแปรใหม่</li>
+          <li><strong>ย้อนดูกรอบแนวคิด:</strong> ถ้าตัวแปรสองตัววัดสิ่งเดียวกันหรือเป็นเหตุเป็นผลต่อกันตามทฤษฎี อาจเลือกเก็บตัวที่ตรงกับคำถามวิจัยมากที่สุด หรือรวมเป็นตัวแปรเดียว เช่น ใช้คะแนนรวมของการสนับสนุนทางสังคมแทนคะแนนการสนับสนุนจากหัวหน้าและจากเพื่อนร่วมงานที่แยกกัน การตัดสินใจนี้ควรอิงทฤษฎี ไม่ใช่อิงค่า <em>p</em></li>
+          <li><strong>พิจารณาการจัดศูนย์กลาง (centering):</strong> ถ้าโมเดลมีพจน์กำลังสองหรือพจน์ปฏิสัมพันธ์ (interaction) ตัวแปรที่สร้างขึ้นจะสัมพันธ์กับตัวแปรต้นทางสูง การลบค่าเฉลี่ยออกจากตัวแปรต่อเนื่องก่อนสร้างพจน์เหล่านี้ช่วยลดความสัมพันธ์ส่วนนี้ได้ แต่ไม่ได้แก้ปัญหาที่ตัวแปรต้นทางสัมพันธ์กันเองอยู่แล้ว</li>
+          <li><strong>ใช้วิธีประมาณค่าที่ออกแบบมาสำหรับปัญหานี้:</strong> ridge regression ยอมให้สัมประสิทธิ์มีความเอนเอียงเล็กน้อยเพื่อแลกกับความแปรปรวนที่ลดลง ส่วน principal component regression เปลี่ยนตัวแปรพยากรณ์เป็นองค์ประกอบที่ไม่สัมพันธ์กันก่อนนำไปถดถอย ทั้งสองวิธีทำให้การแปลความหมายสัมประสิทธิ์ของตัวแปรเดิมเปลี่ยนไป จึงควรใช้เมื่อเข้าใจวิธีและรายงานให้ชัด</li>
+          <li><strong>เก็บตัวแปรไว้ แล้วรายงานอย่างระมัดระวัง:</strong> ถ้าตัวแปรนั้นสำคัญตามทฤษฎี การเก็บไว้ในโมเดลแล้วรายงานค่า VIF ช่วงความเชื่อมั่นที่กว้าง และข้อจำกัดในการแปลผล มักดีกว่าการตัดออกแล้วสรุปว่าตัวแปรนั้นไม่เกี่ยวข้อง</li>
+          </ol>
+          <p>การตัดตัวแปรออกมีผลต่อความหมายของสัมประสิทธิ์ตัวอื่นด้วย เพราะสัมประสิทธิ์ในการถดถอยพหุคูณเป็นผลของตัวแปรนั้นเมื่อควบคุมตัวแปรอื่นที่เหลือในโมเดล ถ้าตัดตัวแปรที่สัมพันธ์กับทั้งตัวแปรพยากรณ์อื่นและผลลัพธ์ออก สัมประสิทธิ์ของตัวแปรที่เหลืออาจเปลี่ยนไปมาก</p>
+          <h2>5. ตัวอย่างสมมติ: ภาระงานกับชั่วโมงการนอน</h2>
+          <p>ตัวอย่างสมมติ (ต่อจากตอนต้น): ในการวิเคราะห์ทีละตัว ภาระงานสัมพันธ์กับคะแนนหมดไฟ โดยมีค่าสัมประสิทธิ์เป็นบวก เมื่อใส่ตัวแปรทั้ง 5 ตัว สัมประสิทธิ์ของภาระงานลดลงและไม่มีนัยสำคัญ (<em>p</em> = .18) แต่ค่า VIF ของภาระงานเท่ากับ 6.2 และของชั่วโมงการนอนเท่ากับ 5.8 ซึ่งสูงกว่าเกณฑ์ 5 ที่ Bahovec (2011) เสนอ เมื่อดูตารางสหสัมพันธ์ พบว่าภาระงานกับชั่วโมงการนอนสัมพันธ์กันในทางลบค่อนข้างสูง</p>
+          <p>ในกรณีนี้ ผู้วิเคราะห์ไม่ควรตัดภาระงานออกทันที แต่ควรอธิบายว่าข้อมูลชุดนี้แยกผลของภาระงานออกจากผลของชั่วโมงการนอนได้ไม่ชัด แล้วพิจารณาตามกรอบแนวคิดว่าจะเก็บทั้งสองตัวไว้ ใช้ตัวแปรที่รวมข้อมูลทั้งสองด้าน หรือเก็บข้อมูลเพิ่มจากกลุ่มที่ภาระงานกับชั่วโมงการนอนไม่สัมพันธ์กันมากนัก และรายงานค่า VIF พร้อมเหตุผลของการตัดสินใจ</p>
+          <p>หากต้องการทบทวนว่าความสัมพันธ์ระหว่างตัวแปรบอกอะไรได้บ้าง และเหตุใดความสัมพันธ์สูงจึงยังไม่ใช่หลักฐานของเหตุและผล อ่านเพิ่มเติมได้ใน <a href="https://easyresearch-site.vercel.app/th/articles/correlation-sem-causation">บทความเรื่อง correlation และ SEM กับการสรุปเหตุและผล</a> ส่วนการเลือกสถิติให้ตรงกับคำถามวิจัยและชนิดของผลลัพธ์ อ่านได้ใน <a href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test">บทความเรื่องการเลือกสถิติที่เหมาะสม</a></p>
+          <h2>เช็กลิสต์ก่อนตัดตัวแปรออกจาก regression</h2>
+          <ol>
+          <li>ตรวจว่าไม่มีตัวแปรหุ่นที่ใส่ครบทุกกลุ่ม และไม่มีตัวแปรที่คำนวณจากตัวแปรอื่นในโมเดลเดียวกัน</li>
+          <li>ดูตารางสหสัมพันธ์ระหว่างตัวแปรพยากรณ์ และเปรียบเทียบสัมประสิทธิ์เมื่อวิเคราะห์ทีละตัวกับเมื่อใส่พร้อมกัน</li>
+          <li>ตรวจค่า VIF และ tolerance ของตัวแปรพยากรณ์ทุกตัว และระบุเกณฑ์ที่ใช้พร้อมที่มา</li>
+          <li>ดูช่วงความเชื่อมั่นของสัมประสิทธิ์ประกอบ ไม่ตัดสินจากค่า VIF เพียงอย่างเดียว</li>
+          <li>ย้อนดูกรอบแนวคิดก่อนตัดสินใจว่าจะเก็บ รวม หรือตัดตัวแปร</li>
+          <li>ถ้าใช้ ridge regression หรือ principal component regression ให้อธิบายว่าการแปลความหมายเปลี่ยนไปอย่างไร</li>
+          <li>รายงานค่า VIF ตัวแปรที่ตัดหรือรวม และเหตุผลของการตัดสินใจ</li>
+          </ol>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Bahovec, V. (2011). Multicollinearity. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 869–870). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_382">https://doi.org/10.1007/978-3-642-04898-2_382</a></li>
+            <li>O'Brien, R. M. (2007). A caution regarding rules of thumb for variance inflation factors. <em>Quality &amp; Quantity, 41</em>(5), 673–690. <a href="https://doi.org/10.1007/s11135-006-9018-6">https://doi.org/10.1007/s11135-006-9018-6</a></li>
+            </ol>
+            </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">คู่มือ</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/articles/overlapping-predictors-vif">English</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li>
+        <li><a href="/articles/overlapping-predictors-vif">English</a></li>
+        <li><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

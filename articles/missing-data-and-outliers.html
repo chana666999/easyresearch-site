@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missing Answers and Unusual Values: Cleaning Research Data Before Analysis</title>
+  <meta name="description" content="What to check once questionnaire or medical record data are in hand: out-of-range values, missing data mechanisms (MCAR, MAR, MNAR), limits of listwise deletion, single imputation versus multiple imputation, and detecting outliers one variable at a time or across several variables, with nursing examples.">
+  <meta property="og:title" content="Missing Answers and Unusual Values: Cleaning Research Data Before Analysis">
+  <meta property="og:description" content="What to check once questionnaire or medical record data are in hand: out-of-range values, missing data mechanisms (MCAR, MAR, MNAR), limits of listwise deletion, single imputation versus multiple imputation, and detecting outliers one variable at a time or across several variables, with nursing examples.">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Missing Answers and Unusual Values: Cleaning Research Data Before Analysis">
+  <meta name="twitter:description" content="What to check once questionnaire or medical record data are in hand: out-of-range values, missing data mechanisms (MCAR, MAR, MNAR), limits of listwise deletion, single imputation versus multiple imputation, and detecting outliers one variable at a time or across several variables, with nursing examples.">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/missing-data-and-outliers">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Missing Answers and Unusual Values: Cleaning Research Data Before Analysis", "description": "What to check once questionnaire or medical record data are in hand: out-of-range values, missing data mechanisms (MCAR, MAR, MNAR), limits of listwise deletion, single imputation versus multiple imputation, and detecting outliers one variable at a time or across several variables, with nursing examples.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.vercel.app/articles/missing-data-and-outliers", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav-menu">Order on Fiverr</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav">Order on Fiverr</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="/articles/missing-data-and-outliers" aria-current="true" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/missing-data-and-outliers" hreflang="th" aria-label="TH Thai" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Data preparation</span>
+          </nav>
+          <h1>Missing Answers and Unusual Values: Cleaning Research Data Before Analysis</h1>
+          <p class="lead">What to check once questionnaire or medical record data are in hand: out-of-range values, missing data mechanisms (MCAR, MAR, MNAR), limits of listwise deletion, single imputation versus multiple imputation, and detecting outliers one variable at a time or across several variables, with nursing examples.</p>
+          <p class="meta">Category: Data preparation · About 8 minutes</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/th/articles/missing-data-and-outliers">อ่านภาษาไทย / Read in Thai</a></p>
+          <h2>A common problem: deleting or filling in values and analysing straight away</h2>
+          <p>A hypothetical example: a nursing student has finished coding questionnaires from 200 nurses. Twenty-eight respondents left some items blank, and two nurses recorded 120 and 130 working hours per week. The student removes all 28 incomplete respondents, deletes the two nurses because their values look unusually high, and starts the analysis.</p>
+          <p>Handling data this way can distort the results. Respondents with incomplete answers may differ from those who answered everything, and values that look odd may be genuine and informative. This article begins at the point where the data file is already in hand and explains what to check before analysis. Planning before questionnaires are distributed, and dealing with people who do not respond at all, are covered in our article on <a href="https://easyresearch-site.vercel.app/articles/plan-before-data-collection">planning before data collection</a>.</p>
+          <h2>1. Check data quality before choosing an analysis</h2>
+          <p>A complete statistical project involves data collection, preprocessing, exploration, analysis and modeling, and reporting. These steps are not strictly linear, and much of the effort in a project should go into data quality (Wang, 2011). Data collected outside controlled settings may be corrupted, distorted, poorly defined, or full of missing values, and sophisticated models do not make up for poor data (Wang, 2011).</p>
+          <p>Before analysis, check at least the following:</p>
+          <ul>
+          <li><strong>Impossible values:</strong> for example, an age of 250 years, or a value of 7 on a five-point Likert item.</li>
+          <li><strong>Undefined codes:</strong> for example, a code of 9 that some people used for "no answer" and others used as a real response.</li>
+          <li><strong>Mixed units:</strong> for example, weight recorded in kilograms by some staff and in pounds by others.</li>
+          <li><strong>Duplicate records:</strong> for example, the same respondent submitting an online questionnaire twice.</li>
+          <li><strong>Internal inconsistencies:</strong> for example, years of experience greater than age, or a discharge date earlier than the admission date.</li>
+          </ul>
+          <p>A practical recommendation is to keep the original file untouched, clean a copy, and log every change: which value was changed, from what to what, and why. This log can be used when writing the methods section and allows others to check the work.</p>
+          <h2>2. Missing data: first consider why values are missing</h2>
+          <p>The right way to handle missing data depends on why the data are missing. The underlying ideas about missing-data mechanisms were set out by Rubin (1976), who defined missing at random and the condition that observed data are observed at random. The three types commonly distinguished today are:</p>
+          <ul>
+          <li><strong>Missing completely at random (MCAR):</strong> Whether a value is missing is unrelated to both the observed data and the missing value itself. For example, a respondent skips an item because a page was turned by mistake.</li>
+          <li><strong>Missing at random (MAR):</strong> After taking the observed data into account, whether a value is missing is unrelated to that missing value. For example, nurses with heavy workloads may be more likely to skip the question on hours of sleep, but once workload is known, the chance of skipping does not depend on the nurse's actual hours of sleep.</li>
+          <li><strong>Missing not at random (MNAR):</strong> Whether a value is missing depends on the missing value itself, even after the observed data are taken into account. For example, the most burned-out nurses may be the least likely to answer the burnout items.</li>
+          </ul>
+          <p>In practice, the available data cannot prove whether missingness is MNAR. It is therefore better to reason from the nature of the variables and the data collection process, and to run sensitivity analyses that try other assumptions to see whether the conclusions change.</p>
+          <h2>3. Complete-case analysis and single imputation</h2>
+          <p><strong>Complete-case analysis (listwise deletion)</strong> is the default in many statistical programs. It is easy to use, but if the data are not MCAR the results may be biased. Also, when several variables have missing values, even a small amount of missingness in each can leave far fewer cases, which reduces precision.</p>
+          <p><strong>Single imputation</strong>, such as filling gaps with the mean of the item or with a value predicted from a regression equation, allows the analysis to proceed as if the data were complete. However, filling in values once and then analysing the data as though they had been complete all along does not reflect the uncertainty in the filled-in values, so variances tend to be underestimated and <em>p</em>-values may be too small (Heumann, 2011).</p>
+          <h2>4. Multiple imputation: several completed data sets to reflect uncertainty</h2>
+          <p>Multiple imputation creates several completed data sets, filling each missing position with different plausible values, analyses each data set separately, and combines the results into a single estimate (Heumann, 2011). The variance of the combined estimate includes a component based on how much the results differ across the imputed data sets, which reflects the uncertainty due to imputation (Heumann, 2011).</p>
+          <p>As described by Heumann (2011), the method assumes an ignorable missing-data process, which essentially means a MAR mechanism, plus the requirement that knowing the parameters governing the data tells us nothing about the parameters governing missingness, and vice versa. In addition, if the imputation model does not fit the data structure, for example if observations are correlated over time or space but the model treats units as independent, results based on multiple imputation may also be wrong (Heumann, 2011).</p>
+          <p>Sterne et al. (2009) explain that multiple imputation is useful in clinical and epidemiological research but can be used inappropriately, and they give guidance on when and how to use and report it. Practical recommendations are to include variables that may be related to missingness in the imputation model, including the outcome variable, and to report the number of imputed data sets, the variables used, and the assumed missing-data mechanism.</p>
+          <h2>5. Outliers: find the cause before deciding</h2>
+          <p>Outliers are observations that appear inconsistent with the rest of the data, although statisticians have not agreed on a single formal definition of what counts as an outlier (Rodrigues &amp; Boente, 2011). Wang (2011) warns that outliers are often the most interesting values and may reveal unexpected features of what is being studied, so applying methods that are resistant to outliers without considering how the data arose can be counterproductive or misleading.</p>
+          <p>When an outlier is found, first check whether it is an error, such as a coding mistake, a wrong unit, or a copying error. If it is confirmed to be an error, correct it from the source record, or set it to missing if it cannot be corrected, and record this. If it is a genuine value, it should not be removed simply because it differs from the others. Aguinis et al. (2013) show that different ways of defining, identifying, and handling outliers can change the conclusions of a study, and they offer guidelines intended to make these decisions more consistent and transparent.</p>
+          <h2>6. Outliers that appear only when several variables are considered together</h2>
+          <p>Some observations are not extreme on any single variable, yet when several variables are considered together they depart from the pattern of relationships seen in most of the data (Rodrigues &amp; Boente, 2011). A hypothetical example: a nurse is 30 years old and has 15 years of experience. Each value is within the normal range, but together they are impossible, because the nurse would have started working at age 15.</p>
+          <p>One tool for finding multivariate outliers is the Mahalanobis distance, which measures how far a point lies from the middle of the data cloud while taking into account the variances of the variables and the correlations among them (Rodrigues &amp; Boente, 2011). However, this distance is based on the ordinary mean and covariance matrix, which outliers can themselves distort, especially when several outliers form a cluster. Robust versions of the Mahalanobis distance therefore use estimates of location and scatter that are resistant to outliers (Rodrigues &amp; Boente, 2011). One robust estimator in wide use is the MCD estimator (minimum covariance determinant), which is available in several software packages (Rodrigues &amp; Boente, 2011).</p>
+          <p>Observations flagged as multivariate outliers should be traced back to their cause in the same way as single-variable outliers, and should not be deleted automatically.</p>
+          <h2>Checklist before starting the analysis</h2>
+          <ol>
+          <li>The original file is kept, and cleaning is done on a copy.</li>
+          <li>Out-of-range values, undefined codes, mixed units, duplicates, and internal inconsistencies have been checked.</li>
+          <li>The number and percentage of missing values in each variable, and the number of complete cases, have been counted.</li>
+          <li>Whether the data are likely to be MCAR, MAR, or MNAR has been considered, with reasons.</li>
+          <li>If complete-case analysis is used, the number of excluded cases is reported, and excluded and included cases are compared where possible.</li>
+          <li>If much data are missing or the data are not MCAR, multiple imputation has been considered and its details are reported.</li>
+          <li>Every outlier, including multivariate outliers, has been traced to its cause, and genuine values are not deleted simply because they differ from others.</li>
+          <li>Every change is logged, and the handling of missing data and outliers is reported in the paper.</li>
+          </ol>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Aguinis, H., Gottfredson, R. K., &amp; Joo, H. (2013). Best-practice recommendations for defining, identifying, and handling outliers. <em>Organizational Research Methods, 16</em>(2), 270–301. <a href="https://doi.org/10.1177/1094428112470848">https://doi.org/10.1177/1094428112470848</a></li>
+            <li>Heumann, C. (2011). Multiple imputation. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 892–895). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_402">https://doi.org/10.1007/978-3-642-04898-2_402</a></li>
+            <li>Rodrigues, I. M., &amp; Boente, G. (2011). Multivariate outliers. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 910–912). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_396">https://doi.org/10.1007/978-3-642-04898-2_396</a></li>
+            <li>Rubin, D. B. (1976). Inference and missing data. <em>Biometrika, 63</em>(3), 581–592. <a href="https://doi.org/10.1093/biomet/63.3.581">https://doi.org/10.1093/biomet/63.3.581</a></li>
+            <li>Sterne, J. A. C., White, I. R., Carlin, J. B., Spratt, M., Royston, P., Kenward, M. G., Wood, A. M., &amp; Carpenter, J. R. (2009). Multiple imputation for missing data in epidemiological and clinical research: Potential and pitfalls. <em>BMJ, 338</em>, b2393. <a href="https://doi.org/10.1136/bmj.b2393">https://doi.org/10.1136/bmj.b2393</a></li>
+            <li>Wang, C. (2011). Misuse of statistics. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 821–824). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_366">https://doi.org/10.1007/978-3-642-04898-2_366</a></li>
+            </ol>
+            </div>
+        </div>
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">The guide.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+          <p><a href="/th/articles/missing-data-and-outliers">ภาษาไทย</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid data analysis when you need it. Thai brand: พี่ฝนทำวิจัย.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/articles">Problem fixes</a></li>
+        <li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/terms">Terms</a></li>
+        <li><a href="/th/articles/missing-data-and-outliers">ภาษาไทย</a></li>
+        <li><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="page">Order on Fiverr</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

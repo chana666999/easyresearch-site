@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overlapping Predictors in Regression: Checking VIF Before Dropping Variables</title>
+  <meta name="description" content="When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.">
+  <meta property="og:title" content="Overlapping Predictors in Regression: Checking VIF Before Dropping Variables">
+  <meta property="og:description" content="When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Overlapping Predictors in Regression: Checking VIF Before Dropping Variables">
+  <meta name="twitter:description" content="When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Overlapping Predictors in Regression: Checking VIF Before Dropping Variables", "description": "When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav-menu">Order on Fiverr</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav">Order on Fiverr</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="/articles/overlapping-predictors-vif" aria-current="true" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/overlapping-predictors-vif" hreflang="th" aria-label="TH Thai" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Regression</span>
+          </nav>
+          <h1>Overlapping Predictors in Regression: Checking VIF Before Dropping Variables</h1>
+          <p class="lead">When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.</p>
+          <p class="meta">Category: Regression · About 9 minutes</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/th/articles/overlapping-predictors-vif">อ่านภาษาไทย / Read in Thai</a></p>
+          <h2>A common problem: a predictor is non-significant, so it is removed</h2>
+          <p>A hypothetical example: a nurse studies factors associated with burnout among nurses using multiple regression. The model has five predictors: workload, support from the head nurse, support from colleagues, years of experience, and hours of sleep. When each predictor is analysed on its own, workload is clearly related to the burnout score. When all five are entered together, however, workload is no longer significant. The analyst drops workload and concludes that it is unrelated to burnout.</p>
+          <p>This conclusion may be wrong. Workload may have lost significance not because it is unrelated to the outcome, but because it is strongly related to another predictor in the model, so that the separate contribution of each is hard to isolate. This article explains what this problem is, how to check for it, and what to consider before deciding to remove a variable.</p>
+          <h2>1. What multicollinearity is</h2>
+          <p>Standard regression modeling assumes that no explanatory variable can be expressed exactly as a linear combination of the others; in matrix terms, the explanatory variables must have full rank. Multicollinearity arises when this fails completely, or almost completely, for two or more of those variables (Bahovec, 2011).</p>
+          <p>There are two forms:</p>
+          <ul>
+          <li><strong>Perfect multicollinearity:</strong> An exact linear relationship links two or more explanatory variables. This is uncommon, but it can happen with dummy variables for categorical predictors. If the model has an intercept and a dummy is included for every category of a categorical variable, the problem occurs. The remedy is to use one fewer dummy than the number of categories (Bahovec, 2011). For example, if nurses are grouped into three departments, include two dummies and treat the remaining department as the reference group.</li>
+          <li><strong>Near multicollinearity:</strong> Two or more of the explanatory variables correlate strongly with each other. This form is harder to detect than perfect multicollinearity (Bahovec, 2011).</li>
+          </ul>
+          <h2>2. Consequences: imprecise coefficients that may be non-significant</h2>
+          <p>When predictors are strongly related, the variances of the estimated coefficients increase, and so do their standard errors. Because a <em>t</em> statistic is the coefficient divided by its standard error, the test may be non-significant, which can lead to the mistaken conclusion that the variable should be removed from the model. Large standard errors also make interval estimates of the coefficients wide and imprecise (Bahovec, 2011).</p>
+          <p>Another symptom is instability: a coefficient may change in size or even in sign when another variable is added or removed, or when the data change slightly (O'Brien, 2007). If a coefficient has the opposite sign to what theory predicts, or the opposite sign to the variable's simple association with the outcome, check for this problem before interpreting it. A reversed sign can also arise from suppression, so the conceptual framework should guide how it is interpreted.</p>
+          <p>Importantly, multicollinearity does not necessarily harm the model's overall predictions. The main difficulty is interpreting individual coefficients. Bahovec (2011) notes that when the aim is to forecast the dependent variable, econometricians may set the problem aside, whereas other aims call for a more rigorous approach.</p>
+          <h2>3. Checking with VIF and tolerance</h2>
+          <p>One of the simplest checks is to see how well each predictor can be explained by the other predictors. This is done by regressing that predictor on the remaining predictors and looking at the coefficient of determination (<em>R</em>²) of that regression. Standard statistical software reports this information as the variance inflation factor (abbreviated VIF) and as tolerance, which are reciprocals of each other (Bahovec, 2011).</p>
+          <ul>
+          <li>The VIF for predictor <em>j</em> equals 1 / (1 − <em>R</em>²ⱼ). If the predictor is unrelated to the other predictors, its VIF is 1, and the VIF rises as the relationship becomes stronger.</li>
+          <li>Tolerance equals 1 / VIF, or equivalently 1 − <em>R</em>²ⱼ.</li>
+          </ul>
+          <p>Bahovec (2011) suggests that the problem is serious when <em>R</em>²ⱼ > .80, which corresponds to VIF > 5 or tolerance < .20. Some textbooks use VIF > 10 instead. Whichever cutoff is used, its source should be stated in the report.</p>
+          <p>These cutoffs are rules of thumb, however, not fixed boundaries. O'Brien (2007) cautions against relying on rules of thumb for variance inflation factors. The VIF is only one of the quantities that determine how precisely a coefficient is estimated, so a high VIF does not by itself show that a coefficient is estimated too imprecisely to be useful. The confidence intervals of the coefficients should therefore always be read alongside the VIF values.</p>
+          <p>In addition to VIF, there are indices that describe the model as a whole, such as the condition number and condition indices. These are computed from the eigenvalues of the matrix of explanatory variables and indicate how sensitive the coefficient estimates are to small changes in the data (Bahovec, 2011).</p>
+          <h2>4. Consider other options before dropping a variable</h2>
+          <p>Bahovec (2011) lists several approaches that analysts use for this problem: increasing the sample size, removing variables believed to be responsible, transforming the data (for example, using differences or ratios in time series), ridge regression, and principal component regression. Each has advantages and limitations and suits different aims. For health research, the following order is a useful guide.</p>
+          <ol>
+          <li><strong>Check for coding errors.</strong> Dummies entered for every category, or a variable computed directly from others, such as a total score entered together with the subscale scores that make it up, can produce perfect or near-perfect multicollinearity. This can be fixed by recoding or restructuring the variables.</li>
+          <li><strong>Return to the conceptual framework.</strong> If two predictors measure the same thing, or one is a cause of the other according to theory, keep the one that best matches the research question, or combine them. For example, a single social support score could replace separate scores for support from the head nurse and from colleagues. This decision should be based on theory, not on <em>p</em>-values.</li>
+          <li><strong>Consider centring.</strong> If the model includes squared terms or interaction terms, these constructed variables are strongly related to the original predictors. Subtracting the mean from continuous predictors before forming such terms reduces this part of the relationship, but it does not solve overlap that already exists between the original predictors.</li>
+          <li><strong>Use estimation methods designed for this problem.</strong> Ridge regression accepts a small amount of bias in the coefficients in exchange for lower variance. Principal component regression replaces the predictors with uncorrelated components before regression. Both change how the coefficients of the original variables are interpreted, so they should be used with an understanding of the method and reported clearly.</li>
+          <li><strong>Keep the variable and report cautiously.</strong> If a variable is important on theoretical grounds, keeping it in the model and reporting its VIF, its wide confidence interval, and the limits on interpretation is often better than removing it and concluding that it is unrelated to the outcome.</li>
+          </ol>
+          <p>Dropping a variable also changes the meaning of the other coefficients, because a coefficient in multiple regression describes a predictor's association with the outcome while holding the other variables in the model constant. If a variable that is related to both other predictors and the outcome is removed, the coefficients of the remaining variables may change substantially.</p>
+          <h2>5. A hypothetical example: workload and hours of sleep</h2>
+          <p>A hypothetical example (continuing from the introduction): when analysed on its own, workload is positively related to the burnout score. With all five predictors in the model, the coefficient for workload is smaller and non-significant (<em>p</em> = .18), but the VIF is 6.2 for workload and 5.8 for hours of sleep, both above the cutoff of 5 suggested by Bahovec (2011). The correlation table shows a fairly strong negative association between workload and hours of sleep.</p>
+          <p>In this situation, the analyst should not drop workload immediately. A better description is that this data set cannot clearly separate the contribution of workload from that of hours of sleep. Guided by the conceptual framework, the analyst can then decide whether to keep both variables, use a variable that combines the two aspects, or collect more data from a group in which workload and sleep are less closely linked, and should report the VIF values and the reasons for the decision.</p>
+          <p>For a review of what associations between variables can and cannot show, and why a strong correlation is not evidence of causation, see our article on <a href="https://easyresearch-site.vercel.app/articles/correlation-sem-causation">correlation, SEM, and causal conclusions</a>. For choosing a statistical method that matches the research question and the type of outcome, see our guide to <a href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">choosing the right statistical test</a>.</p>
+          <h2>Checklist before dropping a variable from a regression</h2>
+          <ol>
+          <li>No categorical variable has a dummy for every category, and no variable is computed from other variables in the same model.</li>
+          <li>The correlations among predictors have been examined, and coefficients from separate and joint models have been compared.</li>
+          <li>VIF and tolerance have been checked for every predictor, and the cutoff used is stated with its source.</li>
+          <li>Confidence intervals of the coefficients have been considered, not only the VIF values.</li>
+          <li>The conceptual framework has been reviewed before deciding to keep, combine, or drop a variable.</li>
+          <li>If ridge regression or principal component regression is used, the change in interpretation is explained.</li>
+          <li>VIF values, any variables dropped or combined, and the reasons for these decisions are reported.</li>
+          </ol>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Bahovec, V. (2011). Multicollinearity. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 869–870). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_382">https://doi.org/10.1007/978-3-642-04898-2_382</a></li>
+            <li>O'Brien, R. M. (2007). A caution regarding rules of thumb for variance inflation factors. <em>Quality &amp; Quantity, 41</em>(5), 673–690. <a href="https://doi.org/10.1007/s11135-006-9018-6">https://doi.org/10.1007/s11135-006-9018-6</a></li>
+            </ol>
+            </div>
+        </div>
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">The guide.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+          <p><a href="/th/articles/overlapping-predictors-vif">ภาษาไทย</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid data analysis when you need it. Thai brand: พี่ฝนทำวิจัย.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/articles">Problem fixes</a></li>
+        <li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/terms">Terms</a></li>
+        <li><a href="/th/articles/overlapping-predictors-vif">ภาษาไทย</a></li>
+        <li><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="page">Order on Fiverr</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
