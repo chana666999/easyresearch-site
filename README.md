@@ -77,7 +77,7 @@ The homepage section is both a self-check list and a free service. Readers can u
 2. Right statistical test for the data and design
 3. Results reported correctly, including effect size and confidence interval
 
-English CTA: order on Fiverr. Thai CTA: send the work on LINE `@620wcmax`.
+English CTA: email `chanayus.kumsom@gmail.com` with the subject `Free 3-point check`. Thai CTA: send the work on LINE `@620wcmax`. Paid English hire buttons stay on Fiverr.
 
 ## Contact buttons
 
