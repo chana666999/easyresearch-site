@@ -194,16 +194,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif"/>
   </url>
   <url>
-    <loc>https://easyresearch-site.vercel.app/articles/missing-data-and-outliers</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/missing-data-and-outliers"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers"/>
+    <loc>https://easyresearch-site.vercel.app/articles/outliers-data-screening</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/outliers-data-screening"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/outliers-data-screening"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/outliers-data-screening"/>
   </url>
   <url>
-    <loc>https://easyresearch-site.vercel.app/th/articles/missing-data-and-outliers</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/missing-data-and-outliers"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/missing-data-and-outliers"/>
+    <loc>https://easyresearch-site.vercel.app/th/articles/outliers-data-screening</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/outliers-data-screening"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/outliers-data-screening"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/outliers-data-screening"/>
   </url>
   <url>
     <loc>https://easyresearch-site.vercel.app/articles/mean-median-or-mode</loc>
