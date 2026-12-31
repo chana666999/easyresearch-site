@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outliers and Data Screening: Checking Your Research Data Before Analysis</title>
+  <meta name="description" content="How to screen questionnaire and medical record data before analysis: impossible values, coding errors, contradictory answers, straight-lining, duplicate records, and distributions, plus ways to detect and handle univariate and multivariate outliers, with nursing examples.">
+  <meta property="og:title" content="Outliers and Data Screening: Checking Your Research Data Before Analysis">
+  <meta property="og:description" content="How to screen questionnaire and medical record data before analysis: impossible values, coding errors, contradictory answers, straight-lining, duplicate records, and distributions, plus ways to detect and handle univariate and multivariate outliers, with nursing examples.">
+  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/outliers-data-screening">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Outliers and Data Screening: Checking Your Research Data Before Analysis">
+  <meta name="twitter:description" content="How to screen questionnaire and medical record data before analysis: impossible values, coding errors, contradictory answers, straight-lining, duplicate records, and distributions, plus ways to detect and handle univariate and multivariate outliers, with nursing examples.">
+  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
+  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/outliers-data-screening">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/outliers-data-screening">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/outliers-data-screening">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/outliers-data-screening">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Outliers and Data Screening: Checking Your Research Data Before Analysis", "description": "How to screen questionnaire and medical record data before analysis: impossible values, coding errors, contradictory answers, straight-lining, duplicate records, and distributions, plus ways to detect and handle univariate and multivariate outliers, with nursing examples.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.vercel.app/articles/outliers-data-screening", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav-menu">Order on Fiverr</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <!-- <li><a href="/#newsletter">Newsletter</a></li> -->
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav">Order on Fiverr</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="/articles/outliers-data-screening" aria-current="true" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/outliers-data-screening" hreflang="th" aria-label="TH Thai" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Data preparation</span>
+          </nav>
+          <h1>Outliers and Data Screening: Checking Your Research Data Before Analysis</h1>
+          <p class="lead">How to screen questionnaire and medical record data before analysis: impossible values, coding errors, contradictory answers, straight-lining, duplicate records, and distributions, plus ways to detect and handle univariate and multivariate outliers, with nursing examples.</p>
+          <p class="meta">Category: Data preparation · About 9 minutes</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/th/articles/outliers-data-screening">อ่านภาษาไทย / Read in Thai</a></p>
+          <h2>A common problem: deleting unusual-looking values straight away</h2>
+          <p>A hypothetical example: after coding a set of questionnaires from nurses, a nursing student notices that some records show far more working hours per week than the rest. The student deletes those records without consulting the original questionnaires and does not check anything else in the file.</p>
+          <p>Deleting values in haste can remove genuine and important information, while skipping other checks can allow coding errors or duplicate records to enter the analysis. This article describes how to carry out data screening and how to deal with outliers once you have the data file. If you are still designing your data collection, see our article on <a href="https://easyresearch-site.vercel.app/articles/plan-before-data-collection">planning before data collection</a>.</p>
+          <h2>1. Check data quality before choosing an analysis</h2>
+          <p>A complete statistical project involves data collection, preprocessing, exploration, analysis and modelling, and reporting. These steps are not strictly linear, and much of the effort in a project should go into data quality (Wang, 2011). Data collected outside controlled settings may be corrupted, distorted, poorly defined, or full of missing values, and sophisticated models do not make up for poor data (Wang, 2011).</p>
+          <p>Before checking anything, save the original file unchanged and clean a copy. Keep a codebook at hand that gives the meaning, unit and allowed range of every variable, and log each change: which value was altered, what it was before and after, and why.</p>
+          <h3>Impossible or out-of-range values</h3>
+          <p>Look at the minimum and maximum of quantitative variables and at frequency tables for categorical ones, then compare these with the ranges in your codebook. A hypothetical example: an age of 250 years is impossible, and a value of 7 falls outside a five-point Likert item. Distinguish impossible values from rare but genuine ones, such as a patient who stayed in hospital longer than usual because of complications. Flag rare values for review using the outlier steps below.</p>
+          <h3>Data-entry and coding errors</h3>
+          <p>A typing error can still produce a value within the allowed range, for example when two digits are swapped, so range checks alone will miss it. To catch such errors, compare a random subset of questionnaires or medical records with the file, or have two people enter the data separately and compare the results. Also check that everyone used the same codes and units, particularly when combining data from several wards. A hypothetical example: some records use the code 9 to mean "no answer", but the software reads it as an actual response, or some weights are recorded in pounds while the others are in kilograms. Check too that reverse-scored items have been recoded according to the instrument manual before calculating total scores.</p>
+          <h3>Inconsistent or contradictory answers</h3>
+          <p>Two values may each look normal on their own but contradict each other. Write logical rules and search for rows that break them. For instance, years of experience should be less than age, a discharge date should not precede the admission date, and a nurse who says they never work night shifts should not report working several night shifts a week. If the same patients were followed over time, check that details that should not change, such as date of birth, agree across visits. When you find a contradiction, return to the source record rather than guessing which value is correct.</p>
+          <h3>Straight-lining</h3>
+          <p>Straight-lining means choosing the same response again and again across a series of questions, for example selecting the middle option or "strongly agree" for every item. You can look for it by counting runs of identical consecutive answers or by checking how much each person's answers vary within a scale. If a scale contains both positively and negatively worded statements, agreeing with both kinds is another reason to look more closely. Completion time can provide additional evidence if it was recorded.</p>
+          <p>Some respondents, however, may genuinely hold the same view on every item, so treat such patterns only as a signal and weigh them alongside other evidence. Decide in advance which patterns you will regard as suspicious and what you will do about them.</p>
+          <h3>Duplicate records</h3>
+          <p>Search for repeated participant identifiers and for rows that are identical or nearly identical. A hypothetical example: a nurse submits an online questionnaire twice, or a data-entry clerk accidentally imports the same file again. On the other hand, a longitudinal study will show the same patient identifier in several rows, and this is not duplication; two different patients may also share an age or other details. Confirm against the source before deleting or merging rows, and record which row you kept and why.</p>
+          <h3>Checking distributions</h3>
+          <p>Once confirmed errors have been corrected, draw histograms and boxplots for quantitative variables and look at how many participants fall into each category of categorical variables. Watch for skewness, distributions with more than one peak, scores piled up at the highest or lowest possible value of an instrument, and categories with very few participants. Examine distributions separately for the groups you plan to compare, because the overall distribution may differ from those within groups. If the data do not suit your planned method, revisit our guide to <a href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">choosing the right statistical test</a>. For choosing a summary statistic that suits the shape of the distribution, see <a href="/articles/mean-median-or-mode">Mean, Median, or Mode?</a>.</p>
+          <p>Besides the checks above, you also need to examine and deal with missing data before running your main analysis; our article on <a href="https://easyresearch-site.vercel.app/articles/missing-data-thesis">missing data in a thesis</a> explains how.</p>
+          <h2>2. Outliers: find the cause before deciding</h2>
+          <p>Outliers are observations that appear inconsistent with the rest of the data, although statisticians have not agreed on a single formal definition of what counts as an outlier (Rodrigues &amp; Boente, 2011). Wang (2011) warns that outliers are often the most interesting values and may reveal unexpected features of what is being studied, so applying methods that are resistant to outliers without considering how the data arose can be counterproductive or misleading.</p>
+          <p>As well as inspecting graphs, you can use a numerical rule to help identify outliers. Leys et al. (2013) recommend the median absolute deviation (MAD) instead of measuring distance from the mean in multiples of the standard deviation, because outliers themselves change both the mean and the standard deviation. The MAD is the median of the absolute differences between each observation and the sample median. Whichever rule you use, it serves to select values for investigation; it is not an instruction to delete them.</p>
+          <p>When an outlier is found, first check whether it is an error, such as a coding mistake, a wrong unit, or a copying error. If it is confirmed to be an error, correct it from the source record, or set it to missing if it cannot be corrected, and record this. If it is a genuine value, it should not be removed simply because it differs from the others. Retain it in the main analysis, then run a sensitivity analysis comparing the results with and without that outlier. Aguinis et al. (2013) show that different ways of defining, identifying, and handling outliers can change the conclusions of a study, and they offer guidelines intended to make these decisions more consistent and transparent.</p>
+          <p>In your report, state which rule you used to identify outliers, how many you found, what the investigation revealed, what you decided and why, and whether the comparison of the two analyses changed the results.</p>
+          <h2>3. Outliers that appear only when several variables are considered together</h2>
+          <p>Some observations are not extreme on any single variable, yet when several variables are considered together they depart from the pattern of relationships seen in most of the data (Rodrigues &amp; Boente, 2011). A hypothetical example: a nurse is 30 years old and has 15 years of experience. Each value is within the normal range, but together they are impossible, because the nurse would have started working at age 15.</p>
+          <p>One tool for finding multivariate outliers is the Mahalanobis distance, which measures how far a point lies from the middle of the data cloud while taking into account the variances of the variables and the correlations among them (Rodrigues &amp; Boente, 2011). However, this distance is based on the ordinary mean and covariance matrix, which outliers can themselves distort, especially when several outliers form a cluster. Robust versions of the Mahalanobis distance therefore use estimates of location and scatter that are resistant to outliers (Rodrigues &amp; Boente, 2011). One robust estimator in wide use is the MCD estimator (minimum covariance determinant), which is available in several software packages (Rodrigues &amp; Boente, 2011).</p>
+          <p>Observations flagged as multivariate outliers should be traced back to their cause in the same way as single-variable outliers, and should not be deleted automatically.</p>
+          <h2>Checklist before starting the analysis</h2>
+          <ol>
+          <li>The original file is kept, and cleaning is done on a copy.</li>
+          <li>Impossible and out-of-range values have been checked against the codebook.</li>
+          <li>Data entry, codes, units and reverse scoring have been checked against the source records.</li>
+          <li>Contradictory answers, straight-lining and duplicate records have been checked.</li>
+          <li>Distributions have been examined, and missing data have been checked and handled.</li>
+          <li>Every outlier, including multivariate outliers, has been traced to its cause, and genuine values are not deleted simply because they differ from others.</li>
+          <li>For genuine outliers kept in the main analysis, results with and without those values have been compared.</li>
+          <li>Every change is logged, and the criteria, decisions, and number of records deleted or corrected are reported in the paper.</li>
+          </ol>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Aguinis, H., Gottfredson, R. K., &amp; Joo, H. (2013). Best-practice recommendations for defining, identifying, and handling outliers. <em>Organizational Research Methods, 16</em>(2), 270–301. <a href="https://doi.org/10.1177/1094428112470848">https://doi.org/10.1177/1094428112470848</a></li>
+            <li>Leys, C., Ley, C., Klein, O., Bernard, P., &amp; Licata, L. (2013). Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. <em>Journal of Experimental Social Psychology, 49</em>(4), 764–766. <a href="https://doi.org/10.1016/j.jesp.2013.03.013">https://doi.org/10.1016/j.jesp.2013.03.013</a></li>
+            <li>Rodrigues, I. M., &amp; Boente, G. (2011). Multivariate outliers. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 910–912). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_396">https://doi.org/10.1007/978-3-642-04898-2_396</a></li>
+            <li>Wang, C. (2011). Misuse of statistics. In M. Lovric (Ed.), <em>International encyclopedia of statistical science</em> (pp. 821–824). Springer. <a href="https://doi.org/10.1007/978-3-642-04898-2_366">https://doi.org/10.1007/978-3-642-04898-2_366</a></li>
+            </ol>
+            </div>
+        </div>
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">The guide.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+          <p><a href="/th/articles/outliers-data-screening">ภาษาไทย</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid data analysis when you need it. Thai brand: พี่ฝนทำวิจัย.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/articles">Problem fixes</a></li>
+        <li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/terms">Terms</a></li>
+        <li><a href="/th/articles/outliers-data-screening">ภาษาไทย</a></li>
+        <li><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="page">Order on Fiverr</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

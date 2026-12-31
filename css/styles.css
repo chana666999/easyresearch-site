@@ -887,6 +887,14 @@ html[lang="th"] .card .kicker {
   margin-top: 0;
 }
 
+.article-body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1.3em 0 0.4em;
+}
+
 .article-body p,
 .article-body li {
   color: var(--ink-soft);
