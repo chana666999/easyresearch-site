@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่</title>
-  <meta name="description" content="ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน SPSS และ jamovi">
+  <meta name="description" content="ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน jamovi และ R">
   <meta property="og:title" content="ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่">
-  <meta property="og:description" content="ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน SPSS และ jamovi">
+  <meta property="og:description" content="ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน jamovi และ R">
   <meta property="og:url" content="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="th_TH">
@@ -16,13 +16,13 @@
   <meta property="og:site_name" content="Easy Research">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่">
-  <meta name="twitter:description" content="ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน SPSS และ jamovi">
+  <meta name="twitter:description" content="ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน jamovi และ R">
   <meta name="twitter:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
   <link rel="canonical" href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests">
   <link rel="alternate" hreflang="en" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
   <link rel="alternate" hreflang="th" href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests">
   <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่", "description": "ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน SPSS และ jamovi", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests", "image": "https://easyresearch-site.chanayus-kumsom.workers.dev/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.chanayus-kumsom.workers.dev/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่", "description": "ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน jamovi และ R", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests", "image": "https://easyresearch-site.chanayus-kumsom.workers.dev/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.chanayus-kumsom.workers.dev/"}}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -76,7 +76,7 @@
           <h1>ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่</h1>
           <p class="lead">ตรวจส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ แล้วอ่านผลการทดสอบคู่กับกราฟ</p>
           <p class="article-help"><a class="btn btn-line" href="/th#check">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></p>
-          <p class="meta">หมวด: สถิติ / SPSS / R · อ่านประมาณ 9 นาที</p>
+          <p class="meta">หมวด: สถิติ / jamovi / R · อ่านประมาณ 9 นาที</p>
           <p class="meta">ผู้เขียน: Chanayus Kumsom · อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล</p>
         </div>
       </header>
@@ -100,10 +100,10 @@
           <h2>3. Shapiro–Wilk และ Kolmogorov–Smirnov</h2>
           <p>Shapiro และ Wilk (1965) เสนอการทดสอบสำหรับกลุ่มตัวอย่างครบทุกค่า สถิติคือกำลังสองของผลรวมเชิงเส้นของค่าที่เรียงแล้ว หารด้วยผลบวกกำลังสองรอบค่าเฉลี่ย การเลื่อนหรือปรับสเกลไม่เปลี่ยนอัตราส่วน จึงถามว่ามาจากการแจกแจงแบบปกติหรือไม่</p>
           <p>ทั้งสองการทดสอบเทียบกับการแจกแจงแบบปกติที่มีค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานเท่ากัน สมมติฐานหลักคือการแจกแจงแบบปกติ (Ghasemi &amp; Zahediasl, 2012) กลุ่มเล็กมัก “ผ่าน” เพราะอำนาจต่ำ กลุ่มใหญ่ ความเบี่ยงเบนเล็กน้อยอาจมีนัยสำคัญ ทั้งที่อาจไม่กระทบการทดสอบพาราเมตริก (Ghasemi &amp; Zahediasl, 2012)</p>
-          <p>Ghasemi และ Zahediasl (2012) รายงานว่า Kolmogorov–Smirnov มีอำนาจต่ำ จึงไม่ควรใช้พิจารณาอย่างจริงจัง และไม่แนะนำเมื่อประมาณค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานจากข้อมูลชุดเดียวกัน ส่วน Shapiro–Wilk มีอำนาจดีกว่า รวมทั้งหลังปรับ Lilliefors และผู้เขียนแนะนำให้ใช้ SPSS Explore ให้ทั้งสองการทดสอบ และอ้างคู่มือที่ผู้เขียนอ้างถึงว่าแนะนำเฉพาะเมื่อ <em>n</em> ต่ำกว่า 50</p>
+          <p>Ghasemi และ Zahediasl (2012) รายงานว่า Kolmogorov–Smirnov มีอำนาจต่ำ จึงไม่ควรใช้พิจารณาอย่างจริงจัง และไม่แนะนำเมื่อประมาณค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานจากข้อมูลชุดเดียวกัน ส่วน Shapiro–Wilk มีอำนาจดีกว่า รวมทั้งหลังปรับ Lilliefors และผู้เขียนแนะนำให้ใช้ ผู้เขียนระบุว่า SPSS Explore ให้ทั้งสองการทดสอบ และอ้างคู่มือที่ผู้เขียนอ้างถึงว่าซอฟต์แวร์แนะนำเฉพาะเมื่อ <em>n</em> ต่ำกว่า 50</p>
           <p>Mishra และคณะ (2019) แบ่งต่างออกไป Shapiro–Wilk เหมาะกว่าเมื่อต่ำกว่า 50 แต่ใช้เมื่อใหญ่กว่านั้นได้ และใช้ Kolmogorov–Smirnov เมื่อ <em>n</em> อย่างน้อย 50 ในตัวอย่าง 15 ราย ผู้เขียนใช้ Shapiro–Wilk ให้รายงานการทดสอบและเหตุผล และอ่านค่า <em>p</em> คู่กราฟ เมื่อแหล่งต่างกัน Shapiro–Wilk ยังใช้กับกลุ่มที่ใหญ่กว่าได้ และ Ghasemi และ Zahediasl (2012) เห็นว่ามีอำนาจดีกว่า Kolmogorov–Smirnov</p>
           <h2>4. ความเบ้และความโด่ง</h2>
-          <p>ความเบ้คือความไม่สมมาตร ความโด่งคือความแหลม SPSS รายงานความโด่งส่วนเกิน คือความโด่งแบบดั้งเดิม (ค่าที่ยังไม่ลบ 3) ลบ 3 จึงเป็น 0 เมื่อข้อมูลมีการแจกแจงแบบปกติ (Kim, 2013; Mishra et al., 2019) ค่า z คือความเบ้หรือความโด่งส่วนเกินหารความคลาดเคลื่อนมาตรฐาน (Ghasemi &amp; Zahediasl, 2012; Kim, 2013)</p>
+          <p>ความเบ้คือความไม่สมมาตร ความโด่งคือความแหลม SPSS และ jamovi รายงานความโด่งส่วนเกิน คือความโด่งแบบดั้งเดิม (ค่าที่ยังไม่ลบ 3) ลบ 3 จึงเป็น 0 เมื่อข้อมูลมีการแจกแจงแบบปกติ (Kim, 2013; Mishra et al., 2019) ค่า z คือความเบ้หรือความโด่งส่วนเกินหารความคลาดเคลื่อนมาตรฐาน (Ghasemi &amp; Zahediasl, 2012; Kim, 2013)</p>
           <p>Kim (2013): เมื่อ <em>n</em> &lt; 50 ปฏิเสธหากค่าสัมบูรณ์ของ z เกิน 1.96 เมื่อ 50 &lt; <em>n</em> &lt; 300 ใช้ค่าสัมบูรณ์ของ z เกิน 3.29 เมื่อ <em>n</em> &gt; 300 ไม่ใช้ z และใช้ฮิสโทแกรมพร้อมความเบ้สัมบูรณ์เกิน 2 หรือค่าสัมบูรณ์ของความโด่งแบบดั้งเดิม (ค่าที่ยังไม่ลบ 3) เกิน 7 ตาม West, Finch และ Curran (อ้างถึงใน Kim, 2013) เป็นแนวทาง ช่วงกลาง 50 &lt; <em>n</em> &lt; 300 อยู่บนขอบเมื่อขนาดตัวอย่างเป็น 50 หรือ 300</p>
           <p>Ghasemi และ Zahediasl (2012): z สัมบูรณ์เกิน 1.96, 2.58 และ 3.29 คือ <em>p</em> &lt; .05, .01 และ .001 กลุ่มเล็กใช้ 1.96 เมื่อ <em>n</em> ตั้งแต่ 200 ใช้ 2.58 กลุ่มใหญ่มากไม่ควรใช้การทดสอบนี้ Mishra และคณะ (2019): เมื่อ <em>n</em> &gt; 300 ความเบ้สัมบูรณ์ไม่เกิน 2 หรือความโด่งส่วนเกินไม่เกิน 4 อาจใช้เป็นเกณฑ์ว่าข้อมูลใกล้เคียงการแจกแจงแบบปกติในระดับที่ยอมรับได้ Mishra เชื่อมสองเกณฑ์ด้วยคำว่า “หรือ” แต่ Kim (2013) ซึ่ง Mishra อ้างถึง ถือว่าเบี่ยงเบนเมื่อค่าใดค่าหนึ่งเกินเกณฑ์ เราจึงถือว่าใกล้เคียงปกติเมื่อทั้งความเบ้และความโด่งส่วนเกินอยู่ในเกณฑ์ทั้งคู่ ความโด่งส่วนเกิน 4 คือความโด่งแบบดั้งเดิม (ค่าที่ยังไม่ลบ 3) 7 ให้ระบุแหล่งและช่วงขนาดตัวอย่าง</p>
           <h2>5. ทฤษฎีบทขีดจำกัดกลางไม่ได้ทำให้ปัญหาของกลุ่มตัวอย่างเล็กหายไป</h2>
@@ -112,9 +112,36 @@
           <h2>6. หากเบี่ยงเบนมาก คงคำถามเดิม</h2>
           <p>Kim (2013): t-test แบบความแปรปรวนเท่ากัน และ ANOVA ที่กลุ่มสมดุล มักถูกเรียกว่าทนต่อความเบี่ยงเบนปานกลาง แต่ไม่ใช่เหตุให้ข้ามการตรวจ หากเบี่ยงเบนมาก ให้แปลงค่า เช่น ลอการิทึม หรือใช้วิธีไร้พารามิเตอร์</p>
           <p>Lumley และคณะ (2002) วิจารณ์แนวปฏิบัติที่ลองแปลงข้อมูลหลายแบบไปเรื่อย ๆ จนกว่าการทดสอบการแจกแจงจะไม่ปฏิเสธความปกติ การแปลงค่าเปลี่ยนสิ่งที่เปรียบเทียบ ค่าเฉลี่ยลอการิทึมไม่ใช่ค่าเฉลี่ยค่าใช้จ่าย สถิติอันดับตอบคนละคำถาม และช่วงอาจตีความยาก บูตสแตรปให้ช่วงหรือค่า <em>p</em> ได้ โดยไม่พึ่งเฉพาะการแจกแจง t อย่าเปลี่ยนวิธีเพียงเพื่อได้ <em>p</em> &lt; .05 ให้เขียนการตรวจและทางเลือกก่อน</p>
-          <h2>7. SPSS และ jamovi</h2>
-          <p><strong>SPSS.</strong> Analyze → Descriptive Statistics → Explore → Plots → Normality plots with tests (Ghasemi &amp; Zahediasl, 2012; Mishra et al., 2019) ใส่ตัวแปรผลใน Dependent List และตัวแปรกลุ่มใน Factor List ขอฮิสโทแกรมและ Q–Q หากตรวจส่วนเหลือ ให้บันทึกแล้วรัน Explore กับส่วนเหลือ Kim (2013) ใช้ Explore สำหรับความเบ้ ความโด่ง และความคลาดเคลื่อนมาตรฐาน</p>
-          <p><strong>jamovi.</strong> Analyses → Exploration → Descriptives ย้ายตัวแปรผลไป Variables และตัวแปรกลุ่มไป Split by ใน Plots เลือก Box plot, Violin และ Q–Q (<a href="https://docs.jamovi.org/analyses/jg_11_descriptive-analyses.html">jamovi, n.d.</a>) จากนั้นใช้การตรวจของการวิเคราะห์ที่วางแผนไว้ Shapiro–Wilk และ Q–Q สำหรับ t-test อิสระ (<a href="https://docs.jamovi.org/jmv/jmv_ttestIS.html">jamovi, n.d.</a>) Shapiro–Wilk สำหรับ paired t-test ซึ่งสมมติผลต่างของคู่มีการแจกแจงแบบปกติ (<a href="https://docs.jamovi.org/jmv/jmv_ttestPS.html">jamovi, n.d.</a>) และ Shapiro–Wilk กับ Q–Q ของส่วนเหลือสำหรับ ANOVA (<a href="https://docs.jamovi.org/jmv/jmv_ANOVA.html">jamovi, n.d.</a>) และการถดถอย (<a href="https://docs.jamovi.org/jmv/jmv_linReg.html">jamovi, n.d.</a>)</p>
+          <h2>7. jamovi และ R</h2>
+          <p><strong>R.</strong> ใช้ R พื้นฐานได้ เริ่มจากดูกราฟ แล้วจึงรัน Shapiro–Wilk และอ่านค่า <em>p</em> คู่กับกราฟ ไม่ใช้ค่า <em>p</em> เพียงอย่างเดียว ในโค้ด <code>d</code> คือชุดข้อมูล <code>score</code> คือตัวแปรผล และ <code>group</code> คือตัวแปรกลุ่ม สำหรับ paired t-test ตัวแปร <code>before</code> และ <code>after</code> คือค่าที่วัดเป็นคู่ ส่วน <code>predictor</code> ในการถดถอยแทนตัวแปรทำนายของโมเดล</p>
+          <pre><code># Each group separately (independent t-test): plots first
+for (g in unique(d$group)) {
+  x &lt;- d$score[d$group == g &amp; !is.na(d$score)]
+  hist(x, main = paste("Histogram:", g), xlab = "score")
+  qqnorm(x, main = paste("Q-Q plot:", g))
+  qqline(x)
+}
+# Shapiro-Wilk for each group, read together with the plots
+tapply(d$score, d$group, shapiro.test)
+
+# Pair differences (paired t-test)
+diff &lt;- d$after - d$before
+qqnorm(diff)
+qqline(diff)
+shapiro.test(diff)
+
+# Residuals of a one-way ANOVA
+fit_aov &lt;- aov(score ~ group, data = d)
+qqnorm(residuals(fit_aov))
+qqline(residuals(fit_aov))
+shapiro.test(residuals(fit_aov))
+
+# Residuals of linear regression
+fit_lm &lt;- lm(score ~ predictor, data = d)
+qqnorm(residuals(fit_lm))
+qqline(residuals(fit_lm))
+shapiro.test(residuals(fit_lm))</code></pre>
+          <p><strong>jamovi.</strong> Analyses → Exploration → Descriptives ย้ายตัวแปรผลไป Variables และตัวแปรกลุ่มไป Split by ใน Statistics เลือก Skewness และ Kurtosis และเลือก Shapiro-Wilk ใต้ Normality ใน Plots เลือก Histogram และ Q-Q และจะเลือก Box plot กับ Violin ด้วยก็ได้ (<a href="https://docs.jamovi.org/analyses/jg_11_descriptive-analyses.html">jamovi, n.d.</a>) จากนั้นใช้ Assumption Checks ของการวิเคราะห์ที่วางแผนไว้ ได้แก่ Analyses → T-Tests → Independent Samples T-Test หรือ Paired Samples T-Test, Analyses → ANOVA → One-Way ANOVA หรือ ANOVA หรือ Analyses → Regression → Linear Regression เลือก Normality test และเลือก Q-Q plot (ใน Linear Regression ใช้ชื่อ Q-Q plot of residuals) (<a href="https://docs.jamovi.org/jmv/jmv_ttestIS.html">jamovi, n.d.</a>; <a href="https://docs.jamovi.org/jmv/jmv_ttestPS.html">jamovi, n.d.</a>; <a href="https://docs.jamovi.org/jmv/jmv_ANOVA.html">jamovi, n.d.</a>; <a href="https://docs.jamovi.org/jmv/jmv_linReg.html">jamovi, n.d.</a>) ใน Independent Samples T-Test และ ANOVA ตัวเลือก Normality test ทำ Shapiro–Wilk ครั้งเดียวกับส่วนเหลือที่รวมทุกกลุ่ม ดังนั้นสำหรับ t-test อิสระ ให้ตรวจแต่ละกลุ่มใน Descriptives ด้วย ส่วน Paired Samples T-Test ใช้ผลต่างของคู่ ซึ่งการทดสอบนี้สมมติว่ามีการแจกแจงแบบปกติ และ Linear Regression ใช้ส่วนเหลือ อ่านผลแต่ละการทดสอบคู่กับกราฟ</p>
           <h2>8. บทที่ 4</h2>
           <ol>
           <li>สิ่งที่ตรวจ: แต่ละกลุ่ม ผลต่างของคู่ หรือส่วนเหลือ</li>
