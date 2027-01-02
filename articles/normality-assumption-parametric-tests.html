@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Do You Need a Normality Test Before a t-test, ANOVA, or Regression?</title>
-  <meta name="description" content="What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with SPSS and jamovi steps.">
+  <meta name="description" content="What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with jamovi and R steps.">
   <meta property="og:title" content="Do You Need a Normality Test Before a t-test, ANOVA, or Regression?">
-  <meta property="og:description" content="What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with SPSS and jamovi steps.">
+  <meta property="og:description" content="What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with jamovi and R steps.">
   <meta property="og:url" content="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
@@ -16,13 +16,13 @@
   <meta property="og:site_name" content="Easy Research">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Do You Need a Normality Test Before a t-test, ANOVA, or Regression?">
-  <meta name="twitter:description" content="What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with SPSS and jamovi steps.">
+  <meta name="twitter:description" content="What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with jamovi and R steps.">
   <meta name="twitter:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
   <link rel="canonical" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
   <link rel="alternate" hreflang="en" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
   <link rel="alternate" hreflang="th" href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests">
   <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Do You Need a Normality Test Before a t-test, ANOVA, or Regression?", "description": "What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with SPSS and jamovi steps.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests", "image": "https://easyresearch-site.chanayus-kumsom.workers.dev/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "Nursing lecturer at a public university and PhD student in research and measurement"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.chanayus-kumsom.workers.dev/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Do You Need a Normality Test Before a t-test, ANOVA, or Regression?", "description": "What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with jamovi and R steps.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests", "image": "https://easyresearch-site.chanayus-kumsom.workers.dev/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "Nursing lecturer at a public university and PhD student in research and measurement"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.chanayus-kumsom.workers.dev/"}}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -75,7 +75,7 @@
           <h1>Do You Need a Normality Test Before a t-test, ANOVA, or Regression?</h1>
           <p class="lead">Check the residuals and each group, not the pooled raw scores, then read the test together with the plots.</p>
           <p class="article-help"><a class="btn btn-primary" href="/#check">Get help / Free 3-point check</a></p>
-          <p class="meta">Category: Statistics / SPSS / R · About 9 minutes</p>
+          <p class="meta">Category: Statistics / jamovi / R · About 9 minutes</p>
           <p class="meta">Author: Chanayus Kumsom · Nursing lecturer at a public university and PhD student in research and measurement</p>
         </div>
       </header>
@@ -99,10 +99,10 @@
           <h2>3. Shapiro–Wilk and Kolmogorov–Smirnov</h2>
           <p>Shapiro and Wilk (1965) introduced a normality test for a complete sample. The statistic divides the square of a linear combination of the ordered observations by the sum of squares about the mean. Shifting or rescaling does not change the ratio, so the test asks whether the sample comes from some normal distribution.</p>
           <p>Both tests compare the sample with a normal distribution of the same mean and standard deviation. The null hypothesis is normality (Ghasemi &amp; Zahediasl, 2012). Small samples often “pass” because power is low. In large samples a small departure can be significant even when it would not affect a parametric test (Ghasemi &amp; Zahediasl, 2012).</p>
-          <p>Ghasemi and Zahediasl (2012) report that Kolmogorov–Smirnov has low power, should not be seriously considered, and is not recommended when the mean and standard deviation are estimated from the same data. Shapiro–Wilk is more powerful, including after the Lilliefors correction, and they recommend it. SPSS Explore gives both tests. Citing a guidebook, they note that the software recommends them only below <em>n</em> = 50.</p>
+          <p>Ghasemi and Zahediasl (2012) report that Kolmogorov–Smirnov has low power, should not be seriously considered, and is not recommended when the mean and standard deviation are estimated from the same data. Shapiro–Wilk is more powerful, including after the Lilliefors correction, and they recommend it. They note that SPSS Explore gives both tests and, citing a guidebook, that the software recommends them only below <em>n</em> = 50.</p>
           <p>Mishra et al. (2019) split the advice differently: Shapiro–Wilk is more appropriate below 50, though usable above that, and Kolmogorov–Smirnov is used when <em>n</em> is at least 50. In their 15-case example they follow Shapiro–Wilk. Report the test and reason, and read the <em>p</em>-value with the plots. Where the sources differ, Shapiro–Wilk remains usable for larger samples, and Ghasemi and Zahediasl (2012) judge it more powerful than Kolmogorov–Smirnov.</p>
           <h2>4. Skewness and kurtosis, with the cutoff tied to the source</h2>
-          <p>Skewness is asymmetry. Kurtosis is peakedness. SPSS reports excess kurtosis, ordinary kurtosis minus 3, so a normal distribution has excess kurtosis 0 (Kim, 2013; Mishra et al., 2019). A z-score divides skewness or excess kurtosis by its standard error (Ghasemi &amp; Zahediasl, 2012; Kim, 2013).</p>
+          <p>Skewness is asymmetry. Kurtosis is peakedness. SPSS and jamovi both report excess kurtosis, ordinary kurtosis minus 3, so a normal distribution has excess kurtosis 0 (Kim, 2013; Mishra et al., 2019). A z-score divides skewness or excess kurtosis by its standard error (Ghasemi &amp; Zahediasl, 2012; Kim, 2013).</p>
           <p>Kim (2013) suggests that for <em>n</em> &lt; 50, reject normality if absolute z exceeds 1.96; for 50 &lt; <em>n</em> &lt; 300, use absolute z over 3.29; for <em>n</em> &gt; 300, ignore z and use the histogram with absolute skewness above 2 or absolute kurtosis (proper) above 7, following West, Finch, and Curran (as cited in Kim, 2013). These are rules of thumb. The middle band is 50 &lt; <em>n</em> &lt; 300, so 50 and 300 sit on the boundary.</p>
           <p>Ghasemi and Zahediasl (2012) note that absolute z above 1.96, 2.58, and 3.29 matches <em>p</em> &lt; .05, .01, and .001. Use 1.96 in small samples, 2.58 when <em>n</em> is 200 or more, and do not use these tests in very large samples. Mishra et al. (2019) add that for <em>n</em> &gt; 300, absolute skewness ≤ 2 or absolute excess kurtosis ≤ 4 may indicate that the data are reasonably close to normal. Mishra joins the two limits with “or”, but Kim (2013), whom Mishra cites, flags a departure when either value is too large, so we treat data as near-normal only when both values are within their limits. Excess kurtosis 4 matches proper kurtosis 7. Name the source and the sample-size band.</p>
           <h2>5. The central limit theorem does not erase a small-sample problem</h2>
@@ -111,9 +111,36 @@
           <h2>6. If the departure is substantial, keep the same research question</h2>
           <p>Kim (2013) notes that the equal-variance t-test and balanced ANOVA are often called robust to a moderate departure, and that this is not a reason to skip the check. If the departure is substantial, Kim’s options are a transformation, such as a logarithm, or a nonparametric method.</p>
           <p>Lumley et al. (2002) criticize the practice of trying different transformations until a distributional test no longer rejects normality. A transformation changes the comparison: mean log cost is not mean cost. Rank tests answer a different question, and their intervals can be hard to interpret. The bootstrap can give an interval or a <em>p</em>-value for a mean difference without relying only on the t distribution. Do not switch methods only to obtain <em>p</em> &lt; .05. Write the planned check and any alternative first.</p>
-          <h2>7. Steps in SPSS and jamovi</h2>
-          <p><strong>SPSS.</strong> Analyze → Descriptive Statistics → Explore → Plots → Normality plots with tests (Ghasemi &amp; Zahediasl, 2012; Mishra et al., 2019). Put the outcome in the dependent list and the group variable in Factor List. Request histograms and Q–Q plots. For residuals, save them and run Explore on the residuals. Kim (2013) uses Explore for skewness, kurtosis, and standard errors.</p>
-          <p><strong>jamovi.</strong> Analyses → Exploration → Descriptives. Move the outcome to Variables and, for groups, the grouping variable to Split by. Under Plots, tick Box plot, Violin, and Q–Q (<a href="https://docs.jamovi.org/analyses/jg_11_descriptive-analyses.html">jamovi, n.d.</a>). Then use the assumption checks of the planned analysis: Shapiro–Wilk and Q–Q plots for the independent t-test (<a href="https://docs.jamovi.org/jmv/jmv_ttestIS.html">jamovi, n.d.</a>); Shapiro–Wilk for the paired t-test, which assumes normal pair differences (<a href="https://docs.jamovi.org/jmv/jmv_ttestPS.html">jamovi, n.d.</a>); Shapiro–Wilk and a residual Q–Q plot for ANOVA (<a href="https://docs.jamovi.org/jmv/jmv_ANOVA.html">jamovi, n.d.</a>) and linear regression (<a href="https://docs.jamovi.org/jmv/jmv_linReg.html">jamovi, n.d.</a>).</p>
+          <h2>7. Steps in jamovi and R</h2>
+          <p><strong>R.</strong> Base R is enough. Draw the plots first, then run Shapiro–Wilk and read its <em>p</em>-value together with the plots, not on its own. In the code, <code>d</code> is the data frame, <code>score</code> is the outcome, and <code>group</code> is the grouping variable. For a paired t-test, <code>before</code> and <code>after</code> are the two paired measurements. For regression, <code>predictor</code> stands for the model's predictors.</p>
+          <pre><code># Each group separately (independent t-test): plots first
+for (g in unique(d$group)) {
+  x &lt;- d$score[d$group == g &amp; !is.na(d$score)]
+  hist(x, main = paste("Histogram:", g), xlab = "score")
+  qqnorm(x, main = paste("Q-Q plot:", g))
+  qqline(x)
+}
+# Shapiro-Wilk for each group, read together with the plots
+tapply(d$score, d$group, shapiro.test)
+
+# Pair differences (paired t-test)
+diff &lt;- d$after - d$before
+qqnorm(diff)
+qqline(diff)
+shapiro.test(diff)
+
+# Residuals of a one-way ANOVA
+fit_aov &lt;- aov(score ~ group, data = d)
+qqnorm(residuals(fit_aov))
+qqline(residuals(fit_aov))
+shapiro.test(residuals(fit_aov))
+
+# Residuals of linear regression
+fit_lm &lt;- lm(score ~ predictor, data = d)
+qqnorm(residuals(fit_lm))
+qqline(residuals(fit_lm))
+shapiro.test(residuals(fit_lm))</code></pre>
+          <p><strong>jamovi.</strong> Analyses → Exploration → Descriptives. Move the outcome to Variables and, for groups, the grouping variable to Split by. Under Statistics, tick Skewness and Kurtosis, and tick Shapiro-Wilk under Normality. Under Plots, tick Histogram and Q-Q, plus Box plot and Violin if wanted (<a href="https://docs.jamovi.org/analyses/jg_11_descriptive-analyses.html">jamovi, n.d.</a>). Then use Assumption Checks in the planned analysis: Analyses → T-Tests → Independent Samples T-Test or Paired Samples T-Test, Analyses → ANOVA → One-Way ANOVA or ANOVA, or Analyses → Regression → Linear Regression. Tick Normality test, and tick Q-Q plot (Q-Q plot of residuals in Linear Regression) (<a href="https://docs.jamovi.org/jmv/jmv_ttestIS.html">jamovi, n.d.</a>; <a href="https://docs.jamovi.org/jmv/jmv_ttestPS.html">jamovi, n.d.</a>; <a href="https://docs.jamovi.org/jmv/jmv_ANOVA.html">jamovi, n.d.</a>; <a href="https://docs.jamovi.org/jmv/jmv_linReg.html">jamovi, n.d.</a>). In Independent Samples T-Test and ANOVA, Normality test applies Shapiro–Wilk once, to the residuals pooled across groups, so for an independent t-test also check each group in Descriptives. In Paired Samples T-Test it uses the pair differences, which the test assumes to be normal. Linear Regression applies it to the residuals of the fitted model. Read each test together with the plots.</p>
           <h2>8. What to write in Chapter 4</h2>
           <ol>
           <li>What was checked: each group, the pair differences, or the residuals.</li>
