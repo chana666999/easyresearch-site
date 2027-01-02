@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do You Need a Normality Test Before a t-test, ANOVA, or Regression?</title>
+  <meta name="description" content="What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with SPSS and jamovi steps.">
+  <meta property="og:title" content="Do You Need a Normality Test Before a t-test, ANOVA, or Regression?">
+  <meta property="og:description" content="What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with SPSS and jamovi steps.">
+  <meta property="og:url" content="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Do You Need a Normality Test Before a t-test, ANOVA, or Regression?">
+  <meta name="twitter:description" content="What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with SPSS and jamovi steps.">
+  <meta name="twitter:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
+  <link rel="canonical" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Do You Need a Normality Test Before a t-test, ANOVA, or Regression?", "description": "What must be approximately normal before a t-test, ANOVA, or regression: residuals and each group, not the pooled raw scores. How to use Shapiro–Wilk, Kolmogorov–Smirnov, Q–Q plots, histograms, and skewness and kurtosis, why large samples flag tiny departures, what to do if normality fails, and how to report the check in Chapter 4, with SPSS and jamovi steps.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests", "image": "https://easyresearch-site.chanayus-kumsom.workers.dev/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "Nursing lecturer at a public university and PhD student in research and measurement"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.chanayus-kumsom.workers.dev/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">Easy Research</span>
+          <span class="brand-sub">Research &amp; stats, explained</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav-menu">Order on Fiverr</a></li>
+          <li><a href="/articles" aria-current="page">Problems</a></li>
+          <li><a href="/#help">What we help with</a></li>
+          <li><a href="/#check">Free 3-point check</a></li>
+          <li><a href="/#newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-nav" href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="nav">Order on Fiverr</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="/articles/normality-assumption-parametric-tests" aria-current="true" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/normality-assumption-parametric-tests" hreflang="th" aria-label="TH Thai" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <a href="/articles">Problems</a> <span>/</span> <span>Normality</span>
+          </nav>
+          <h1>Do You Need a Normality Test Before a t-test, ANOVA, or Regression?</h1>
+          <p class="lead">Check the residuals and each group, not the pooled raw scores, then read the test together with the plots.</p>
+          <p class="article-help"><a class="btn btn-primary" href="/#check">Get help / Free 3-point check</a></p>
+          <p class="meta">Category: Statistics / SPSS / R · About 9 minutes</p>
+          <p class="meta">Author: Chanayus Kumsom · Nursing lecturer at a public university and PhD student in research and measurement</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/th/articles/normality-assumption-parametric-tests">อ่านภาษาไทย / Read in Thai</a></p>
+          <h2>A common problem</h2>
+          <p>Hypothetical example: a student compares day-shift and night-shift burnout scores, runs Shapiro–Wilk on the pooled score, sees <em>p</em> &lt; .05, and switches to a rank test. The supervisor asks which distribution was checked.</p>
+          <p>Correlation, regression, t-tests, and ANOVA are often introduced with a normality assumption (Ghasemi &amp; Zahediasl, 2012; Mishra et al., 2019). Check each group for an independent t-test, pair differences for a paired t-test, and residuals for ANOVA and regression. Lumley, Diehr, Emerson, and Chen (2002) note that regression assumes the outcome is normal given the predictors: men’s and women’s scores can each be normal and still look bimodal when pooled. Screen outliers first (<a href="/articles/outliers-data-screening">outliers and data screening</a>) and choose the test from the question (<a href="/articles/choosing-the-right-statistical-test">choosing the right statistical test</a>).</p>
+          <h2>1. Decide what must be approximately normal</h2>
+          <ul>
+          <li><strong>Independent-samples t-test:</strong> inspect each group. jamovi states that Student’s test assumes each group is normal and the variances are equal. Welch’s test drops equal variances. Mann–Whitney U is an option if normality is not assumed, but its null hypothesis is equal distributions, not equal means (jamovi, n.d.).</li>
+          <li><strong>Paired t-test:</strong> inspect the pair differences, not the before and after scores as two samples (jamovi, n.d.).</li>
+          <li><strong>ANOVA:</strong> inspect the residuals. jamovi states that ANOVA assumes normally distributed residuals and equal group variances (jamovi, n.d.).</li>
+          <li><strong>Linear regression:</strong> inspect residuals and residual plots. Normality is not required merely to fit the line. It is used when intervals and tests use the usual normal or t reference distribution (Lumley et al., 2002).</li>
+          </ul>
+          <p>One Likert item is not a multi-item score; see <a href="/articles/likert-scale-statistical-test">Likert scale tests</a>.</p>
+          <h2>2. Look at the shape before you trust a p-value</h2>
+          <p>Ghasemi and Zahediasl (2012) list the histogram, stem-and-leaf plot, boxplot, P–P plot, and Q–Q plot, and note that visual inspection alone is often treated as unreliable. Q–Q points on a straight diagonal fit normality, and Q–Q plots are easier than P–P plots when <em>n</em> is large. A histogram shows skewness, gaps, and distant values (Mishra et al., 2019).</p>
+          <p>Kim (2013): there is no gold-standard method. Plots may help when <em>n</em> &gt; 50 and may not help in small samples. Shapiro–Wilk and Kolmogorov–Smirnov may be used when <em>n</em> &lt; 300 and may be unreliable later. Plots and tests can disagree. Mishra et al. (2019): tests can be weak when <em>n</em> is small and oversensitive when <em>n</em> is large.</p>
+          <h2>3. Shapiro–Wilk and Kolmogorov–Smirnov</h2>
+          <p>Shapiro and Wilk (1965) introduced a normality test for a complete sample. The statistic divides the square of a linear combination of the ordered observations by the sum of squares about the mean. Shifting or rescaling does not change the ratio, so the test asks whether the sample comes from some normal distribution.</p>
+          <p>Both tests compare the sample with a normal distribution of the same mean and standard deviation. The null hypothesis is normality (Ghasemi &amp; Zahediasl, 2012). Small samples often “pass” because power is low. In large samples a small departure can be significant even when it would not affect a parametric test (Ghasemi &amp; Zahediasl, 2012).</p>
+          <p>Ghasemi and Zahediasl (2012) report that Kolmogorov–Smirnov has low power, should not be seriously considered, and is not recommended when the mean and standard deviation are estimated from the same data. Shapiro–Wilk is more powerful, including after the Lilliefors correction, and they recommend it. SPSS Explore gives both tests; citing a guidebook, they note the software recommends them only below <em>n</em> = 50.</p>
+          <p>Mishra et al. (2019) split differently: Shapiro–Wilk is more appropriate below 50, though usable above that, and Kolmogorov–Smirnov is used when <em>n</em> is at least 50. In their 15-case example they follow Shapiro–Wilk. Report the test and the reason, and read the <em>p</em>-value with the plots.</p>
+          <h2>4. Skewness and kurtosis, with the cutoff tied to the source</h2>
+          <p>Skewness is asymmetry. Kurtosis is peakedness. SPSS reports excess kurtosis, ordinary kurtosis minus 3, so a normal distribution has excess kurtosis 0 (Kim, 2013; Mishra et al., 2019). A z-score divides skewness or excess kurtosis by its standard error (Ghasemi &amp; Zahediasl, 2012; Kim, 2013).</p>
+          <p>Kim (2013): for <em>n</em> &lt; 50, reject normality if absolute z exceeds 1.96; for 50 &lt; <em>n</em> &lt; 300, use absolute z over 3.29; for <em>n</em> &gt; 300, ignore z and use the histogram with absolute skewness above 2 or absolute kurtosis (proper) above 7, citing West, Finch, and Curran. These are rules of thumb. The middle band is 50 &lt; <em>n</em> &lt; 300, so 50 and 300 sit on the boundary.</p>
+          <p>Ghasemi and Zahediasl (2012): absolute z above 1.96, 2.58, and 3.29 matches <em>p</em> &lt; .05, .01, and .001. Use 1.96 in small samples, 2.58 when <em>n</em> is 200 or more, and do not use these tests in very large samples. Mishra et al. (2019) add that for <em>n</em> &gt; 300, absolute skewness ≤ 2 or absolute excess kurtosis ≤ 4 may mark considerable normality. Excess kurtosis 4 matches proper kurtosis 7. Name the source and the sample-size band.</p>
+          <h2>5. The central limit theorem does not erase a small-sample problem</h2>
+          <p>The central limit theorem says the average of many independent observations is approximately normal around the population mean. Lumley et al. (2002) argue that this lets the t-test and linear regression stay valid in large samples even if the outcome is not normal, while the t-test is valid in very small samples if the outcome is normal. Small samples still need distributional assumptions, and rank tests have a stronger case. In their medical-cost simulations, a sufficient <em>n</em> was often under 100, and under 500 for that extreme distribution. Those figures are not a thesis cutoff.</p>
+          <p>Ghasemi and Zahediasl (2012), citing textbooks, write that above 30 or 40 observations a violation should not cause major problems, and that samples of hundreds can ignore the distribution. That summary is not a reason to skip plots. Lumley et al. (2002): prediction intervals need the outcome distribution, and unequal variances still matter. The unequal-variance t-test stays appropriate in large samples; the pooled-variance test can mislead when both <em>n</em> and the variances differ sharply. A small sample also weakens the normality test (<a href="/articles/small-sample-size">small sample size</a>).</p>
+          <h2>6. If the departure is substantial, keep the same research question</h2>
+          <p>Kim (2013) notes that the equal-variance t-test and balanced ANOVA are often called robust to a moderate departure, and that this is not a reason to skip the check. If the departure is substantial, Kim’s options are a transformation, such as a logarithm, or a nonparametric method.</p>
+          <p>Lumley et al. (2002) warn against transforming until a normality test fails to reject. A transformation changes the comparison: mean log cost is not mean cost. Rank tests answer a different question, and their intervals can be hard to interpret. The bootstrap can give an interval or a <em>p</em>-value for a mean difference without relying only on the t distribution. Do not switch methods only to obtain <em>p</em> &lt; .05. Write the planned check and any alternative first.</p>
+          <h2>7. Steps in SPSS and jamovi</h2>
+          <p><strong>SPSS.</strong> Analyze → Descriptive Statistics → Explore → Plots → Normality plots with tests (Ghasemi &amp; Zahediasl, 2012; Mishra et al., 2019). Put the outcome in the dependent list and the group variable in Factor List. Request histograms and Q–Q plots. For residuals, save them and run Explore on the residuals. Kim (2013) uses Explore for skewness, kurtosis, and standard errors.</p>
+          <p><strong>jamovi.</strong> Analyses → Exploration → Descriptives. Move the outcome to Variables and, for groups, the grouping variable to Split by. Under Plots, tick Box plot, Violin, and Q–Q (jamovi, n.d.). Then use the assumption checks of the planned analysis: Shapiro–Wilk and Q–Q plots for the independent t-test; Shapiro–Wilk for the paired t-test, which assumes normal pair differences; Shapiro–Wilk and a residual Q–Q plot for ANOVA and linear regression (jamovi, n.d.).</p>
+          <h2>8. What to write in Chapter 4</h2>
+          <ol>
+          <li>What was checked: each group, the pair differences, or the residuals.</li>
+          <li>The plots, and what they showed.</li>
+          <li>The formal test, the sample size, and the <em>p</em>-value, read with the plots.</li>
+          <li>Skewness and kurtosis if used, with the source of any cutoff.</li>
+          <li>The decision: keep the test, use Welch’s test, transform, use a rank method, or report a bootstrap interval.</li>
+          <li>If <em>n</em> is large, say whether a significant normality test was treated as a small departure.</li>
+          </ol>
+          <p class="note">Hypothetical sentence, not a real result: “Burnout scores were inspected separately by shift. Histograms and Q–Q plots showed no severe departure. Shapiro–Wilk tests were not significant. Variances were similar, so the independent t-test was retained. The pooled score was not the normality check.”</p>
+          <h2>When to get help</h2>
+          <p>If the plots, the test, and the planned analysis disagree, <a href="/#check">send your question for a free check</a>.</p>
+          <div class="help-box">
+            <h2>Need the assumption checks run with the analysis?</h2>
+            <p>Send the outcome, predictors, and planned test for the free 3-point check. We run the analysis and deliver result files with an explanation of the method. We don't write theses or assignments for you to submit as your own.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/#check">Get help / Free 3-point check</a>
+              <a class="btn btn-secondary" href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="page">Order on Fiverr</a>
+            </div>
+          </div>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Ghasemi, A., &amp; Zahediasl, S. (2012). Normality tests for statistical analysis: A guide for non-statisticians. <em>International Journal of Endocrinology and Metabolism, 10</em>(2), 486–489. <a href="https://doi.org/10.5812/ijem.3505">https://doi.org/10.5812/ijem.3505</a></li>
+            <li>jamovi. (n.d.). <em>jamovi documentation</em>. <a href="https://docs.jamovi.org/">https://docs.jamovi.org/</a></li>
+            <li>Kim, H.-Y. (2013). Statistical notes for clinical researchers: Assessing normal distribution (2) using skewness and kurtosis. <em>Restorative Dentistry &amp; Endodontics, 38</em>(1), 52–54. <a href="https://doi.org/10.5395/rde.2013.38.1.52">https://doi.org/10.5395/rde.2013.38.1.52</a></li>
+            <li>Lumley, T., Diehr, P., Emerson, S., &amp; Chen, L. (2002). The importance of the normality assumption in large public health data sets. <em>Annual Review of Public Health, 23</em>, 151–169. <a href="https://doi.org/10.1146/annurev.publhealth.23.100901.140546">https://doi.org/10.1146/annurev.publhealth.23.100901.140546</a></li>
+            <li>Mishra, P., Pandey, C. M., Singh, U., Gupta, A., Sahu, C., &amp; Keshri, A. (2019). Descriptive statistics and normality tests for statistical data. <em>Annals of Cardiac Anaesthesia, 22</em>(1), 67–72. <a href="https://doi.org/10.4103/aca.ACA_157_18">https://doi.org/10.4103/aca.ACA_157_18</a></li>
+            <li>Shapiro, S. S., &amp; Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). <em>Biometrika, 52</em>(3–4), 591–611. <a href="https://doi.org/10.1093/biomet/52.3-4.591">https://doi.org/10.1093/biomet/52.3-4.591</a></li>
+            </ol>
+          </div>
+          <div class="references">
+            <h2>Related articles</h2>
+            <ul>
+            <li><a href="/articles/choosing-the-right-statistical-test">Choosing the right statistical test</a></li>
+            <li><a href="/articles/outliers-data-screening">Outliers and Data Screening: Checking Your Research Data Before Analysis</a></li>
+            <li><a href="/articles/small-sample-size">Dealing with a small sample size</a></li>
+            <li><a href="/articles/likert-scale-statistical-test">Which statistical test for Likert scale data?</a></li>
+            </ul>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h2>On this page</h2>
+          <p class="muted">The guide, then when to get help.</p>
+          <p><a href="/articles">All problem fixes</a></p>
+          <p><a href="/th/articles/normality-assumption-parametric-tests">ภาษาไทย</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Easy Research</strong>
+        <p>Free research and statistics help, with paid data analysis when you need it. Thai brand: พี่ฝนทำวิจัย.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/articles">Problem fixes</a></li>
+        <li><a href="/privacy">Privacy / PDPA</a></li><li><a href="/terms">Terms</a></li>
+        <li><a href="/th/articles/normality-assumption-parametric-tests">ภาษาไทย</a></li>
+        <li><a href="/go/fiverr" target="_blank" rel="noopener" data-cta="fiverr" data-cta-place="page">Order on Fiverr</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
