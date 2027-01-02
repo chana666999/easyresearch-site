@@ -126,7 +126,7 @@ This launch commit does exactly this:
 ```
 User-agent: *
 Allow: /
-Sitemap: https://easyresearch-site.vercel.app/sitemap.xml
+Sitemap: https://easyresearch-site.chanayus-kumsom.workers.dev/sitemap.xml
 ```
 
 3. Removes the robots response header from `vercel.json` and leaves every other `vercel.json` setting unchanged.

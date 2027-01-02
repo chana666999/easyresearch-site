@@ -1,0 +1,19 @@
+# vercel.json had no custom header rules. These match the live Vercel
+# security and cache headers, plus the /go and service-worker rules.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Cache-Control: public, max-age=0, must-revalidate
+
+/go/*
+  X-Robots-Tag: noindex, nofollow
+  ! Cache-Control
+  Cache-Control: no-store
+
+/th/go/*
+  X-Robots-Tag: noindex, nofollow
+  ! Cache-Control
+  Cache-Control: no-store
+
+/sw.js
+  ! Cache-Control
+  Cache-Control: no-cache

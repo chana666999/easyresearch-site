@@ -55,7 +55,6 @@ self.addEventListener("fetch", function (event) {
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf("/go/") === 0 || url.pathname.indexOf("/th/go/") === 0) return;
-  if (url.pathname.indexOf("/_vercel/") === 0) return;
 
   if (isHtmlRequest(request)) {
     event.respondWith(
