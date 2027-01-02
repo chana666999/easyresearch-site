@@ -99,11 +99,11 @@
           <h2>3. Shapiro–Wilk and Kolmogorov–Smirnov</h2>
           <p>Shapiro and Wilk (1965) introduced a normality test for a complete sample. The statistic divides the square of a linear combination of the ordered observations by the sum of squares about the mean. Shifting or rescaling leaves that ratio unchanged, so the test asks whether the sample comes from a normal distribution.</p>
           <p>Both tests compare the sample with a normal distribution of the same mean and standard deviation. The null hypothesis is normality (Ghasemi &amp; Zahediasl, 2012). Small samples often “pass” because power is low. In large samples a small departure can be significant even when it would not affect a parametric test.</p>
-          <p>Ghasemi and Zahediasl (2012) report that Kolmogorov–Smirnov has low power, should not be seriously considered, and is not recommended when the mean and standard deviation are estimated from the same data. Shapiro–Wilk is more powerful, including after the Lilliefors correction, and they recommend it. SPSS Explore gives both tests; citing a guidebook, they note the software recommends them only below <em>n</em> = 50.</p>
+          <p>Ghasemi and Zahediasl (2012) report that Kolmogorov–Smirnov has low power, should not be seriously considered, and is not recommended when the mean and standard deviation are estimated from the same data. Shapiro–Wilk is more powerful, including after the Lilliefors correction, and they recommend it. SPSS Explore gives both tests; citing a guidebook, they note that the software recommends them only below <em>n</em> = 50.</p>
           <p>Mishra et al. (2019) split the advice differently: Shapiro–Wilk is more appropriate below 50, though usable above that, and Kolmogorov–Smirnov is used when <em>n</em> is at least 50. In their 15-case example they follow Shapiro–Wilk. Report the test and reason, and read the <em>p</em>-value with the plots. Where the sources differ, Shapiro–Wilk remains usable above 50.</p>
           <h2>4. Skewness and kurtosis, with the cutoff tied to the source</h2>
           <p>Skewness is asymmetry. Kurtosis is peakedness. SPSS reports excess kurtosis, ordinary kurtosis minus 3, so a normal distribution has excess kurtosis 0 (Kim, 2013; Mishra et al., 2019). A z-score divides skewness or excess kurtosis by its standard error (Ghasemi &amp; Zahediasl, 2012; Kim, 2013).</p>
-          <p>Kim (2013) suggests that for <em>n</em> &lt; 50, reject normality if absolute z exceeds 1.96; for 50 &lt; <em>n</em> &lt; 300, use absolute z over 3.29; for <em>n</em> &gt; 300, ignore z and use the histogram with absolute skewness above 2 or absolute kurtosis (proper) above 7, citing West, Finch, and Curran. These are rules of thumb. The middle band is 50 &lt; <em>n</em> &lt; 300, so 50 and 300 sit on the boundary.</p>
+          <p>Kim (2013) suggests that for <em>n</em> &lt; 50, reject normality if absolute z exceeds 1.96; for 50 &lt; <em>n</em> &lt; 300, use absolute z over 3.29; for <em>n</em> &gt; 300, ignore z and use the histogram with absolute skewness above 2 or absolute kurtosis (proper) above 7, following West, Finch, and Curran (as cited in Kim, 2013). These are rules of thumb. The middle band is 50 &lt; <em>n</em> &lt; 300, so 50 and 300 sit on the boundary.</p>
           <p>Ghasemi and Zahediasl (2012) note that absolute z above 1.96, 2.58, and 3.29 matches <em>p</em> &lt; .05, .01, and .001. Use 1.96 in small samples, 2.58 when <em>n</em> is 200 or more, and do not use these tests in very large samples. Mishra et al. (2019) add that for <em>n</em> &gt; 300, absolute skewness ≤ 2 or absolute excess kurtosis ≤ 4 may indicate near-normal data. Mishra uses “or”, but Kim (2013), whom Mishra cites, flags a departure if either value is too large, so treat the data as near-normal only when both are within their limits. Excess kurtosis 4 matches proper kurtosis 7. Name the source and the sample-size band.</p>
           <h2>5. The central limit theorem does not erase a small-sample problem</h2>
           <p>The central limit theorem says the mean of many independent observations is approximately normal. Lumley et al. (2002) argue that this lets the t-test and linear regression stay valid in large samples even if the outcome is not normal, while the t-test is valid in very small samples if the outcome is normal. Small samples still need distributional assumptions. Lumley et al. (2002) note that earlier simulation studies often found samples under 100 large enough, while their extremely non-normal medical-cost data needed fewer than 500. Those figures are not a thesis cutoff.</p>
@@ -120,7 +120,7 @@
           <li>The plots, and what they showed.</li>
           <li>The formal test, the sample size, and the <em>p</em>-value, read with the plots.</li>
           <li>Skewness and kurtosis if used, with the source of any cutoff.</li>
-          <li>The decision: keep the test, use Welch’s test, transform, use a rank method, or a bootstrap interval.</li>
+          <li>The decision: keep the test, use Welch’s test, transform, use a rank method, or report a bootstrap interval.</li>
           <li>If <em>n</em> is large, say whether a significant normality test was treated as a small departure.</li>
           </ol>
           <p class="note">Hypothetical sentence, not a real result: “Burnout scores were inspected by shift. Histograms and Q–Q plots showed no severe departure. Shapiro–Wilk tests were not significant. Variances were similar, so the independent t-test was retained. The pooled score was not checked.”</p>
@@ -154,7 +154,7 @@
         </div>
         <aside class="side-card">
           <h2>On this page</h2>
-          <p class="muted">The guide, then when to get help.</p>
+          <p class="muted">The guide, then the free 3-point check.</p>
           <p><a href="/articles">All problem fixes</a></p>
           <p><a href="/th/articles/normality-assumption-parametric-tests">ภาษาไทย</a></p>
         </aside>
