@@ -6,5 +6,5 @@ CREATE TABLE IF NOT EXISTS go_clicks (
   PRIMARY KEY (day, page, ref)
 );
 
--- Monthly cleanup, also run by the Worker cron:
+-- Daily cleanup, also run by the Worker cron:
 -- DELETE FROM go_clicks WHERE day < date('now', '-13 months');
