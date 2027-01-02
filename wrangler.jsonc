@@ -1,10 +1,29 @@
 {
   "name": "easyresearch-site",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "observability": {
+    "enabled": false,
+    "logs": {
+      "invocation_logs": false
+    }
+  },
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "drop-trailing-slash"
-  }
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/go/*", "/th/go/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "easyresearch-go-clicks",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

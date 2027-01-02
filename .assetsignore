@@ -11,4 +11,6 @@ README.md
 *.md
 vercel.json
 wrangler.jsonc
+src
+migrations
 package*.json
