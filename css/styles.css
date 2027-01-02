@@ -758,9 +758,10 @@ html[lang="th"] .card .kicker {
 
 .beehiiv-slot {
   background: var(--card);
-  border: 2px dashed var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px;
+  overflow-x: auto;
 }
 
 .beehiiv-placeholder {
@@ -1394,6 +1395,10 @@ body {
 }
 
 @media (max-width: 759px) {
+  .beehiiv-slot {
+    padding: 8px;
+  }
+
   .hero::before,
   .page-hero::before,
   .article-hero::before {
