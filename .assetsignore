@@ -1,0 +1,14 @@
+.git
+.github
+.cursor
+.wrangler
+.gitignore
+.assetsignore
+node_modules
+docs
+scripts
+README.md
+*.md
+vercel.json
+wrangler.jsonc
+package*.json

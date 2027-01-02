@@ -44,7 +44,7 @@ for path in sorted(root.rglob("*.html")):
 robots = (
     "User-agent: *\n"
     "Allow: /\n"
-    "Sitemap: https://easyresearch-site.vercel.app/sitemap.xml\n"
+    "Sitemap: https://easyresearch-site.chanayus-kumsom.workers.dev/sitemap.xml\n"
 )
 write_if_changed(root / "robots.txt", robots)
 
@@ -123,7 +123,7 @@ This launch commit does exactly this:
 ```
 User-agent: *
 Allow: /
-Sitemap: https://easyresearch-site.vercel.app/sitemap.xml
+Sitemap: https://easyresearch-site.chanayus-kumsom.workers.dev/sitemap.xml
 ```
 
 3. Removes the robots response header from `vercel.json` and leaves every other `vercel.json` setting unchanged.
