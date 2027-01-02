@@ -7,22 +7,22 @@
   <meta name="description" content="When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.">
   <meta property="og:title" content="Overlapping Predictors in Regression: Checking VIF Before Dropping Variables">
   <meta property="og:description" content="When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.">
-  <meta property="og:url" content="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
+  <meta property="og:url" content="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/overlapping-predictors-vif">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Easy Research">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Overlapping Predictors in Regression: Checking VIF Before Dropping Variables">
   <meta name="twitter:description" content="When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.">
-  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
-  <link rel="canonical" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
-  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
-  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif">
-  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Overlapping Predictors in Regression: Checking VIF Before Dropping Variables", "description": "When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <meta name="twitter:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
+  <link rel="canonical" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/overlapping-predictors-vif">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Overlapping Predictors in Regression: Checking VIF Before Dropping Variables", "description": "When predictors in multiple regression are strongly related to each other, some may be non-significant even though they relate to the outcome. How to check VIF and tolerance, why cutoffs are rules of thumb, and what to consider before dropping a variable, with nursing examples.", "inLanguage": "en", "mainEntityOfPage": "https://easyresearch-site.chanayus-kumsom.workers.dev/articles/overlapping-predictors-vif", "image": "https://easyresearch-site.chanayus-kumsom.workers.dev/og.png", "author": {"@type": "Organization", "name": "Easy Research"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.chanayus-kumsom.workers.dev/"}}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -31,10 +31,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -120,7 +116,7 @@
           <h2>5. A hypothetical example: workload and hours of sleep</h2>
           <p>A hypothetical example (continuing from the introduction): when analysed on its own, workload is positively related to the burnout score. With all five predictors in the model, the coefficient for workload is smaller and non-significant (<em>p</em> = .18), but the VIF is 6.2 for workload and 5.8 for hours of sleep, both above the cutoff of 5 suggested by Bahovec (2011). The correlation table shows a fairly strong negative association between workload and hours of sleep.</p>
           <p>In this situation, the analyst should not drop workload immediately. A better description is that this data set cannot clearly separate the contribution of workload from that of hours of sleep. Guided by the conceptual framework, the analyst can then decide whether to keep both variables, use a variable that combines the two aspects, or collect more data from a group in which workload and sleep are less closely linked, and should report the VIF values and the reasons for the decision.</p>
-          <p>For a review of what associations between variables can and cannot show, and why a strong correlation is not evidence of causation, see our article on <a href="https://easyresearch-site.vercel.app/articles/correlation-sem-causation">correlation, SEM, and causal conclusions</a>. For choosing a statistical method that matches the research question and the type of outcome, see our guide to <a href="https://easyresearch-site.vercel.app/articles/choosing-the-right-statistical-test">choosing the right statistical test</a>.</p>
+          <p>For a review of what associations between variables can and cannot show, and why a strong correlation is not evidence of causation, see our article on <a href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/correlation-sem-causation">correlation, SEM, and causal conclusions</a>. For choosing a statistical method that matches the research question and the type of outcome, see our guide to <a href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/choosing-the-right-statistical-test">choosing the right statistical test</a>.</p>
           <h2>Checklist before dropping a variable from a regression</h2>
           <ol>
           <li>No categorical variable has a dummy for every category, and no variable is computed from other variables in the same model.</li>

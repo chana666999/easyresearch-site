@@ -7,22 +7,22 @@
   <meta name="description" content="เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล">
   <meta property="og:title" content="ตัวแปรพยากรณ์สัมพันธ์กันเอง: ก่อนตัดตัวแปรออกจาก regression ต้องตรวจอะไร">
   <meta property="og:description" content="เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล">
-  <meta property="og:url" content="https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif">
+  <meta property="og:url" content="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/overlapping-predictors-vif">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="th_TH">
-  <meta property="og:image" content="https://easyresearch-site.vercel.app/og.png">
+  <meta property="og:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Easy Research">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ตัวแปรพยากรณ์สัมพันธ์กันเอง: ก่อนตัดตัวแปรออกจาก regression ต้องตรวจอะไร">
   <meta name="twitter:description" content="เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล">
-  <meta name="twitter:image" content="https://easyresearch-site.vercel.app/og.png">
-  <link rel="canonical" href="https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif">
-  <link rel="alternate" hreflang="en" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
-  <link rel="alternate" hreflang="th" href="https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif">
-  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.vercel.app/articles/overlapping-predictors-vif">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ตัวแปรพยากรณ์สัมพันธ์กันเอง: ก่อนตัดตัวแปรออกจาก regression ต้องตรวจอะไร", "description": "เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.vercel.app/th/articles/overlapping-predictors-vif", "image": "https://easyresearch-site.vercel.app/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.vercel.app/"}}</script>
+  <meta name="twitter:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
+  <link rel="canonical" href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/overlapping-predictors-vif">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/overlapping-predictors-vif">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ตัวแปรพยากรณ์สัมพันธ์กันเอง: ก่อนตัดตัวแปรออกจาก regression ต้องตรวจอะไร", "description": "เมื่อตัวแปรพยากรณ์ในการถดถอยพหุคูณสัมพันธ์กันเองสูง บางตัวอาจไม่มีนัยสำคัญทั้งที่สัมพันธ์กับผลลัพธ์ วิธีตรวจด้วย VIF และ tolerance เกณฑ์ที่ใช้เป็นแนวทาง และทางเลือกก่อนตัดสินใจตัดตัวแปร พร้อมตัวอย่างด้านพยาบาล", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/overlapping-predictors-vif", "image": "https://easyresearch-site.chanayus-kumsom.workers.dev/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.chanayus-kumsom.workers.dev/"}}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -32,10 +32,6 @@
   <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -121,7 +117,7 @@
           <h2>5. ตัวอย่างสมมติ: ภาระงานกับชั่วโมงการนอน</h2>
           <p>ตัวอย่างสมมติ (ต่อจากตอนต้น): ในการวิเคราะห์ทีละตัว ภาระงานสัมพันธ์กับคะแนนหมดไฟ โดยมีค่าสัมประสิทธิ์เป็นบวก เมื่อใส่ตัวแปรทั้ง 5 ตัว สัมประสิทธิ์ของภาระงานลดลงและไม่มีนัยสำคัญ (<em>p</em> = .18) แต่ค่า VIF ของภาระงานเท่ากับ 6.2 และของชั่วโมงการนอนเท่ากับ 5.8 ซึ่งสูงกว่าเกณฑ์ 5 ที่ Bahovec (2011) เสนอ เมื่อดูตารางสหสัมพันธ์ พบว่าภาระงานกับชั่วโมงการนอนสัมพันธ์กันในทางลบค่อนข้างสูง</p>
           <p>ในกรณีนี้ ผู้วิเคราะห์ไม่ควรตัดภาระงานออกทันที แต่ควรอธิบายว่าข้อมูลชุดนี้แยกผลของภาระงานออกจากผลของชั่วโมงการนอนได้ไม่ชัด แล้วพิจารณาตามกรอบแนวคิดว่าจะเก็บทั้งสองตัวไว้ ใช้ตัวแปรที่รวมข้อมูลทั้งสองด้าน หรือเก็บข้อมูลเพิ่มจากกลุ่มที่ภาระงานกับชั่วโมงการนอนไม่สัมพันธ์กันมากนัก และรายงานค่า VIF พร้อมเหตุผลของการตัดสินใจ</p>
-          <p>หากต้องการทบทวนว่าความสัมพันธ์ระหว่างตัวแปรบอกอะไรได้บ้าง และเหตุใดความสัมพันธ์สูงจึงยังไม่ใช่หลักฐานของเหตุและผล อ่านเพิ่มเติมได้ใน <a href="https://easyresearch-site.vercel.app/th/articles/correlation-sem-causation">บทความเรื่อง correlation และ SEM กับการสรุปเหตุและผล</a> ส่วนการเลือกสถิติให้ตรงกับคำถามวิจัยและชนิดของผลลัพธ์ อ่านได้ใน <a href="https://easyresearch-site.vercel.app/th/articles/choosing-the-right-statistical-test">บทความเรื่องการเลือกสถิติที่เหมาะสม</a></p>
+          <p>หากต้องการทบทวนว่าความสัมพันธ์ระหว่างตัวแปรบอกอะไรได้บ้าง และเหตุใดความสัมพันธ์สูงจึงยังไม่ใช่หลักฐานของเหตุและผล อ่านเพิ่มเติมได้ใน <a href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/correlation-sem-causation">บทความเรื่อง correlation และ SEM กับการสรุปเหตุและผล</a> ส่วนการเลือกสถิติให้ตรงกับคำถามวิจัยและชนิดของผลลัพธ์ อ่านได้ใน <a href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/choosing-the-right-statistical-test">บทความเรื่องการเลือกสถิติที่เหมาะสม</a></p>
           <h2>เช็กลิสต์ก่อนตัดตัวแปรออกจาก regression</h2>
           <ol>
           <li>ตรวจว่าไม่มีตัวแปรหุ่นที่ใส่ครบทุกกลุ่ม และไม่มีตัวแปรที่คำนวณจากตัวแปรอื่นในโมเดลเดียวกัน</li>
