@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่</title>
+  <meta name="description" content="ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน SPSS และ jamovi">
+  <meta property="og:title" content="ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่">
+  <meta property="og:description" content="ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน SPSS และ jamovi">
+  <meta property="og:url" content="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Easy Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่">
+  <meta name="twitter:description" content="ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน SPSS และ jamovi">
+  <meta name="twitter:image" content="https://easyresearch-site.chanayus-kumsom.workers.dev/og.png">
+  <link rel="canonical" href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests">
+  <link rel="alternate" hreflang="en" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
+  <link rel="alternate" hreflang="th" href="https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests">
+  <link rel="alternate" hreflang="x-default" href="https://easyresearch-site.chanayus-kumsom.workers.dev/articles/normality-assumption-parametric-tests">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่", "description": "ก่อนใช้ t-test ANOVA หรือ regression สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติคือส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ วิธีใช้ Shapiro–Wilk, Kolmogorov–Smirnov กราฟ Q–Q ฮิสโทแกรม ความเบ้และความโด่ง เหตุที่กลุ่มตัวอย่างใหญ่ทำให้การทดสอบไวเกินไป ทางเลือกเมื่อข้อสมมติไม่ผ่าน และวิธีรายงานในบทที่ 4 พร้อมขั้นตอนใน SPSS และ jamovi", "inLanguage": "th", "mainEntityOfPage": "https://easyresearch-site.chanayus-kumsom.workers.dev/th/articles/normality-assumption-parametric-tests", "image": "https://easyresearch-site.chanayus-kumsom.workers.dev/og.png", "author": {"@type": "Person", "name": "Chanayus Kumsom", "description": "อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล"}, "publisher": {"@type": "Organization", "name": "Easy Research", "url": "https://easyresearch-site.chanayus-kumsom.workers.dev/"}}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/th">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-text">
+          <span class="brand-name">พี่ฝนทำวิจัย</span>
+          <span class="brand-sub">Easy Research</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li class="nav-cta"><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav-menu">ติดต่อทาง LINE</a></li>
+          <li><a href="/th/articles" aria-current="page">ปัญหาและวิธีแก้</a></li>
+          <li><a href="/th#help">ช่วยเรื่องอะไรได้บ้าง</a></li>
+          <li><a href="/th#check">ตรวจฟรี 3 จุด</a></li>
+          <li><a href="/th#newsletter">จดหมายข่าว</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-line btn-nav" href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="nav">ติดต่อทาง LINE</a>
+        <div class="lang-toggle" role="group" aria-label="ภาษา">
+          <a href="/articles/normality-assumption-parametric-tests" hreflang="en" aria-label="EN English" lang="en">EN</a>
+          <a href="/th/articles/normality-assumption-parametric-tests" aria-current="true" hreflang="th" aria-label="TH ภาษาไทย" lang="th">TH</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">เมนู</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="เส้นทางหน้า">
+            <a href="/th">หน้าแรก</a> <span>/</span> <a href="/th/articles">ปัญหาและวิธีแก้</a> <span>/</span> <span>การแจกแจงแบบปกติ</span>
+          </nav>
+          <h1>ต้องทดสอบการแจกแจงแบบปกติก่อนใช้ t-test ANOVA หรือ regression หรือไม่</h1>
+          <p class="lead">ตรวจส่วนเหลือและข้อมูลในแต่ละกลุ่ม ไม่ใช่คะแนนดิบทั้งไฟล์ แล้วอ่านผลการทดสอบคู่กับกราฟ</p>
+          <p class="article-help"><a class="btn btn-line" href="/th#check">ขอความช่วยเหลือ / ตรวจฟรี 3 จุด</a></p>
+          <p class="meta">หมวด: สถิติ / SPSS / R · อ่านประมาณ 9 นาที</p>
+          <p class="meta">ผู้เขียน: Chanayus Kumsom · อาจารย์พยาบาลในมหาวิทยาลัยรัฐ และนักศึกษาปริญญาเอกด้านการวิจัยและการวัดผล</p>
+        </div>
+      </header>
+      <div class="wrap article-layout">
+        <div class="article-body">
+          <p><a href="/articles/normality-assumption-parametric-tests">อ่านภาษาอังกฤษ / Read in English</a></p>
+          <h2>ปัญหา</h2>
+          <p>ตัวอย่างสมมติ: นักศึกษาเทียบคะแนนภาวะหมดไฟเวรเช้ากับเวรดึก ทดสอบ Shapiro–Wilk กับคะแนนทั้งชุด พบ <em>p</em> &lt; .05 แล้วเปลี่ยนไปใช้สถิติอันดับ</p>
+          <p>สหสัมพันธ์ การถดถอย t-test และ ANOVA มักมาพร้อมข้อสมมติของการแจกแจงแบบปกติ (Ghasemi &amp; Zahediasl, 2012; Mishra et al., 2019) สำหรับ t-test อิสระ ให้ตรวจแต่ละกลุ่ม สำหรับ paired t-test ให้ตรวจผลต่างของคู่ และสำหรับ ANOVA และการถดถอย ให้ตรวจส่วนเหลือ Lumley และคณะ (2002) ระบุว่าการถดถอยสมมติตัวแปรผลปกติเมื่อรู้ตัวพยากรณ์ คะแนนชายและหญิงอาจปกติคนละชุด แต่เมื่อรวมกันดูมีสองยอด คัดค่าผิดปกติก่อน (<a href="/th/articles/outliers-data-screening">ค่าผิดปกติ</a>) และเลือกสถิติจากคำถาม (<a href="/th/articles/choosing-the-right-statistical-test">เลือกสถิติ</a>)</p>
+          <h2>1. สิ่งที่ต้องใกล้เคียงการแจกแจงแบบปกติ</h2>
+          <ul>
+          <li><strong>t-test อิสระ:</strong> ดูแต่ละกลุ่ม โดย jamovi ระบุว่าแบบ Student สมมติว่าแต่ละกลุ่มมีการแจกแจงแบบปกติและความแปรปรวนเท่ากัน Welch ไม่ใช้ความแปรปรวนเท่ากัน Mann–Whitney U ใช้ได้หากไม่สมมติการแจกแจงแบบปกติ แต่สมมติฐานหลักคือการแจกแจงเท่ากัน ไม่ใช่ค่าเฉลี่ย (<a href="https://docs.jamovi.org/jmv/jmv_ttestIS.html">jamovi, n.d.</a>)</li>
+          <li><strong>paired t-test:</strong> ดูผลต่างของคู่ ไม่ดูคะแนนก่อนและหลังเป็นสองกลุ่ม (<a href="https://docs.jamovi.org/jmv/jmv_ttestPS.html">jamovi, n.d.</a>)</li>
+          <li><strong>ANOVA:</strong> ดูส่วนเหลือ jamovi ระบุว่าส่วนเหลือต้องมีการแจกแจงแบบปกติ และความแปรปรวนของกลุ่มเท่ากัน (<a href="https://docs.jamovi.org/jmv/jmv_ANOVA.html">jamovi, n.d.</a>)</li>
+          <li><strong>การถดถอยเชิงเส้น:</strong> ดูส่วนเหลือและกราฟส่วนเหลือ การแจกแจงแบบปกติไม่จำเป็นเพียงเพื่อประมาณเส้น แต่ใช้เมื่อช่วงและการทดสอบอิงการแจกแจงแบบปกติหรือ t (Lumley et al., 2002)</li>
+          </ul>
+          <p>ข้อลิเคิร์ตข้อเดียวไม่ใช่คะแนนรวมหลายข้อ (<a href="/th/articles/likert-scale-statistical-test">มาตรลิเคิร์ต</a>)</p>
+          <h2>2. ดูรูปร่างก่อนค่า p</h2>
+          <p>Ghasemi และ Zahediasl (2012) ระบุฮิสโทแกรม ลำต้นและใบ แผนภาพกล่อง P–P และ Q–Q และการดูด้วยสายตาอย่างเดียวมักไม่น่าเชื่อถือ จุด Q–Q บนเส้นทแยงสอดคล้องกับการแจกแจงแบบปกติ และเมื่อกลุ่มใหญ่ อ่านง่ายกว่า P–P ฮิสโทแกรมแสดงความเบ้ ช่องว่าง และค่าที่ห่างจากกลุ่ม (Ghasemi &amp; Zahediasl, 2012)</p>
+          <p>Kim (2013): ยังไม่มีวิธีมาตรฐานเดียว กราฟอาจช่วยเมื่อ <em>n</em> &gt; 50 และอาจไม่ช่วยเมื่อกลุ่มเล็ก Shapiro–Wilk และ Kolmogorov–Smirnov อาจใช้เมื่อ <em>n</em> &lt; 300 และอาจไม่น่าเชื่อถือเมื่อกลุ่มใหญ่ กราฟกับการทดสอบอาจไม่ตรงกัน Mishra และคณะ (2019): การทดสอบอาจอ่อนเมื่อกลุ่มเล็ก และไวเกินเมื่อกลุ่มใหญ่</p>
+          <h2>3. Shapiro–Wilk และ Kolmogorov–Smirnov</h2>
+          <p>Shapiro และ Wilk (1965) เสนอการทดสอบสำหรับกลุ่มตัวอย่างครบทุกค่า สถิติคือกำลังสองของผลรวมเชิงเส้นของค่าที่เรียงแล้ว หารด้วยผลบวกกำลังสองรอบค่าเฉลี่ย การเลื่อนหรือปรับสเกลไม่เปลี่ยนอัตราส่วน จึงถามว่ามาจากการแจกแจงแบบปกติหรือไม่</p>
+          <p>ทั้งสองการทดสอบเทียบกับการแจกแจงแบบปกติที่มีค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานเท่ากัน สมมติฐานหลักคือการแจกแจงแบบปกติ (Ghasemi &amp; Zahediasl, 2012) กลุ่มเล็กมัก “ผ่าน” เพราะอำนาจต่ำ กลุ่มใหญ่ ความเบี่ยงเบนเล็กน้อยอาจมีนัยสำคัญ ทั้งที่อาจไม่กระทบการทดสอบพาราเมตริก (Ghasemi &amp; Zahediasl, 2012)</p>
+          <p>Ghasemi และ Zahediasl (2012) รายงานว่า Kolmogorov–Smirnov มีอำนาจต่ำ จึงไม่ควรใช้พิจารณาอย่างจริงจัง และไม่แนะนำเมื่อประมาณค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานจากข้อมูลชุดเดียวกัน ส่วน Shapiro–Wilk มีอำนาจดีกว่า รวมทั้งหลังปรับ Lilliefors และผู้เขียนแนะนำให้ใช้ SPSS Explore ให้ทั้งสองการทดสอบ และอ้างคู่มือที่ผู้เขียนอ้างถึงว่าแนะนำเฉพาะเมื่อ <em>n</em> ต่ำกว่า 50</p>
+          <p>Mishra และคณะ (2019) แบ่งต่างออกไป Shapiro–Wilk เหมาะกว่าเมื่อต่ำกว่า 50 แต่ใช้เมื่อใหญ่กว่านั้นได้ และใช้ Kolmogorov–Smirnov เมื่อ <em>n</em> อย่างน้อย 50 ในตัวอย่าง 15 ราย ผู้เขียนใช้ Shapiro–Wilk ให้รายงานการทดสอบและเหตุผล และอ่านค่า <em>p</em> คู่กราฟ เมื่อแหล่งต่างกัน Shapiro–Wilk ยังใช้กับกลุ่มที่ใหญ่กว่าได้ และ Ghasemi และ Zahediasl (2012) เห็นว่ามีอำนาจดีกว่า Kolmogorov–Smirnov</p>
+          <h2>4. ความเบ้และความโด่ง</h2>
+          <p>ความเบ้คือความไม่สมมาตร ความโด่งคือความแหลม SPSS รายงานความโด่งส่วนเกิน คือความโด่งแบบดั้งเดิม (ค่าที่ยังไม่ลบ 3) ลบ 3 จึงเป็น 0 เมื่อข้อมูลมีการแจกแจงแบบปกติ (Kim, 2013; Mishra et al., 2019) ค่า z คือความเบ้หรือความโด่งส่วนเกินหารความคลาดเคลื่อนมาตรฐาน (Ghasemi &amp; Zahediasl, 2012; Kim, 2013)</p>
+          <p>Kim (2013): เมื่อ <em>n</em> &lt; 50 ปฏิเสธหากค่าสัมบูรณ์ของ z เกิน 1.96 เมื่อ 50 &lt; <em>n</em> &lt; 300 ใช้ค่าสัมบูรณ์ของ z เกิน 3.29 เมื่อ <em>n</em> &gt; 300 ไม่ใช้ z และใช้ฮิสโทแกรมพร้อมความเบ้สัมบูรณ์เกิน 2 หรือค่าสัมบูรณ์ของความโด่งแบบดั้งเดิม (ค่าที่ยังไม่ลบ 3) เกิน 7 ตาม West, Finch และ Curran (อ้างถึงใน Kim, 2013) เป็นแนวทาง ช่วงกลาง 50 &lt; <em>n</em> &lt; 300 อยู่บนขอบเมื่อขนาดตัวอย่างเป็น 50 หรือ 300</p>
+          <p>Ghasemi และ Zahediasl (2012): z สัมบูรณ์เกิน 1.96, 2.58 และ 3.29 คือ <em>p</em> &lt; .05, .01 และ .001 กลุ่มเล็กใช้ 1.96 เมื่อ <em>n</em> ตั้งแต่ 200 ใช้ 2.58 กลุ่มใหญ่มากไม่ควรใช้การทดสอบนี้ Mishra และคณะ (2019): เมื่อ <em>n</em> &gt; 300 ความเบ้สัมบูรณ์ไม่เกิน 2 หรือความโด่งส่วนเกินไม่เกิน 4 อาจใช้เป็นเกณฑ์ว่าข้อมูลใกล้เคียงการแจกแจงแบบปกติในระดับที่ยอมรับได้ Mishra เชื่อมสองเกณฑ์ด้วยคำว่า “หรือ” แต่ Kim (2013) ซึ่ง Mishra อ้างถึง ถือว่าเบี่ยงเบนเมื่อค่าใดค่าหนึ่งเกินเกณฑ์ เราจึงถือว่าใกล้เคียงปกติเมื่อทั้งความเบ้และความโด่งส่วนเกินอยู่ในเกณฑ์ทั้งคู่ ความโด่งส่วนเกิน 4 คือความโด่งแบบดั้งเดิม (ค่าที่ยังไม่ลบ 3) 7 ให้ระบุแหล่งและช่วงขนาดตัวอย่าง</p>
+          <h2>5. ทฤษฎีบทขีดจำกัดกลางไม่ได้ทำให้ปัญหาของกลุ่มตัวอย่างเล็กหายไป</h2>
+          <p>ทฤษฎีบทขีดจำกัดกลางกล่าวว่าค่าเฉลี่ยของค่าที่เป็นอิสระจำนวนมากใกล้เคียงการแจกแจงแบบปกติรอบค่าเฉลี่ยประชากร Lumley และคณะ (2002): t-test และการถดถอยจึงยังใช้ได้ในกลุ่มใหญ่ แม้ตัวแปรผลไม่ปกติ และ t-test ใช้ได้ในกลุ่มเล็กมากหากตัวแปรผลปกติ กลุ่มเล็กยังต้องมีข้อสมมติด้านการแจกแจง Lumley และคณะ (2002) ระบุว่างานจำลองก่อนหน้ามักพบว่ากลุ่มตัวอย่างไม่ถึง 100 ก็มากพอ ส่วนข้อมูลค่ารักษาที่เบี่ยงจากความปกติอย่างมากในงานของเขาเองต้องใช้ไม่ถึง 500 ตัวเลขนี้ไม่ใช่จุดตัดวิทยานิพนธ์</p>
+          <p>Ghasemi และ Zahediasl (2012) อ้างตำราว่า เมื่อเกิน 30 หรือ 40 ค่า การละเมิดไม่น่าก่อปัญหาร้ายแรง และกลุ่มหลายร้อยค่าอาจไม่ต้องสนใจการแจกแจง บทสรุปนั้นไม่ใช่เหตุให้ข้ามกราฟ Lumley และคณะ (2002): ช่วงทำนายต้องใช้การแจกแจงของตัวแปรผล และความแปรปรวนไม่เท่ากันยังมีผล t-test แบบไม่สมมติความแปรปรวนเท่ากันยังใช้ได้ในกลุ่มใหญ่ ส่วนแบบความแปรปรวนรวมอาจทำให้เข้าใจผิดเมื่อขนาดตัวอย่างและความแปรปรวนของสองกลุ่มต่างกันมากทั้งคู่ กลุ่มเล็กทำให้การทดสอบอ่อนลง (<a href="/th/articles/small-sample-size">กลุ่มตัวอย่างเล็ก</a>)</p>
+          <h2>6. หากเบี่ยงเบนมาก คงคำถามเดิม</h2>
+          <p>Kim (2013): t-test แบบความแปรปรวนเท่ากัน และ ANOVA ที่กลุ่มสมดุล มักถูกเรียกว่าทนต่อความเบี่ยงเบนปานกลาง แต่ไม่ใช่เหตุให้ข้ามการตรวจ หากเบี่ยงเบนมาก ให้แปลงค่า เช่น ลอการิทึม หรือใช้วิธีไร้พารามิเตอร์</p>
+          <p>Lumley และคณะ (2002) วิจารณ์แนวปฏิบัติที่ลองแปลงข้อมูลหลายแบบไปเรื่อย ๆ จนกว่าการทดสอบการแจกแจงจะไม่ปฏิเสธความปกติ การแปลงค่าเปลี่ยนสิ่งที่เปรียบเทียบ ค่าเฉลี่ยลอการิทึมไม่ใช่ค่าเฉลี่ยค่าใช้จ่าย สถิติอันดับตอบคนละคำถาม และช่วงอาจตีความยาก บูตสแตรปให้ช่วงหรือค่า <em>p</em> ได้ โดยไม่พึ่งเฉพาะการแจกแจง t อย่าเปลี่ยนวิธีเพียงเพื่อได้ <em>p</em> &lt; .05 ให้เขียนการตรวจและทางเลือกก่อน</p>
+          <h2>7. SPSS และ jamovi</h2>
+          <p><strong>SPSS.</strong> Analyze → Descriptive Statistics → Explore → Plots → Normality plots with tests (Ghasemi &amp; Zahediasl, 2012; Mishra et al., 2019) ใส่ตัวแปรผลใน Dependent List และตัวแปรกลุ่มใน Factor List ขอฮิสโทแกรมและ Q–Q หากตรวจส่วนเหลือ ให้บันทึกแล้วรัน Explore กับส่วนเหลือ Kim (2013) ใช้ Explore สำหรับความเบ้ ความโด่ง และความคลาดเคลื่อนมาตรฐาน</p>
+          <p><strong>jamovi.</strong> Analyses → Exploration → Descriptives ย้ายตัวแปรผลไป Variables และตัวแปรกลุ่มไป Split by ใน Plots เลือก Box plot, Violin และ Q–Q (<a href="https://docs.jamovi.org/analyses/jg_11_descriptive-analyses.html">jamovi, n.d.</a>) จากนั้นใช้การตรวจของการวิเคราะห์ที่วางแผนไว้ Shapiro–Wilk และ Q–Q สำหรับ t-test อิสระ (<a href="https://docs.jamovi.org/jmv/jmv_ttestIS.html">jamovi, n.d.</a>) Shapiro–Wilk สำหรับ paired t-test ซึ่งสมมติผลต่างของคู่มีการแจกแจงแบบปกติ (<a href="https://docs.jamovi.org/jmv/jmv_ttestPS.html">jamovi, n.d.</a>) และ Shapiro–Wilk กับ Q–Q ของส่วนเหลือสำหรับ ANOVA (<a href="https://docs.jamovi.org/jmv/jmv_ANOVA.html">jamovi, n.d.</a>) และการถดถอย (<a href="https://docs.jamovi.org/jmv/jmv_linReg.html">jamovi, n.d.</a>)</p>
+          <h2>8. บทที่ 4</h2>
+          <ol>
+          <li>สิ่งที่ตรวจ: แต่ละกลุ่ม ผลต่างของคู่ หรือส่วนเหลือ</li>
+          <li>กราฟที่ใช้ และสิ่งที่แสดง</li>
+          <li>การทดสอบ ขนาดตัวอย่าง และค่า <em>p</em> คู่กราฟ</li>
+          <li>ความเบ้และความโด่ง หากใช้ พร้อมแหล่งเกณฑ์</li>
+          <li>คงการทดสอบ ใช้ Welch แปลงค่า วิธีอันดับ หรือช่วงบูตสแตรป</li>
+          <li>หาก <em>n</em> ใหญ่ ระบุว่าถือผลมีนัยสำคัญเป็นความเบี่ยงเล็กน้อยหรือไม่</li>
+          </ol>
+          <p class="note">ประโยคสมมติ ไม่ใช่ผลจริง: “ตรวจคะแนนภาวะหมดไฟแยกตามเวร ฮิสโทแกรมและ Q–Q ไม่เบี่ยงรุนแรง Shapiro–Wilk ไม่มีนัยสำคัญ ความแปรปรวนใกล้เคียงกัน จึงคง t-test อิสระ ไม่ใช้คะแนนทั้งชุดตรวจการแจกแจงแบบปกติ”</p>
+          <div class="help-box">
+            <h2>ตรวจฟรี 3 จุด</h2>
+            <p>รับวิเคราะห์ข้อมูลและส่งไฟล์ผลพร้อมคำอธิบายวิธี ไม่รับเขียนวิทยานิพนธ์หรืองานส่งแทน</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/th#check">ตรวจฟรี 3 จุด</a>
+              <a class="btn btn-line" href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">ติดต่อทาง LINE</a>
+            </div>
+          </div>
+          <div class="references">
+            <h2>เอกสารอ้างอิง / References</h2>
+            <ol>
+            <li>Ghasemi, A., &amp; Zahediasl, S. (2012). Normality tests for statistical analysis: A guide for non-statisticians. <em>International Journal of Endocrinology and Metabolism, 10</em>(2), 486–489. <a href="https://doi.org/10.5812/ijem.3505">https://doi.org/10.5812/ijem.3505</a></li>
+            <li>jamovi. (n.d.). <em>jamovi documentation</em>. <a href="https://docs.jamovi.org/">https://docs.jamovi.org/</a></li>
+            <li>Kim, H.-Y. (2013). Statistical notes for clinical researchers: Assessing normal distribution (2) using skewness and kurtosis. <em>Restorative Dentistry &amp; Endodontics, 38</em>(1), 52–54. <a href="https://doi.org/10.5395/rde.2013.38.1.52">https://doi.org/10.5395/rde.2013.38.1.52</a></li>
+            <li>Lumley, T., Diehr, P., Emerson, S., &amp; Chen, L. (2002). The importance of the normality assumption in large public health data sets. <em>Annual Review of Public Health, 23</em>, 151–169. <a href="https://doi.org/10.1146/annurev.publhealth.23.100901.140546">https://doi.org/10.1146/annurev.publhealth.23.100901.140546</a></li>
+            <li>Mishra, P., Pandey, C. M., Singh, U., Gupta, A., Sahu, C., &amp; Keshri, A. (2019). Descriptive statistics and normality tests for statistical data. <em>Annals of Cardiac Anaesthesia, 22</em>(1), 67–72. <a href="https://doi.org/10.4103/aca.ACA_157_18">https://doi.org/10.4103/aca.ACA_157_18</a></li>
+            <li>Shapiro, S. S., &amp; Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). <em>Biometrika, 52</em>(3–4), 591–611. <a href="https://doi.org/10.1093/biomet/52.3-4.591">https://doi.org/10.1093/biomet/52.3-4.591</a></li>
+            </ol>
+          </div>
+          <div class="references">
+            <h2>บทความที่เกี่ยวข้อง</h2>
+            <ul>
+            <li><a href="/th/articles/choosing-the-right-statistical-test">เลือกสถิติให้ถูกตัว</a></li>
+            <li><a href="/th/articles/outliers-data-screening">ค่าผิดปกติในข้อมูลวิจัย: ตรวจข้อมูลอย่างไรก่อนเริ่มวิเคราะห์</a></li>
+            <li><a href="/th/articles/likert-scale-statistical-test">ข้อมูลมาตรลิเคิร์ตควรใช้สถิติตัวไหน</a></li>
+            </ul>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h2>ในหน้านี้</h2>
+          <p class="muted">คู่มือ แล้วจึงตรวจฟรี 3 จุด</p>
+          <p><a href="/th/articles">ปัญหาและวิธีแก้ทั้งหมด</a></p>
+          <p><a href="/articles/normality-assumption-parametric-tests">English</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>พี่ฝนทำวิจัย · Easy Research</strong>
+        <p>ความรู้วิจัยและสถิติฟรี พร้อมบริการวิเคราะห์ข้อมูลเมื่อต้องการ</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/th/articles">ปัญหาและวิธีแก้</a></li>
+        <li><a href="/th/privacy">นโยบายความเป็นส่วนตัว / PDPA</a></li><li><a href="/th/terms">เงื่อนไขการให้บริการ</a></li>
+        <li><a href="/articles/normality-assumption-parametric-tests">English</a></li>
+        <li><a href="/th/go/line" target="_blank" rel="noopener" data-cta="line" data-cta-place="page">LINE @620wcmax</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
