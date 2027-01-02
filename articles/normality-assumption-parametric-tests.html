@@ -83,7 +83,7 @@
         <div class="article-body">
           <p><a href="/th/articles/normality-assumption-parametric-tests">อ่านภาษาไทย / Read in Thai</a></p>
           <h2>A common problem</h2>
-          <p>Hypothetical example: a student compares day-shift and night-shift burnout scores, runs Shapiro–Wilk on the pooled score, sees <em>p</em> &lt; .05, and switches to a rank test. The supervisor asks which distribution was checked.</p>
+          <p>Hypothetical example: a student compares day-shift and night-shift burnout scores, runs Shapiro–Wilk on the pooled score, sees <em>p</em> &lt; .05, and switches to a rank test.</p>
           <p>Correlation, regression, t-tests, and ANOVA are often introduced with a normality assumption (Ghasemi &amp; Zahediasl, 2012; Mishra et al., 2019). Check each group for an independent t-test, pair differences for a paired t-test, and residuals for ANOVA and regression. Lumley, Diehr, Emerson, and Chen (2002) note that regression assumes the outcome is normal given the predictors: men’s and women’s scores can each be normal and still look bimodal when pooled. Screen outliers first (<a href="/articles/outliers-data-screening">outliers and data screening</a>) and choose the test from the question (<a href="/articles/choosing-the-right-statistical-test">choosing the right statistical test</a>).</p>
           <h2>1. Decide what must be approximately normal</h2>
           <ul>
@@ -92,15 +92,15 @@
           <li><strong>ANOVA:</strong> inspect the residuals. jamovi states that ANOVA assumes normally distributed residuals and equal group variances (jamovi, n.d.).</li>
           <li><strong>Linear regression:</strong> inspect residuals and residual plots. Normality is not required merely to fit the line. It is used when intervals and tests use the usual normal or t reference distribution (Lumley et al., 2002).</li>
           </ul>
-          <p>One Likert item is not a multi-item score; see <a href="/articles/likert-scale-statistical-test">Likert scale tests</a>.</p>
+          <p>One Likert item is not a multi-item score (<a href="/articles/likert-scale-statistical-test">Likert tests</a>).</p>
           <h2>2. Look at the shape before you trust a p-value</h2>
           <p>Ghasemi and Zahediasl (2012) list the histogram, stem-and-leaf plot, boxplot, P–P plot, and Q–Q plot, and note that visual inspection alone is often treated as unreliable. Q–Q points on a straight diagonal fit normality, and Q–Q plots are easier than P–P plots when <em>n</em> is large. A histogram shows skewness, gaps, and distant values (Mishra et al., 2019).</p>
-          <p>Kim (2013): there is no gold-standard method. Plots may help when <em>n</em> &gt; 50 and may not help in small samples. Shapiro–Wilk and Kolmogorov–Smirnov may be used when <em>n</em> &lt; 300 and may be unreliable later. Plots and tests can disagree. Mishra et al. (2019): tests can be weak when <em>n</em> is small and oversensitive when <em>n</em> is large.</p>
+          <p>Kim (2013): there is no gold-standard method. Plots may help when <em>n</em> &gt; 50 and may not help in small samples. Shapiro–Wilk and Kolmogorov–Smirnov may be used when <em>n</em> &lt; 300 and may be unreliable later. Plots and tests can disagree. Mishra et al. (2019): tests can be weak at small <em>n</em> and oversensitive at large <em>n</em>.</p>
           <h2>3. Shapiro–Wilk and Kolmogorov–Smirnov</h2>
           <p>Shapiro and Wilk (1965) introduced a normality test for a complete sample. The statistic divides the square of a linear combination of the ordered observations by the sum of squares about the mean. Shifting or rescaling does not change the ratio, so the test asks whether the sample comes from some normal distribution.</p>
           <p>Both tests compare the sample with a normal distribution of the same mean and standard deviation. The null hypothesis is normality (Ghasemi &amp; Zahediasl, 2012). Small samples often “pass” because power is low. In large samples a small departure can be significant even when it would not affect a parametric test (Ghasemi &amp; Zahediasl, 2012).</p>
           <p>Ghasemi and Zahediasl (2012) report that Kolmogorov–Smirnov has low power, should not be seriously considered, and is not recommended when the mean and standard deviation are estimated from the same data. Shapiro–Wilk is more powerful, including after the Lilliefors correction, and they recommend it. SPSS Explore gives both tests; citing a guidebook, they note the software recommends them only below <em>n</em> = 50.</p>
-          <p>Mishra et al. (2019) split differently: Shapiro–Wilk is more appropriate below 50, though usable above that, and Kolmogorov–Smirnov is used when <em>n</em> is at least 50. In their 15-case example they follow Shapiro–Wilk. Report the test and the reason, and read the <em>p</em>-value with the plots.</p>
+          <p>Mishra et al. (2019) split differently: Shapiro–Wilk is more appropriate below 50, though usable above that, and Kolmogorov–Smirnov is used when <em>n</em> is at least 50. In their 15-case example they follow Shapiro–Wilk. Report the test and reason, and read the <em>p</em>-value with the plots.</p>
           <h2>4. Skewness and kurtosis, with the cutoff tied to the source</h2>
           <p>Skewness is asymmetry. Kurtosis is peakedness. SPSS reports excess kurtosis, ordinary kurtosis minus 3, so a normal distribution has excess kurtosis 0 (Kim, 2013; Mishra et al., 2019). A z-score divides skewness or excess kurtosis by its standard error (Ghasemi &amp; Zahediasl, 2012; Kim, 2013).</p>
           <p>Kim (2013): for <em>n</em> &lt; 50, reject normality if absolute z exceeds 1.96; for 50 &lt; <em>n</em> &lt; 300, use absolute z over 3.29; for <em>n</em> &gt; 300, ignore z and use the histogram with absolute skewness above 2 or absolute kurtosis (proper) above 7, citing West, Finch, and Curran. These are rules of thumb. The middle band is 50 &lt; <em>n</em> &lt; 300, so 50 and 300 sit on the boundary.</p>
@@ -120,12 +120,12 @@
           <li>The plots, and what they showed.</li>
           <li>The formal test, the sample size, and the <em>p</em>-value, read with the plots.</li>
           <li>Skewness and kurtosis if used, with the source of any cutoff.</li>
-          <li>The decision: keep the test, use Welch’s test, transform, use a rank method, or report a bootstrap interval.</li>
+          <li>The decision: keep the test, use Welch’s test, transform, use a rank method, or a bootstrap interval.</li>
           <li>If <em>n</em> is large, say whether a significant normality test was treated as a small departure.</li>
           </ol>
           <p class="note">Hypothetical sentence, not a real result: “Burnout scores were inspected separately by shift. Histograms and Q–Q plots showed no severe departure. Shapiro–Wilk tests were not significant. Variances were similar, so the independent t-test was retained. The pooled score was not the normality check.”</p>
           <h2>When to get help</h2>
-          <p>If the plots, the test, and the planned analysis disagree, <a href="/#check">send your question for a free check</a>.</p>
+          <p>If the plots, test, and planned analysis disagree, <a href="/#check">send the question for a free check</a>.</p>
           <div class="help-box">
             <h2>Need the assumption checks run with the analysis?</h2>
             <p>Send the outcome, predictors, and planned test for the free 3-point check. We run the analysis and deliver result files with an explanation of the method. We don't write theses or assignments for you to submit as your own.</p>
